@@ -3,6 +3,7 @@ layout: post
 title: Festival of Hearts 2025
 date: 2025-02-15
 categories: adventures
+redirect_from: /adventure/2025/02/15/festival-of-hearts/
 thumbnail: thumbnails/foh-2025-thumbnail.png
 header: thumbnails/foh-2025-header.png
 ---

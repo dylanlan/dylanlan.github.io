@@ -3,6 +3,7 @@ layout: post
 title: Aisling Exchange Site
 date: 2026-03-25
 categories: adventures
+redirect_from: /adventure/2026/03/25/aisling-exchange/
 thumbnail: thumbnails/aisling-exchange.png
 header: thumbnails/aisling-exchange-header.png
 ---

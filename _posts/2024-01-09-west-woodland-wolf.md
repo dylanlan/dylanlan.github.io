@@ -2,7 +2,8 @@
 layout: post
 title:  "Wolf of West Woodlands"
 date:   2024-01-09
-categories: adventure
+categories: adventures
+redirect_from: /adventure/2024/01/09/west-woodland-wolf/
 header: thumbnails/wolf-header.png
 thumbnail: thumbnails/wolf-thumbnail.png
 ---

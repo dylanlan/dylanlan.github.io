@@ -3,6 +3,7 @@ layout: post
 title: Deoch Mass by SradGar
 date: 2025-07-04
 categories: adventures
+redirect_from: /adventure/2025/07/04/sradgar-deoch-mass/
 thumbnail: thumbnails/sradgar-mass-thumbnail.png
 header: thumbnails/sradgar-mass-header.png
 ---

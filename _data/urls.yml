@@ -28,12 +28,12 @@ tridemp_non_believers: /awakening/2024/01/20/tridemp-non-believers
 tridemp_master: /awakening/2024/02/01/tridemp-master
 
 # Adventures
-lynith_sea: /adventure/2024/01/03/lynith-sea
-oren_sewers: /adventure/2024/01/04/oren-sewers
-cr_10: /adventure/2024/01/07/cthonic-remains-10
-ww_wolf: /adventure/2024/01/09/west-woodland-wolf
-crypt_terror: /adventure/2024/01/11/moose-crypt-terror
-porte_experiment: /adventure/2024/01/14/porte-moose-experiment
+lynith_sea: /adventures/2024/01/03/lynith-sea
+oren_sewers: /adventures/2024/01/04/oren-sewers
+cr_10: /adventures/2024/01/07/cthonic-remains-10
+ww_wolf: /adventures/2024/01/09/west-woodland-wolf
+crypt_terror: /adventures/2024/01/11/moose-crypt-terror
+porte_experiment: /adventures/2024/01/14/porte-moose-experiment
 
 # College
 college: /college
@@ -52,7 +52,7 @@ sgrios_forsook: /awakening/2024/01/10/nalyd-forsake-sgrios
 deoch_mass: /religion/2024/01/10/deoch-mass
 
 # Class
-protein_school: /adventure/2024/01/09/protein-school
+protein_school: /adventures/2024/01/09/protein-school
 
 # Letters
 nalyd_landon_letters: /letters/2024/01/04/nalyd-landon-letters
@@ -65,6 +65,6 @@ legend_names: /legend-names
 typos: /typos
 
 # IRL
-piano_glue: /adventure/2024/01/31/fix-piano
+piano_glue: /adventures/2024/01/31/fix-piano
 
 

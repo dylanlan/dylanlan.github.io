@@ -3,6 +3,7 @@ layout: post
 title: Heritage Festival
 date: 2024-08-05
 categories: adventures
+redirect_from: /adventure/2024/08/05/heritage-festival/
 thumbnail: thumbnails/heritage-festival-thumbnail.png
 header: thumbnails/heritage-festival-header.png
 ---

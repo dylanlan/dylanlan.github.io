@@ -3,6 +3,7 @@ layout: post
 title:  Unora Beta Release
 date:   2024-04-26
 categories: adventures
+redirect_from: /adventure/2024/04/26/unora-beta-release/
 thumbnail: unora/logo.png
 header: unora/header.png
 ---

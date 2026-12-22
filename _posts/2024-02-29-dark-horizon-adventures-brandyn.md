@@ -3,6 +3,7 @@ layout: post
 title:  Dark Horizon Adventures with Brandyn and friends
 date:   2024-02-29
 categories: adventures
+redirect_from: /adventure/2024/02/29/dark-horizon-adventures-brandyn/
 thumbnail: thumbnails/brandyn-desert-dunes.png
 header: thumbnails/brandyn-desert-dunes-header.png
 ---

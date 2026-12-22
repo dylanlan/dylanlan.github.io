@@ -3,6 +3,7 @@ layout: post
 title: Red Moon Festival
 date: 2024-10-26
 categories: adventures
+redirect_from: /adventure/2024/10/26/red-moon-festival/
 thumbnail: thumbnails/red-moon-festival-thumbnail.png
 header: thumbnails/red-moon-festival-header.png
 ---

@@ -3,6 +3,7 @@ layout: post
 title: Lore Class by NaLyd
 date: 2025-07-11
 categories: adventures
+redirect_from: /adventure/2025/07/11/nalyd-lore-class-memories/
 thumbnail: thumbnails/nalyd-first-class-thumbnail.png
 header: thumbnails/nalyd-first-class-header.png
 ---

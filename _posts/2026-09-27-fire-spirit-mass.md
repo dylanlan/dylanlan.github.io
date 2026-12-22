@@ -3,6 +3,7 @@ layout: post
 title: Fire Spirit Mass
 date: 2026-09-27
 categories: adventures
+redirect_from: /adventure/2026/09/27/fire-spirit-mass/
 thumbnail: thumbnails/fire-spirit-mass-thumbnail.png
 header: thumbnails/fire-spirit-mass-header.png
 ---

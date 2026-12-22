@@ -1,0 +1,28 @@
+---
+layout: page
+---
+
+<h5>Posts by Category : {{ page.title }}</h5>
+
+<ul>
+  {% for post in site.categories[page.category] %}
+  <li class="category-posts">
+    <span>{{ post.date | date_to_string }}</span> &nbsp;
+    <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+
+<h5>Other Categories</h5>
+
+<ul>
+  {% assign sorted_categories = site.categories | sort %}
+  {% for item in sorted_categories %}
+  {% assign name = item | first %}
+  {% if name != page.category %}
+  <li class="tag-head">
+    <a href="{{ site.baseurl }}/blog/categories/{{ name | slugify }}/">{{ name }}</a>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>

@@ -122,6 +122,7 @@ plugins:
   - jekyll-gist
   # - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
   - jekyll-admin
 
 # Jekyll Admin Config
