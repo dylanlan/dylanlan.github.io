@@ -204,6 +204,51 @@ h1, h2, h3, h4, h5, h6 {
 a{
     color: var(--link-color) !important;
 }
+
+/* Header anchor links (see assets/js/header-anchors.js) */
+.main-container :is(h1, h2, h3, h4, h5, h6) {
+    /* keep the header clear of the fixed nav bar when jumped to */
+    scroll-margin-top: 80px;
+}
+
+.header-anchor {
+    position: relative;
+    margin-left: 0.4em;
+    font-size: 0.6em;
+    vertical-align: middle;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .header-anchor,
+.header-anchor:focus {
+    opacity: 1;
+}
+
+/* no hover on touch screens, so always show the icon there */
+@media (hover: none) {
+    .header-anchor {
+        opacity: 0.6;
+    }
+}
+
+.header-anchor-status {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--button-background-color);
+    color: var(--bold-color);
+    font-size: 0.9rem;
+    font-weight: normal;
+    white-space: nowrap;
+
+    &:empty {
+        display: none;
+    }
+}
 /* Navigation Header */
 header {
     background-color: var(--main-background-color);
