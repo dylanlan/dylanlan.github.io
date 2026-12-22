@@ -44,7 +44,7 @@ Help find accidental blocked words in-game
         ];
 
         const blockedCharNameWords = [
-            'kru', 'nexon', 'warrior', 'priest', 'wizard', 'rogue', 'dance', 'home', 'test', 'super', 'free', 'lag', 'quest', 'master', 'retard', 'rape', 'damn', 'ass', 'crap', 'hell',
+            'kru', 'nexon', 'warrior', 'priest', 'wizard', 'rogue', 'dance', 'home', 'test', 'super', 'free', 'lag', 'quest', 'master', 'retard', 'rape', 'damn', 'ass', 'crap', 'hell', 'deoch', 'glioca', 'cail', 'luathas', 'gramail', 'fiosachd', 'ceannlaidir', 'sgrios', 'god',
         ];
         
         function escapeHtml(text) {
