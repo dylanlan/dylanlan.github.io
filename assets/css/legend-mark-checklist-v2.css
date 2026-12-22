@@ -1,0 +1,209 @@
+/* Legend Mark Checklist v2. Uses the site theme variables for chrome; the mark list itself is
+   always dark (like the in-game legend window) so mark colors stay readable in both themes. */
+
+#lmc {
+  --lmc-list-bg: #17171a;
+  --lmc-list-row: #1f1f23;
+  --lmc-list-border: #2e2e34;
+  --lmc-list-text: #e6e6e6;
+  --lmc-list-dim: #9a9aa3;
+  --lmc-acquired: #3fb56b;
+  --lmc-available: #4a90e2;
+  --lmc-locked: #e0a030;
+  --lmc-other: #a06ad8;
+  --lmc-unobtainable: #7d7d86;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#lmc * { box-sizing: border-box; }
+
+.lmc-panel {
+  background: var(--box-background-color);
+  border: 1px solid var(--light-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.lmc-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.lmc-row + .lmc-row { margin-top: 10px; }
+.lmc-grow { flex: 1 1 200px; min-width: 0; }
+.lmc-label { font-weight: bold; font-size: 14px; color: var(--main-text-color); }
+.lmc-muted { color: var(--light-text-color); font-size: 13px; }
+
+#lmc input[type="text"], #lmc select {
+  padding: 9px 10px;
+  font-size: 15px;
+  border: 2px solid var(--light-border-color);
+  border-radius: 4px;
+  background: var(--main-background-color);
+  color: var(--main-text-color);
+  max-width: 100%;
+}
+#lmc input[type="text"]:focus, #lmc select:focus { outline: none; border-color: var(--lmc-available); }
+
+.lmc-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid var(--light-border-color);
+  border-radius: 4px;
+  background: var(--main-background-color);
+  color: var(--main-text-color);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.lmc-btn:hover:not(:disabled) { border-color: var(--lmc-available); }
+.lmc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.lmc-btn.primary { background: #28a745; border-color: #28a745; color: #fff; }
+.lmc-btn.primary:hover:not(:disabled) { background: #218838; border-color: #218838; }
+.lmc-btn.danger:hover:not(:disabled) { background: #dc3545; border-color: #dc3545; color: #fff; }
+
+/* Aisling card */
+#lmc-status { min-height: 1.4em; font-size: 14px; }
+#lmc-status.error { color: #dc3545; }
+#lmc-player { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--light-border-color); }
+.lmc-player-name { font-size: 20px; font-weight: bold; color: var(--main-text-color); }
+.lmc-class { font-size: 16px; font-weight: bold; color: var(--main-text-color); }
+.lmc-class small { font-weight: normal; color: var(--light-text-color); }
+
+/* Progress */
+.lmc-progress-bar { height: 14px; border-radius: 7px; background: var(--main-background-color); border: 1px solid var(--light-border-color); overflow: hidden; }
+.lmc-progress-bar > span { display: block; height: 100%; background: var(--lmc-acquired); transition: width 0.3s; }
+.lmc-stats { display: flex; gap: 8px 24px; flex-wrap: wrap; margin-top: 10px; }
+.lmc-stat { font-size: 14px; color: var(--light-text-color); }
+.lmc-stat b { font-size: 20px; color: var(--main-text-color); margin-right: 4px; }
+.lmc-stat.acquired b { color: var(--lmc-acquired); }
+.lmc-stat.available b { color: var(--lmc-available); }
+
+/* Filters */
+.lmc-tabs, .lmc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.lmc-tab, .lmc-chip {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid var(--light-border-color);
+  border-radius: 16px;
+  background: var(--main-background-color);
+  color: var(--main-text-color);
+  cursor: pointer;
+}
+.lmc-tab:hover, .lmc-chip:hover { border-color: var(--lmc-available); }
+.lmc-tab.active, .lmc-chip.active { background: var(--lmc-available); border-color: var(--lmc-available); color: #fff; }
+.lmc-tab .n, .lmc-chip .n { opacity: 0.75; margin-left: 4px; font-size: 12px; }
+
+/* List */
+#lmc-list { background: var(--lmc-list-bg); border-radius: 8px; border: 1px solid var(--lmc-list-border); overflow: hidden; }
+.lmc-cat > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: #26262c;
+  color: var(--lmc-list-text);
+  font-weight: bold;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--lmc-list-border);
+}
+.lmc-cat > summary::-webkit-details-marker { display: none; }
+.lmc-cat > summary::before { content: "▾"; color: var(--lmc-list-dim); }
+.lmc-cat:not([open]) > summary::before { content: "▸"; }
+.lmc-cat-count { margin-left: auto; font-weight: normal; font-size: 13px; color: var(--lmc-list-dim); }
+
+.lmc-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--lmc-list-border);
+  background: var(--lmc-list-row);
+  color: var(--lmc-list-text);
+  border-left: 4px solid transparent;
+  cursor: default;
+}
+.lmc-mark:hover, .lmc-mark:focus { background: #2a2a31; outline: none; }
+.lmc-mark input { width: 17px; height: 17px; flex: none; cursor: pointer; }
+.lmc-mark input:disabled { cursor: not-allowed; }
+.lmc-mark.acquired { border-left-color: var(--lmc-acquired); }
+.lmc-mark.available { border-left-color: var(--lmc-available); }
+.lmc-mark.locked { border-left-color: var(--lmc-locked); }
+.lmc-mark.otherClass { border-left-color: var(--lmc-other); }
+.lmc-mark.unobtainable { border-left-color: var(--lmc-unobtainable); }
+.lmc-mark.locked .lmc-mark-name,
+.lmc-mark.otherClass .lmc-mark-name,
+.lmc-mark.unobtainable .lmc-mark-name { opacity: 0.55; }
+.lmc-mark.acquired .lmc-mark-name { text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.35); }
+
+.lmc-mark-name { flex: 1 1 auto; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
+.lmc-mark-name .ph { opacity: 0.6; font-style: italic; }
+.lmc-color-white { color: #fff; }
+.lmc-color-blue { color: #78a0f0; }
+.lmc-color-brown { color: #c8703a; }
+.lmc-color-orange { color: #f08a30; }
+.lmc-color-yellow { color: #f8d828; }
+.lmc-color-green { color: #2fc4a8; }
+
+.lmc-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; flex: none; max-width: 55%; }
+.lmc-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: #33333b;
+  color: var(--lmc-list-dim);
+}
+.lmc-badge.sub { background: transparent; border: 1px solid var(--lmc-list-border); }
+.lmc-badge.group { background: #4a3a10; color: #f0c860; }
+.lmc-badge.class { background: #3b2757; color: #cfaef5; }
+.lmc-badge.private { background: #2a3b3b; color: #8fd0d0; }
+.lmc-badge.status-acquired { background: #163d26; color: #6fe09c; }
+.lmc-badge.status-available { background: #163050; color: #8fbfff; }
+.lmc-badge.status-locked { background: #4a3a10; color: #f0c860; }
+.lmc-badge.status-otherClass { background: #3b2757; color: #cfaef5; }
+.lmc-badge.status-unobtainable { background: #333; color: #aaa; }
+
+.lmc-empty { padding: 40px 20px; text-align: center; color: var(--lmc-list-dim); font-size: 16px; }
+
+/* Tooltip */
+#lmc-tip {
+  position: fixed;
+  z-index: 10000;
+  width: 360px;
+  max-width: calc(100vw - 20px);
+  padding: 12px 14px;
+  background: #101013;
+  color: #e6e6e6;
+  border: 1px solid #55555f;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
+  display: none;
+}
+#lmc-tip.show { display: block; }
+#lmc-tip h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+#lmc-tip .desc { margin-bottom: 8px; color: #d0d0d6; }
+#lmc-tip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+#lmc-tip dt { color: #8a8a94; }
+#lmc-tip dd { margin: 0; overflow-wrap: anywhere; }
+#lmc-tip .status { font-weight: bold; margin-bottom: 8px; }
+#lmc-tip .status.acquired { color: #6fe09c; }
+#lmc-tip .status.available { color: #8fbfff; }
+#lmc-tip .status.locked { color: #f0c860; }
+#lmc-tip .status.otherClass { color: #cfaef5; }
+#lmc-tip .status.unobtainable { color: #aaa; }
+#lmc-tip .have { color: #6fe09c; }
+#lmc-tip .miss { color: #c0c0c8; }
+
+/* Unrecognized legends */
+#lmc-unmatched summary { cursor: pointer; font-weight: bold; }
+#lmc-unmatched ul { margin: 10px 0 0; padding-left: 20px; max-height: 240px; overflow-y: auto; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .lmc-mark { flex-wrap: wrap; }
+  .lmc-badges { max-width: 100%; justify-content: flex-start; margin-left: 27px; }
+}

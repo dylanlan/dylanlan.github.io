@@ -139,6 +139,7 @@
   }
   
   function saveCharacter() {
+    // Preserve any marks on the currently selected Aisling before switching.
     saveCheckedState();
     const input = document.getElementById('characterNameInput');
     const name = input.value.trim();
@@ -150,8 +151,9 @@
     
     if (!characterData[name]) {
       characterData[name] = [];
-      checkedMarks.clear();
-      saveCheckedState();
+      // A manually added Aisling must be persisted before the optional API sync.
+      // This also lets unlisted/private characters retain manually checked marks.
+      localStorage.setItem('legendMarksCharacterData', JSON.stringify(characterData));
     }
 
     document.getElementById('characterNameInput').value = '';
@@ -679,7 +681,9 @@
   async function fetchPlayerData(name) {
     const response = await fetch(API_BASE + encodeURIComponent(name));
     if (!response.ok) {
-      throw new Error(`API returned ${response.status}`);
+      const error = new Error(`API returned ${response.status}`);
+      error.status = response.status;
+      throw error;
     }
     return response.json();
   }
@@ -724,7 +728,9 @@
     } catch (error) {
       console.error('Error syncing player data:', error);
       if (statusEl) {
-        statusEl.textContent = 'Sync failed — the Aisling Exchange API may be unreachable, or this Aisling was not found.';
+        statusEl.textContent = error.status === 404
+          ? `Aisling "${name}" was not found in AislingExchange. You can still track marks manually.`
+          : 'Sync failed — the AislingExchange API may be unreachable.';
       }
     } finally {
       if (btn) btn.disabled = false;
