@@ -2,7 +2,8 @@
 layout: post
 title:  "Protein goes to School"
 date:   2024-01-09
-categories: adventures
+categories: [adventures, college]
+permalink: /adventures/2024/01/09/protein-school/
 redirect_from: /adventure/2024/01/09/protein-school/
 header: thumbnails/college-header.png
 thumbnail: thumbnails/college-thumbnail.png

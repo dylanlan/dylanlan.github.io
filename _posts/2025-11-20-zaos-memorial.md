@@ -2,7 +2,8 @@
 layout: post
 title: Zaos Memorial
 date: 2025-11-20
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2025/11/20/zaos-memorial/
 redirect_from: /adventure/2025/11/20/zaos-memorial/
 thumbnail: thumbnails/zaos-memorial-thumbnail.png
 header: thumbnails/zaos-memorial-header.png

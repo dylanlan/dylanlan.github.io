@@ -2,7 +2,8 @@
 layout: post
 title: Suomi Troupe Paradise Luau
 date: 2025-08-01
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2025/08/01/troupe-paradise-luau/
 redirect_from: /adventure/2025/08/01/troupe-paradise-luau/
 thumbnail: thumbnails/paradise-luau-thumbnail.png
 header: thumbnails/paradise-luau-header.png

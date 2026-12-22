@@ -2,7 +2,8 @@
 layout: post
 title: Chocolate Guild Ball
 date: 2025-07-12
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2025/07/12/chocolate-guild-ball/
 redirect_from: /adventure/2025/07/12/chocolate-guild-ball/
 thumbnail: thumbnails/chocolate-guild-ball-thumbnail.png
 header: thumbnails/chocolate-guild-ball-header.png

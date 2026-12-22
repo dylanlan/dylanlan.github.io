@@ -2,7 +2,8 @@
 layout: post
 title: Octave Events
 date: 2025-06-08
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2025/06/08/octave-events/
 redirect_from: /adventure/2025/06/08/octave-events/
 thumbnail: thumbnails/octave-events-thumbnail.png
 header: thumbnails/octave-events-header.png

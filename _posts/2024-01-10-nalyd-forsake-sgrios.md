@@ -2,7 +2,8 @@
 layout: post
 title:  "NaLyd Forsakes Sgrios"
 date:   2024-01-10
-categories: awakening
+categories: [awakening, religion]
+permalink: /awakening/2024/01/10/nalyd-forsake-sgrios/
 header: thumbnails/sgrios-forsook-header.png
 thumbnail: thumbnails/sgrios-forsook-thumbnail.png
 ---

@@ -2,7 +2,8 @@
 layout: post
 title:  "Entering Temuair"
 date:   2024-01-12
-categories: awakening
+categories: [awakening, guides]
+permalink: /awakening/2024/01/12/entering-temuair/
 thumbnail: darkages/icon.png
 header: thumbnails/entering-temuair-header.png
 ---

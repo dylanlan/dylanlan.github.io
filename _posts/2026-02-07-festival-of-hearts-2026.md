@@ -2,7 +2,8 @@
 layout: post
 title: Festival of Hearts 2026
 date: 2026-02-07
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2026/02/07/festival-of-hearts-2026/
 redirect_from: /adventure/2026/02/07/festival-of-hearts-2026/
 thumbnail: thumbnails/foh-2026-thumbnail.png
 header: thumbnails/foh-2026-header.png

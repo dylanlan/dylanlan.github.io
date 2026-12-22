@@ -2,7 +2,8 @@
 layout: post
 title:  Nels and Phever Wedding
 date:   2024-04-04
-categories: adventures
+categories: [adventures, events]
+permalink: /adventures/2024/04/04/nels-phever-wedding/
 redirect_from: /adventure/2024/04/04/nels-phever-wedding/
 thumbnail: thumbnails/nels-phever-wedding-thumbnail.png
 header: thumbnails/nels-phever-wedding-header.png
