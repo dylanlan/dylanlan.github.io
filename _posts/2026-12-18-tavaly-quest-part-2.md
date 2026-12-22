@@ -199,4 +199,4 @@ Hopefully Kru will fix this soon!
 
 #### Credits
 
-Thank Wizadrian and Lux for the quest information!
+Thanks Wizadrian and Lux for the quest information!
