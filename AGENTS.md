@@ -46,6 +46,13 @@ bundle install
 | `_data/galleries/`, `gallery/` | Photo galleries |
 | `assets/` | CSS, JS, images, data files and vendored `bower_components` |
 
+## Bootstrap
+
+The site runs Bootstrap 5.3 but keeps its Bootstrap 4 look through
+`assets/css/bootstrap-compat.css`, which loads after Bootstrap. Bootstrap also
+loads after `main.css`, so a theme rule with the same specificity as a Bootstrap
+one loses; put such overrides in the compat file. Use `data-bs-*` attributes.
+
 ## Posts
 
 ```yaml

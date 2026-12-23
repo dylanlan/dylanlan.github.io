@@ -1,0 +1,98 @@
+/*
+ * Keeps the look the site had on Bootstrap 4: restores defaults that Bootstrap 5
+ * dropped or changed. Loaded after Bootstrap, and after main.css.
+ */
+
+:root {
+  --bs-border-radius: 0.25rem;
+  --bs-border-radius-sm: 0.2rem;
+  --bs-border-radius-lg: 0.3rem;
+}
+
+/* Elements */
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+ol, ul { padding-left: 0; }
+label { margin-bottom: 0.5rem; }
+input[type="checkbox"], input[type="radio"] { padding: 0; }
+hr { color: gray; border-top-color: rgba(0, 0, 0, 0.1); opacity: 1; }
+
+/* Grid: 30px gutters, and only columns get them */
+.container, .container-fluid, .row { --bs-gutter-x: 30px; }
+.row > :where(:not([class*="col"])) {
+  flex-shrink: 1;
+  width: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+[class^="col-"], [class*=" col-"] {
+  position: relative;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+/* Rules from the theme that Bootstrap 5's grid would otherwise override */
+.row > .row { max-width: none; }
+.row > .m10 { margin-top: 35px; }
+.gallery-overview-container { width: 100%; }
+.row > .blog-post { width: 45%; }
+@media (min-width: 320px) and (max-width: 480px) {
+  .row > .blog-post { width: 100%; }
+}
+@media (min-width: 1400px) {
+  .container { max-width: 1140px; }
+}
+
+/* Components */
+.card {
+  --bs-card-border-color: rgba(0, 0, 0, 0.125);
+  --bs-card-cap-bg: rgba(0, 0, 0, 0.03);
+  --bs-card-cap-padding-x: 1.25rem;
+  --bs-card-cap-padding-y: 0.75rem;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-title-spacer-y: 0.75rem;
+  color: inherit;
+}
+.breadcrumb {
+  --bs-breadcrumb-padding-x: 1rem;
+  --bs-breadcrumb-padding-y: 0.75rem;
+  --bs-breadcrumb-margin-bottom: 1rem;
+  --bs-breadcrumb-item-padding-x: 0.5rem;
+  --bs-breadcrumb-bg: #e9ecef;
+  --bs-breadcrumb-border-radius: 0.25rem;
+}
+.pagination {
+  --bs-pagination-color: #007bff;
+  --bs-pagination-active-bg: #007bff;
+  --bs-pagination-active-border-color: #007bff;
+}
+.navbar-dark { --bs-navbar-color: rgba(255, 255, 255, 0.5); }
+.theme-toggle { display: block; color: #000; }
+.jumbotron {
+  padding: 4rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0.3rem;
+}
+@media (max-width: 575.98px) {
+  .jumbotron { padding: 2rem 1rem; }
+}
+
+mark { background-color: #fcf8e3; color: #000; padding: 0.2em; }
+.initialism { font-size: 90%; }
+
+/* Buttons */
+.btn-primary { --bs-btn-bg: #007bff; --bs-btn-border-color: #007bff; --bs-btn-hover-bg: #0069d9; --bs-btn-hover-border-color: #0062cc; }
+.btn-secondary { --bs-btn-bg: #6c757d; --bs-btn-border-color: #6c757d; }
+.btn-info { --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-bg: #17a2b8; --bs-btn-border-color: #17a2b8; --bs-btn-active-bg: #117a8b; --bs-btn-active-border-color: #10707f; --bs-btn-hover-bg: #138496; --bs-btn-hover-border-color: #117a8b; }
+.btn-warning { --bs-btn-color: #212529; --bs-btn-bg: #ffc107; --bs-btn-border-color: #ffc107; --bs-btn-hover-bg: #e0a800; --bs-btn-hover-border-color: #d39e00; }
+.btn-dark { --bs-btn-bg: #343a40; --bs-btn-border-color: #343a40; --bs-btn-hover-bg: #23272b; --bs-btn-hover-border-color: #1d2124; }
+
+/* Utilities */
+.text-dark { color: #343a40 !important; }
+.text-muted { color: #6c757d !important; }
