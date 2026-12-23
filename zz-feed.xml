@@ -1,5 +1,8 @@
 ---
+# Jekyll renders pages in file name order. This file is named to sort last, so the
+# other pages are already rendered when their content is copied into the feed.
 layout: null
+permalink: /feed.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -22,14 +25,12 @@ layout: null
       </item>
     {% endfor %}
 
-    {% comment %} Pages may not be rendered yet here, so fill in the image URL ourselves {% endcomment %}
-    {% capture img_url_tag %}{% raw %}{{ site.img_url }}{% endraw %}{% endcapture %}
     {% for page in site.pages %}
       {% if page.layout == 'page' %}
         {% if page.name != '404.md' %}
           <item>
             <title>{{ page.title | xml_escape }}</title>
-            <description>{{ page.content | replace: img_url_tag, site.img_url | xml_escape }}</description>
+            <description>{{ page.content | xml_escape }}</description>
             <link>{{ page.url | prepend: site.baseurl | prepend: site.url }}</link>
           </item>
         {% endif %}
