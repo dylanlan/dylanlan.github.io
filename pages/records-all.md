@@ -62,7 +62,7 @@ These records are for various types of legend marks that have been repeated the 
 <p>Ambitioon currently has this record, at 2327</p>
 <img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/arena-battles/arena-battles-2327-ambitioon-deoch-.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: Acesin at 1621
+2nd: acesin at 2097
 <br/>
 3rd: huhuman at 1556
 </details>
@@ -70,12 +70,12 @@ These records are for various types of legend marks that have been repeated the 
 
 <div class="record-section">
 <h3>Arena Victories</h3>
-<p>Ambitioon currently has this record, at 1178</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/arena-victories/arena-victories-1178-ambitioon-deoch-.png" />
+<p>acesin currently has this record, at 1187</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/arena-victories/arena-victories-1187-acesin-deoch-.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: huhuman at 1000
+2nd: Ambitioon at 1178
 <br/>
-3rd: Set at 946
+3rd: huhuman at 1000
 </details>
 </div>
 
@@ -356,12 +356,12 @@ These records are for various types of legend marks that have been repeated the 
 
 <div class="record-section">
 <h3>Divorced</h3>
-<p>Connecter currently has this record, at 214</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/divorced/divorced-214-connecter-deoch-215.png" />
+<p>AkuIya currently has this record, at 216</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/divorced/divorced-216-akuiya-deoch-221.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: Nioreh at 172
+2nd: Connecter at 214
 <br/>
-3rd: Merynn at 124
+3rd: Nioreh at 172
 </details>
 </div>
 
@@ -483,8 +483,8 @@ These records are for various types of legend marks that have been repeated the 
 
 <div class="record-section">
 <h3>Gathered Materials for Jowella's House</h3>
-<p>NaLyd currently has this record, at 16</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/gathered-materials-for-jowellas-house/gathered-materials-for-jowellas-house-16-nalyd-deoch-219.png" />
+<p>NaLyd currently has this record, at 34</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/gathered-materials-for-jowellas-house/gathered-materials-for-jowellas-house-34-nalyd-deoch-222.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Vamistle at 6
 <br/>
@@ -710,12 +710,12 @@ These records are for various types of legend marks that have been repeated the 
 
 <div class="record-section">
 <h3>Lured Fire Serpent Out</h3>
-<p>NaLyd currently has this record, at 17</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/lured-fire-serpent-out/lured-fire-serpent-out-17-nalyd-deoch-.png" />
+<p>NaLyd currently has this record, at 27</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/lured-fire-serpent-out/lured-fire-serpent-out-27-nalyd-deoch-.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: Firewind at 3
+2nd: Darkrai at 3
 <br/>
-3rd: Jerry at 3
+3rd: Firewind at 3
 </details>
 </div>
 
@@ -746,9 +746,9 @@ These records are for various types of legend marks that have been repeated the 
 <p>slaphealz currently has this record, at 150</p>
 <img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/mileth-altar-worshipper/mileth-altar-worshipper-150-slaphealz-deoch-216.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: omner at 125
+2nd: Ignite at 144
 <br/>
-3rd: Srgious at 102
+3rd: omner at 125
 </details>
 </div>
 
@@ -782,6 +782,15 @@ These records are for various types of legend marks that have been repeated the 
 2nd: Nioreh at 165
 <br/>
 3rd: FFeightBest at 5
+</details>
+</div>
+
+<div class="record-section">
+<h3>Plans heresy on</h3>
+<p>BadArch currently has this record, at 20</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/plans-heresy-on/plans-heresy-on-20-badarch-deoch-222.png" />
+<details class="runner-ups"><summary>Runner Ups:</summary>
+2nd: BadNun at 3
 </details>
 </div>
 
@@ -856,9 +865,9 @@ These records are for various types of legend marks that have been repeated the 
 <p>San currently has this record, at 30</p>
 <img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/slew-terror-of-the-alley/slew-terror-of-the-alley-30-san-deoch-162.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: Insydia at 8
+2nd: Imioraye at 8
 <br/>
-3rd: Klue at 7
+3rd: Insydia at 8
 </details>
 </div>
 
@@ -875,12 +884,12 @@ These records are for various types of legend marks that have been repeated the 
 
 <div class="record-section">
 <h3>Slew Terror of the Garden</h3>
-<p>doels currently has this record, at 9</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/slew-terror-of-the-garden/slew-terror-of-the-garden-9-doels-deoch-41.png" />
+<p>konata currently has this record, at 18</p>
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/slew-terror-of-the-garden/slew-terror-of-the-garden-18-konata-deoch-74.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: CrazyCatWife at 4
+2nd: doels at 9
 <br/>
-3rd: Zayl at 4
+3rd: CrazyCatWife at 4
 </details>
 </div>
 
@@ -1005,7 +1014,7 @@ These records involve multiple types of legend marks
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: NaLyd at 255
 <br/>
-3rd: Brittany at 252
+3rd: Dylanlan at 255
 </details>
 </div>
 
@@ -1014,9 +1023,9 @@ These records involve multiple types of legend marks
 <p>DoomHealer currently has this record, at 192</p>
 <img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records//-192-doomhealer-deoch-undefined.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
-2nd: Faylawin at 177
+2nd: Trazarion at 188
 <br/>
-3rd: Pondy at 168
+3rd: Mirokou at 186
 </details>
 </div>
 
@@ -1053,7 +1062,7 @@ These are records for legend marks that are no longer obtainable
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Zethrian at 327
 <br/>
-3rd: Naena at 280
+3rd: TOMAR at 312
 </details>
 </div>
 
@@ -1114,6 +1123,6 @@ These are records for legend marks that are no longer obtainable
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: FatalRevenge at 57
 <br/>
-3rd: Aeacus at 50
+3rd: Muireadhach at 56
 </details>
 </div>
