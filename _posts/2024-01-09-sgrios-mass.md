@@ -11,53 +11,53 @@ The Sradagan guild's very first mass is quite fitting for such a squirrely group
 
 Sgrios's Shrine is not a very easy one to find, however. Protein nearly ended up meeting Sgrios in-person, merely by trying to visit his Shrine. Coming soon: reflective descriptions of these memories
 
-![Sgrios Welcome](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/sgrios-welcome.png){: width="100%" }
+![Sgrios Welcome]({{ site.img_url }}/sgrios/sgrios-welcome.png){: width="100%" }
 
-![Before Mass](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/pre-mass.png){: width="100%" }
+![Before Mass]({{ site.img_url }}/sgrios/pre-mass.png){: width="100%" }
 
-![Mass Starts](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/mass-start.png){: width="100%" }
+![Mass Starts]({{ site.img_url }}/sgrios/mass-start.png){: width="100%" }
 
-![Mass 1](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/mass-1.png){: width="100%" }
+![Mass 1]({{ site.img_url }}/sgrios/mass-1.png){: width="100%" }
 
-![Mass 2](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/mass-2.png){: width="100%" }
+![Mass 2]({{ site.img_url }}/sgrios/mass-2.png){: width="100%" }
 
-![Crasher Animation](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/crasher-bad.png){: width="100%" }
+![Crasher Animation]({{ site.img_url }}/sgrios/crasher-bad.png){: width="100%" }
 
-![Rikujo Joins Sgrios](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/rikujo-dark-side.png){: width="100%" }
+![Rikujo Joins Sgrios]({{ site.img_url }}/sgrios/rikujo-dark-side.png){: width="100%" }
 
-![Protein Retelling Journey](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-retelling-entry.png){: width="100%" }
+![Protein Retelling Journey]({{ site.img_url }}/sgrios/protein-retelling-entry.png){: width="100%" }
 
-![False](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/lies.png){: width="100%" }
+![False]({{ site.img_url }}/sgrios/lies.png){: width="100%" }
 
-![Spion Sgrios](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/spion-sgrios-1.png){: width="100%" }
+![Spion Sgrios]({{ site.img_url }}/sgrios/spion-sgrios-1.png){: width="100%" }
 
-![Protein Scarred](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-first-scar.png){: width="100%" }
+![Protein Scarred]({{ site.img_url }}/sgrios/protein-first-scar.png){: width="100%" }
 
-![Protein Contemplates Scar](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-contemplates-scar.png){: width="100%" }
+![Protein Contemplates Scar]({{ site.img_url }}/sgrios/protein-contemplates-scar.png){: width="100%" }
 
-![Protein Question](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-question.png){: width="100%" }
+![Protein Question]({{ site.img_url }}/sgrios/protein-question.png){: width="100%" }
 
-![Protein Confused](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-confused.png){: width="100%" }
+![Protein Confused]({{ site.img_url }}/sgrios/protein-confused.png){: width="100%" }
 
-![Mass End](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/mass-end.png){: width="100%" }
+![Mass End]({{ site.img_url }}/sgrios/mass-end.png){: width="100%" }
 
-![Protein Intrigue](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-intrigue.png){: width="100%" }
+![Protein Intrigue]({{ site.img_url }}/sgrios/protein-intrigue.png){: width="100%" }
 
-![Protein Considers Murder](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-considers-murder.png){: width="100%" }
+![Protein Considers Murder]({{ site.img_url }}/sgrios/protein-considers-murder.png){: width="100%" }
 
-![Protein Thanks](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-thanks.png){: width="100%" }
+![Protein Thanks]({{ site.img_url }}/sgrios/protein-thanks.png){: width="100%" }
 
-![Protein Leaves](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-leaves.png){: width="100%" }
+![Protein Leaves]({{ site.img_url }}/sgrios/protein-leaves.png){: width="100%" }
 
-![Protein Scared](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-ptsd.png){: width="100%" }
+![Protein Scared]({{ site.img_url }}/sgrios/protein-ptsd.png){: width="100%" }
 
-![Protein Finds a Friend](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-finds-friend.png){: width="100%" }
+![Protein Finds a Friend]({{ site.img_url }}/sgrios/protein-finds-friend.png){: width="100%" }
 
-![Protein Loses Friend](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-loses-friend.png){: width="100%" }
+![Protein Loses Friend]({{ site.img_url }}/sgrios/protein-loses-friend.png){: width="100%" }
 
-![Protein Disguise Ends](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-normal.png){: width="100%" }
+![Protein Disguise Ends]({{ site.img_url }}/sgrios/protein-normal.png){: width="100%" }
 
-![Protein Second Scar](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sgrios/protein-scar-2.png){: width="100%" }
+![Protein Second Scar]({{ site.img_url }}/sgrios/protein-scar-2.png){: width="100%" }
 
 Next Adventure: [Wolf of West Woodlands]({{ site.data.urls.ww_wolf }})
 

@@ -4,7 +4,7 @@ title: Guild
 permalink: /guild/
 ---
 
-![Sradagan Logo](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/sradagan/icons/logo-blank-background.png){: width="200" }
+![Sradagan Logo]({{ site.img_url }}/sradagan/icons/logo-blank-background.png){: width="200" }
 
 `Sradagan` is a guild of Aislings in Darkages, which formed as a Fellowship on January 8th, 2024 at around 10:07 AM MT, and was recreated on February 1st, 2024. It became an official guild on May 2nd, 2024, around 2pm MT. Its name means `little sparks` in Gaelic, and its primary goal is to help new or returning players in the world of Darkages!
 

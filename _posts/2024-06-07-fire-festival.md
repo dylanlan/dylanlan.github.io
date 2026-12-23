@@ -18,13 +18,13 @@ The Fire Nation guild hosted a weekend of fun Fire Festival events!
 
 A 3-part story related to the Fire Festival celebration.
 
-![Flames of Renewal](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/fire-festival/flames-of-renewal-1.png){: width="100%" }
+![Flames of Renewal]({{ site.img_url }}/adventures/fire-festival/flames-of-renewal-1.png){: width="100%" }
 
 # Fire Fashion
 
 A fashion contest where participants wore their hottest outfits for a panel of judges.
 
-![Fire Fashion](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/fire-festival/fire-fashion.png){: width="100%" }
+![Fire Fashion]({{ site.img_url }}/adventures/fire-festival/fire-fashion.png){: width="100%" }
 
 Winners:
 1. Phoenyx
@@ -43,7 +43,7 @@ A social deduction game hosted within Darkages itself! Based on: [Mafia](https:/
 
 An enticing game of chance where there are 3 boxes. You can attempt to open one for the price of a gold bar. One box has an amazing prize, one has just a gold bar, and one has a terrible prize (eg: beryl earrings).
 
-![Fire Casino](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/fire-festival/casino.png){: width="100%" }
+![Fire Casino]({{ site.img_url }}/adventures/fire-festival/casino.png){: width="100%" }
 
 # Wolf Fang Fist tournament
 

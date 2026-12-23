@@ -18,23 +18,23 @@ Or, you can follow along these screenshots, if you'd rather!
 
 New Aislings will spawn in the tutorial area by default, which has a wealth of information about the game, and even some monsters to practice killing!
 
-![Tutorial Entrance](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-entrance.png){: width="100%" }
+![Tutorial Entrance]({{ site.img_url }}/awakening/me/crios/tutorial-entrance.png){: width="100%" }
 
 Feel free to talk to Raghnall if you want to learn how to fight
 
-![Tutorial Combat](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-combat.png){: width="100%" }
+![Tutorial Combat]({{ site.img_url }}/awakening/me/crios/tutorial-combat.png){: width="100%" }
 
 If you walk up a bit, Bartley has a bunch of information about the game!
 
-![Tutorial Bartley](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-bartley.png){: width="100%" }
+![Tutorial Bartley]({{ site.img_url }}/awakening/me/crios/tutorial-bartley.png){: width="100%" }
 
 If it's too much to read through and you just wanna start killing things, it's recommended to at least click through the Interface section. It will teach you a couple nifty skills/spells in your `h` pane. `Look` can tell you what item is on the ground in front of you, and `nis` can tell you the current time in-game.
 
-![Look and Nis](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-nis.png){: width="100%" }
+![Look and Nis]({{ site.img_url }}/awakening/me/crios/tutorial-nis.png){: width="100%" }
 
 The Tutorial is littered with weak Kardi monsters - feel free to practice your combat on them!
 
-![Tutorial Kardi](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-kardi.png){: width="100%" }
+![Tutorial Kardi]({{ site.img_url }}/awakening/me/crios/tutorial-kardi.png){: width="100%" }
 
 After you finish the Tutorial, you will find yourself back in Mileth Inn. But you will have received some experience, and likely gained a level or two!
 
@@ -42,11 +42,11 @@ You will acquire 2 stat points for every level. You can apply them in the `g` pa
 
 Use caution, though! Stats can be a very limited resource. You might want to wait until you figure out which Class you want to be (more on that, later), before discovering that you wasted a stat point.
 
-![Tutorial Experience](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/tutorial-exp.png){: width="100%" }
+![Tutorial Experience]({{ site.img_url }}/awakening/me/crios/tutorial-exp.png){: width="100%" }
 
 After finishing the tutorial, you will end up in the Mileth Village Inn
 
-![Mileth Inn](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/mileth-inn.png){: width="100%" }
+![Mileth Inn]({{ site.img_url }}/awakening/me/crios/mileth-inn.png){: width="100%" }
 
 If you want to see the Chat Log, you can press `f`, or click the buttons to the right of the lower window.
 
@@ -58,15 +58,15 @@ You can direct-message another player by "Whispering" to them, by pressing `Shif
 
 If you ever get confused by which keys to use, there's a Hotkey reference that you can click - the `?` button in the bottom right of the screen.
 
-![Hotkeys](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/darkages/hotkeys.png){: width="100%" }
+![Hotkeys]({{ site.img_url }}/darkages/hotkeys.png){: width="100%" }
 
 If you want to leave the Mileth Inn - just walk with Arrow Keys (or right-click) towards the highlighted rug
 
-![Crios Awakens](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/crios-awakens.png){: width="100%" }
+![Crios Awakens]({{ site.img_url }}/awakening/me/crios/crios-awakens.png){: width="100%" }
 
 If you left-click on yourself (or press `a` twice), you can see more details about your Aisling. Oh my! Looks like this Aisling is missing all their equipment!
 
-![Aisling Profile](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/aisling-self.png){: width="100%" }
+![Aisling Profile]({{ site.img_url }}/awakening/me/crios/aisling-self.png){: width="100%" }
 
 There are various buildings and Non-Player-Characters (NPCs, called Mundanes) in Mileth Village.
 
@@ -74,29 +74,29 @@ If you ever get lost, you can use the X and Y coordinates on the lower part of t
 
 The Mileth Tavern is a good building to take note of - it often contains rumours of quests and adventures to be had! As well as some options to explore Mileth Politics. The Inn can be found at coordinates (71,54) in Mileth Village
 
-![Mileth Tavern Entrance](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/mileth-tavern-entrance.png){: width="100%" }
+![Mileth Tavern Entrance]({{ site.img_url }}/awakening/me/crios/mileth-tavern-entrance.png){: width="100%" }
 
 Ok, that was a ton of pre-amble...
 
 Where can you kill monsters?! Patience, young Aisling! If you're wanting an adventure, you can find a mysterious Crypt in Mileth Village, located at coordinates (93, 50)
 
-![Crypt Entrance](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/mileth-crypt-entrance.png){: width="100%" }
+![Crypt Entrance]({{ site.img_url }}/awakening/me/crios/mileth-crypt-entrance.png){: width="100%" }
 
 But be careful! Once inside, you'll be greeted by many vicious beasts. Mice, spiders, centipedes?! Oh my!
 
-![Crypt Monsters](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/mileth-crypt-monsters.png){: width="100%" }
+![Crypt Monsters]({{ site.img_url }}/awakening/me/crios/mileth-crypt-monsters.png){: width="100%" }
 
 If you slay foul monsters, you will gain experience points. Acquire enough, and you will grow another level - with even more stat points to learn!
 
-![Crypt Level Up](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/mileth-crypt-level-up.png){: width="100%" }
+![Crypt Level Up]({{ site.img_url }}/awakening/me/crios/mileth-crypt-level-up.png){: width="100%" }
 
 But which stats should I learn?! Great question, random visitor - I'm glad you asked! Let's head to the Temple of Choosing, which you can find at coordinates (95, 13).
 
-![Temple of Choosing](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/temple-of-choosing.png){: width="100%" }
+![Temple of Choosing]({{ site.img_url }}/awakening/me/crios/temple-of-choosing.png){: width="100%" }
 
 Inside, `Aoife` can sell you some class tutorial books, which can give details about your decision to make.
 
-![Aoife Guide Books](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/toc-books.png){: width="100%" }
+![Aoife Guide Books]({{ site.img_url }}/awakening/me/crios/toc-books.png){: width="100%" }
 
 The classes are similar to other RPG games - here's a quick tl;dr:
 
@@ -113,35 +113,35 @@ If you want more information about classes, refer to [vorlof.com](https://www.vo
 
 After you're confident in your decision, you can talk to `Aoife` again, and pick `Path Reception`.
 
-![Aoife](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/toc-aoife.png){: width="100%" }
+![Aoife]({{ site.img_url }}/awakening/me/crios/toc-aoife.png){: width="100%" }
 
 Stand in the centre to receive the next clue about where to find your class teacher. Physical attackers take the left door, and magic casters take the right door.
 
-![Temple Circles](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/stand-in-centre.png){: width="100%" }
+![Temple Circles]({{ site.img_url }}/awakening/me/crios/stand-in-centre.png){: width="100%" }
 
 Once you've found the class that you want to become, simply talk to the NPC, and choose to become the class. You can become the class by yourself, but if you have a friend of the same class, then they can guide you.
 
-![Become a Priest](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/become-priest.png){: width="100%" }
+![Become a Priest]({{ site.img_url }}/awakening/me/crios/become-priest.png){: width="100%" }
 
 If you check your profile again, it should now show that your Class is no longer Peasant!
 
-![Crios Priest](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/crios-priest.png){: width="100%" }
+![Crios Priest]({{ site.img_url }}/awakening/me/crios/crios-priest.png){: width="100%" }
 
 You can also check the skill tab, to see the list of skills and spells that you can learn. They will also show which stats you need, to learn them.
 
-![Spell Stats](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/need-stats.png){: width="100%" }
+![Spell Stats]({{ site.img_url }}/awakening/me/crios/need-stats.png){: width="100%" }
 
 If you can find Devlin in Mileth, she can teach quite a few spells (pick `Learn Secret`) to priests!
 
-![Devlin](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/devlin.png){: width="100%" }
+![Devlin]({{ site.img_url }}/awakening/me/crios/devlin.png){: width="100%" }
 
 Beag ioc is a very important spell - it heals other Aislings!
 
-![Beag Ioc](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/learn-beag-ioc.png){: width="100%" }
+![Beag Ioc]({{ site.img_url }}/awakening/me/crios/learn-beag-ioc.png){: width="100%" }
 
 You can test out your new spells in Mileth Crypt
 
-![Healing](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/me/crios/use-beag-ioc.png){: width="100%" }
+![Healing]({{ site.img_url }}/awakening/me/crios/use-beag-ioc.png){: width="100%" }
 
 
 Phew, that was a lot - you should take a break!

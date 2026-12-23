@@ -60,7 +60,7 @@ He was already the maximum level 99, he didn't have any spare stats to spend, an
 
 He had 41 Int, but needed an additional 37 Int stats to reach 78 Int to be able to learn the required Ard Ioc spell. This would be .... tricky for Tridemp.
 
-![Tridemp Stats](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/others/tridemp/tridemp-stats.png){: width="100%" }
+![Tridemp Stats]({{ site.img_url }}/awakening/others/tridemp/tridemp-stats.png){: width="100%" }
 
 ## Realization
 
@@ -101,11 +101,11 @@ We continued trying to reach out to the community for guidance, and received a l
 
 We continued trying to contact KRU. Tridemp and I both created a support ticket, hoping that two tickets would have more chance of being heard than one.
 
-![Kru Ticket](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/others/tridemp/support-ticket.png){: width="100%" }
+![Kru Ticket]({{ site.img_url }}/awakening/others/tridemp/support-ticket.png){: width="100%" }
 
 And we got a reply a week later! Apparently just an "auto-reply", though. This specific quest requires a lot of patience.
 
-![Kru Reply](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/awakening/others/tridemp/support-ticket-auto-reply.png){: width="100%" }
+![Kru Reply]({{ site.img_url }}/awakening/others/tridemp/support-ticket-auto-reply.png){: width="100%" }
 
 Next time, on USDA:
 - Will Tridemp be able to master?!

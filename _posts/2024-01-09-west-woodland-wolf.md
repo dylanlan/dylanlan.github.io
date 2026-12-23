@@ -14,17 +14,17 @@ There had been stories of a dwarf named Throttler, deep in the Woodlands of the 
 
 (Coming soon: more descriptions of these memories)
 
-![Wolf Start](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/wolf-start.png){: width="100%" }
+![Wolf Start]({{ site.img_url }}/adventures/west-woodland-wolf/wolf-start.png){: width="100%" }
 
-![Wolf Area](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/wolf-area.png){: width="100%" }
+![Wolf Area]({{ site.img_url }}/adventures/west-woodland-wolf/wolf-area.png){: width="100%" }
 
-![Wolf Found](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/wolf.png){: width="100%" }
+![Wolf Found]({{ site.img_url }}/adventures/west-woodland-wolf/wolf.png){: width="100%" }
 
-![Wolf End](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/wolf-end.png){: width="100%" }
+![Wolf End]({{ site.img_url }}/adventures/west-woodland-wolf/wolf-end.png){: width="100%" }
 
-![Protein Proud](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/protein-proud.png){: width="100%" }
+![Protein Proud]({{ site.img_url }}/adventures/west-woodland-wolf/protein-proud.png){: width="100%" }
 
-![Wolf Legend](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/west-woodland-wolf/wolf-legend.png){: width="100%" }
+![Wolf Legend]({{ site.img_url }}/adventures/west-woodland-wolf/wolf-legend.png){: width="100%" }
 
 Next Adventure: [Mileth College]({{ site.data.urls.protein_school }})
 

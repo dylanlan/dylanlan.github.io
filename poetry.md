@@ -34,6 +34,6 @@ Now, before, and then tonight.
 
 ## Original Poems In-Game
 
-![Protein Poem](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/poetry/protein-hope-and-might.png)
+![Protein Poem]({{ site.img_url }}/poetry/protein-hope-and-might.png)
 
 (Coming soon, more??)

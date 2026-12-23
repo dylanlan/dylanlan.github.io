@@ -12,18 +12,18 @@ Here are some recent adventures that the Aislings Brandyn, Broxy, and Nishioka p
 
 ## CR 30
 
-![CR 30](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/brox/cr30.png){: width="100%" }
+![CR 30]({{ site.img_url }}/adventures/brox/cr30.png){: width="100%" }
 
 
 ## CR 56
 
-![CR 56](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/brox/cr56.png){: width="100%" }
+![CR 56]({{ site.img_url }}/adventures/brox/cr56.png){: width="100%" }
 
 
 ## Picnic
 
-![Picnic](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/brox/picnic.png){: width="100%" }
+![Picnic]({{ site.img_url }}/adventures/brox/picnic.png){: width="100%" }
 
 ## Desert Dunes
 
-![Desert Dunes](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/brox/desert-dunes.png){: width="100%" }
+![Desert Dunes]({{ site.img_url }}/adventures/brox/desert-dunes.png){: width="100%" }

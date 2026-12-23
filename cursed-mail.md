@@ -13,7 +13,7 @@ Try to figure out which word in each of these mail letters is making it undelive
 
 Easiest
 
-![1-easy](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/1-easy.png){: width="100%" }
+![1-easy]({{ site.img_url }}/cursed-mail/1-easy.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 lollipop
@@ -22,7 +22,7 @@ lollipop
 
 Medium
 
-![2-medium](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/2-medium.png){: width="100%" }
+![2-medium]({{ site.img_url }}/cursed-mail/2-medium.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 bioinformatics
@@ -31,7 +31,7 @@ bioinformatics
 
 Hard
 
-![2-medium](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/3-hard.png){: width="100%" }
+![2-medium]({{ site.img_url }}/cursed-mail/3-hard.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 kafkaesque
@@ -40,7 +40,7 @@ kafkaesque
 
 Silly
 
-![2-medium](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/4-silly.png){: width="100%" }
+![2-medium]({{ site.img_url }}/cursed-mail/4-silly.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 thx
@@ -49,7 +49,7 @@ thx
 
 Harder (ChatGPT helped with these next two letters. I apologize for the word salad)
 
-![2-medium](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/5-harder.png){: width="100%" }
+![2-medium]({{ site.img_url }}/cursed-mail/5-harder.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 roflcopter
@@ -58,7 +58,7 @@ roflcopter
 
 Hardest
 
-![2-medium](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/cursed-mail/6-hardest.png){: width="100%" }
+![2-medium]({{ site.img_url }}/cursed-mail/6-hardest.png){: width="100%" }
 
 <details><summary>Answer:</summary>
 brbizzare

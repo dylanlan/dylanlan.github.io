@@ -56,35 +56,35 @@ Here are some screenshots of my initial adventures in Unora!
 
 There were a bunch of Mileth Crypt hunting parties happening!
 
-![Crypt Parties](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/crypt-party.png){: width="100%" }
+![Crypt Parties]({{ site.img_url }}/adventures/unora/release/crypt-party.png){: width="100%" }
 
 We managed to vanquish a terror of the crypt!
 
-![Crypt Terror](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/crypt-terror.png){: width="100%" }
+![Crypt Terror]({{ site.img_url }}/adventures/unora/release/crypt-terror.png){: width="100%" }
 
 You get a horse mount early on, which helps you travel faster!
 
-![Mount](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/mount.png){: width="100%" }
+![Mount]({{ site.img_url }}/adventures/unora/release/mount.png){: width="100%" }
 
 Deaths get announced to everyone online! RIP Viv, the first death of the open beta ;.;
 
-![First Death](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/first-death.png){: width="100%" }
+![First Death]({{ site.img_url }}/adventures/unora/release/first-death.png){: width="100%" }
 
 We played a custom arena mode called "Hidden Havoc", which involved trying to dodge both hidden Aislings and the spreading lava
 
-![Hidden Havoc](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/hidden-havoc.png){: width="100%" }
+![Hidden Havoc]({{ site.img_url }}/adventures/unora/release/hidden-havoc.png){: width="100%" }
 
 There are expansive "Wilderness" areas which allow you to walk directly between towns. They're often littered with various enemies, such as this giant Cow!
 
-![Cow](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/cow.png){: width="100%" }
+![Cow]({{ site.img_url }}/adventures/unora/release/cow.png){: width="100%" }
 
 Or this giant Ram!
 
-![Ram](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/ram.png){: width="100%" }
+![Ram]({{ site.img_url }}/adventures/unora/release/ram.png){: width="100%" }
 
 One of the many amazing Quality of Life improvements is that fishing is no longer a painful manual activity! Simple equip a fishing pole, have some bait in your inventory, and your Aisling will slowly fish over time, even if you're away from your keyboard! Fishing can help gain experience, as well as an ever-increasing legend mark!
 
-![Fishing](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/unora/release/fishing.png){: width="100%" }
+![Fishing]({{ site.img_url }}/adventures/unora/release/fishing.png){: width="100%" }
 
 These screenshots only scratch the surface of the game! Many more adventures await!
 

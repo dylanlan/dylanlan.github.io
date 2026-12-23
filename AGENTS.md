@@ -63,8 +63,8 @@ header: thumbnails/example-festival-header.png
 - The URL date comes from `date`, not from the file name.
 - Link to other pages through `_data/urls.yml` where an entry exists.
 - Images are hosted in S3, not in this repository. Don't add images to
-  `assets/img/`; the owner uploads them to the bucket. In posts and pages use the
-  full URL; in templates use `{{ site.img_url }}`. S3 paths are case-sensitive.
+  `assets/img/`; the owner uploads them to the bucket. Never hardcode the bucket URL: write
+  `{{ site.img_url }}/path/to/image.png` in posts, pages and templates. S3 paths are case-sensitive.
 
 ## Categories
 
