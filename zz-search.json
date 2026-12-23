@@ -11,7 +11,7 @@ sitemap: false
 {%- for group in groups -%}
 {%- assign items = site[group] -%}
 {%- for item in items -%}
-{%- if item.title and item.layout and item.url != "/404.html" -%}
+{%- if item.title and item.layout and item.url != "/404.html" and item.search != false -%}
 {%- assign text = item.content | replace: "<", " <" | strip_html | normalize_whitespace | strip -%}
 {%- if text != "" %}
 {"title": {{ item.title | jsonify }}, "url": {{ item.url | prepend: site.baseurl | jsonify }}, "text": {{ text | jsonify }}},

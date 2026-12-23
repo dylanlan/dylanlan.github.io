@@ -67,6 +67,12 @@ header: thumbnails/example-festival-header.png
   `assets/img/`; the owner uploads them to the bucket. Never hardcode the bucket URL: write
   `{{ site.img_url }}/path/to/image.png` in posts, pages and templates. S3 paths are case-sensitive.
 
+## Hiding from search
+
+Add `search: false` to the front matter of a post or page (jokes, work in
+progress) to leave it out of the search bar. It is still published and can be
+linked to. `sitemap: false` separately leaves it out of `sitemap.xml`.
+
 ## Categories
 
 - **The first category is the primary one.** Use a specific category where one fits
