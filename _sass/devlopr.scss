@@ -142,10 +142,6 @@ body {
     overflow-y:scroll;
 }
 
-.reactions-view {
-    color: var(--bold-color) !important;
-}
-
 .col-lg-12{
     padding-left: 0px !important;
     padding-top: 20px !important;
@@ -258,7 +254,6 @@ header {
     padding: 11px;
 }
 
-
 /* bootstrap override */
 .container-fluid {
     padding: 0px !important;
@@ -280,7 +275,7 @@ header {
     box-shadow: #000 0px 0px 8px;
 }
 
-#navbar-hamburger, #navbar-search{
+#navbar-hamburger {
     color: var(--bold-color) !important;
 }
 
@@ -299,11 +294,6 @@ header {
     border-color:transparent !important;
 }
 
-.navbar-brand-img{
-    width: 50px;
-    height: 50px;
-}
-
 .btn-dark {
     background-color:var(--button-background-color) !important;
     color: var(--bold-color) !important;
@@ -318,104 +308,14 @@ header {
     height: auto;
     margin: 15px;
 }
-
-.author_bio{
-    margin-top:5px;
-}
 .card-title {
     margin-bottom: .75rem !important;
-}
-
-.breadcrumb {
-    margin-top: 45px !important;
-    /* margin-right: 20px !important; */
-    margin-bottom: 20px !important;
-    font-size: 15px;
-    background-color: var(--card-background-color) !important;
 }
 
 #blog-post-container{
     margin-top: 20px;
     margin-left: -35px;
 }
-
-.snipcart-modal__container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    min-height: 100vh;
-    z-index: 10;
-    margin-top: 60px !important;
-    padding: 5px !important ;
-    background-color: var(--main-background-color) !important;
-}
-
-.snipcart-cart__content {
-    margin: 0 auto;
-    background-color: var(--main-background-color) !important;
-}
-
-.snipcart-modal {
-    position: relative;
-    margin: 25px auto !important;
-    max-width: 100%;
-    background-color: var(--main-background-color) !important;
-    min-height: 100vh;
-    height: 100%;
-}
-
-.snipcart-item-line {
-    background-color:var(--main-background-color) !important;
-    color: var(--bold-color) !important;
-    margin-bottom: 24px;
-    padding: 32px;
-    -webkit-box-shadow: 0 8px 24px rgba(231,235,237,.6);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
-}
-.snipcart-item-quantity {
-    color: var(--bold-color) !important;
-    margin-top: -2px;
-}
-.snipcart-cart-summary-fees {
-    color: var(--bold-color) !important;
-}
-
-.snipcart-cart-header {
-    background-color: var(--main-background-color) !important;
-    color: var(--bold-color) !important;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    padding-top: 16px;
-    padding-bottom: 16px;
-    padding-left: 16px;
-    padding-right: 16px;
-}
-
-.snipcart-modal__close-title {
-    color: coral !important;
-}
-.snipcart__button--icon {
-    border: 0px solid #f0f5f6 !important;
-}
-#snipcart-floating-cart{
-    margin-top: 90px !important;
-}
-
-.snipcart-cart-button--secondary {
-    color: --var(--bold-color) !important;
-    background-color: var(--button-background-color) !important;
-    padding: 16px;
-    text-transform: none;
-}
-.snipcart-payment-methods__title {
-    background-color:  var(--main-background-color) !important;
-}
-
 
 /* pagination */
 .pagination-link{
@@ -436,60 +336,16 @@ header {
     margin-left: 20px !important;
 }
 
-.jumbotron-heading{
-    font-size: 35px;
-}
-
 .lead {
     font-size: 1.30rem !important;
     font-weight: 600;
 }
 
-.fa {
-    display: inline-block;
-    font: normal normal normal 14px/1 FontAwesome;
-    font-size: 25px;
-    text-rendering: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    color: coral;
-}
-
-.product{
-    width: 29%;
-    float:left;
-}
-
 /* Share page buttons */
-.share-page {
-    text-align: center;
-    background: var(--button-background-color);
-    color: #111;
-    padding: 8px 15px;
-    border-radius: 5px;
-    margin: 1.5 * 1 * 0;
-
-    .share-text{
-        color: var(--main-text-color);
-    }
-}
-.fb_iframe_widget span{vertical-align:inherit !important;}
 
 /* floating btn for buy me coffee */
-#bmc-wbtn{
-    bottom: 40px !important;
-}
 
 /* Disqus */
-#reactions .reaction-items .reaction-item .reaction-item__text, #reactions-promotion .reaction-items .reaction-item .reaction-item__text {
-    margin-left: 8px;
-    color: var(--main-text-color) !important;
-}
-
-#reactions, #reactions-promotion {
-    margin-bottom: 10px;
-    color:var(--main-text-color) !important;
-}
 
 /* Gallery */
 /* image-gallery */
@@ -632,29 +488,6 @@ header {
 
 /* Homepage project cards*/
 
-#project-card{
-    margin: 0px !important;
-}
-#article{
-    margin-left: 35px !important;
-    margin-top: 20px !important;
-}
-.project_thumbnail{
-    text-align: center;
-}
-.project-img{
-    width:150px;
-    height:100px;
-}
-.project_details{
-    padding: 10px;
-}
-.project_links {
-    margin: 4px;
-    padding-top: 32px;
-    padding-left: 50px !important;
-}
-
 // #blog-posts-container{
 //     margin-left:20px !important;
 // }
@@ -665,7 +498,7 @@ header {
     grid-template-columns: 1fr 50fr 4fr;
 }
 
-#recent-articles,#recent-projects{
+#recent-articles {
     margin-top: 100px !important;
 }
 
@@ -700,64 +533,14 @@ header {
     background: transparent;
 }
 
-
 #profile-card {
     text-align: center;
-    #author-img{
-        text-align: center;
-    }
-    .profile-img {
-        width: 150px;
-        height: 150px;
-        margin-left: 20px;
-        border-radius: 50%;
-    }
-    .profile-name {
-        margin-top: 20px;
-    }
-    .profile-bio,
-    .profile-links {
-        margin-top: 5px;
-    }
-    .social-link {
-        color: var(--social-link-color) !important;
-        font-size: 15px;
-        padding: 5px;
-        margin: 2px;
-        text-decoration: none !important;
-    }
-    #header-nav{
-        float: right;
-        margin-inline-start: 45px;
-    }
-    #navigation{
-        margin-top:50px;
-    }
     .nav-link {
         font-size: 15px !important;
         color: var(--main-text-color);
         font-weight: 600;
     }
 
-}
-
-#author_projects {
-    .project-img {
-        width: 300px;
-        height: 200px;
-    }
-    #project-card{
-        margin-top:30px;
-    }
-    .project-link{
-        color: var(--link-color);
-    }
-}
-
-
-.company-logo {
-    width: 100px;
-    height: 100px;
 }
 
 .author-profile-img {
@@ -778,40 +561,12 @@ header {
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 }
 
-
 #newsletter_footer {
     background-color: var(--newsletter-background-color);
     color: var(--main-text-color);
     text-align: center;
     margin-top: 100px;
 }
-
-    #mc-embedded-subscribe-form {
-        width: 100%;
-        padding: 50px;
-    }
-
-    #mc_embed_signup_scroll_footer {
-        margin-left: 25%;
-        margin-right: 25%;
-        text-align: center;
-        font-size: 22px;
-    }
-
-    #mce-EMAIL_footer {
-        width: 400px;
-        padding: 14px;
-        color: #111;
-        border-color: #111;
-        background: bisque;
-        text-align: center;
-        text-transform: capitalize;
-        border: 1px solid #fff;
-    }
-
-    #mc-embedded-subscribe_footer {
-        margin-top: 30px;
-    }
 
 footer {
     width: 100%;
@@ -821,9 +576,6 @@ footer {
     background-color: var(--main-background-color);
     color: var(--main-text-color);
 }
-
-
-
 
 /* Responsive Media Queries */
 
@@ -850,53 +602,12 @@ footer {
               height: auto;
               width: 100%;
               padding: 1px;
-
-                 #author-img {
-                     margin-left: auto;
-                     margin-right: auto;
-                     width: 100%;
-                 }
-
-                 #author_details {
-                     text-align: center;
-                 }
           }
-
-            #mc-embedded-subscribe-form {
-                width: 100%;
-                padding: 50px;
-            }
-
-            #mc_embed_signup_scroll_footer {
-                margin-left: 5%;
-                margin-right: 5%;
-                text-align: center;
-                font-size: 12px;
-            }
-
-            #mce-EMAIL_footer {
-                width: 200px;
-                padding: 14px;
-                color: #111;
-                border-color: #fff;
-                text-align: center;
-                text-transform: capitalize;
-                border: 1px solid #fff;
-            }
-
-            #mc-embedded-subscribe_footer {
-                margin-top: 30px;
-            }
 
             .blog-post {
                 width: 100%;
                 height: auto;
                 margin: 20px !important;
-            }
-
-            .product{
-                width: auto;
-                float:left;
             }
             #topNav {
                 padding-left:  0px;
@@ -929,53 +640,12 @@ footer {
         height: auto;
         width: 100%;
         padding: 1px;
-
-           #author-img {
-               margin-left: auto;
-               margin-right: auto;
-               width: 100%;
-           }
-
-           #author_details {
-               text-align: center;
-           }
     }
-
-      #mc-embedded-subscribe-form {
-          width: 100%;
-          padding: 50px;
-      }
-
-      #mc_embed_signup_scroll_footer {
-          margin-left: 5%;
-          margin-right: 5%;
-          text-align: center;
-          font-size: 12px;
-      }
-
-      #mce-EMAIL_footer {
-          width: 200px;
-          padding: 14px;
-          color: #111;
-          border-color: #fff;
-          text-align: center;
-          text-transform: capitalize;
-          border: 1px solid #fff;
-      }
-
-      #mc-embedded-subscribe_footer {
-          margin-top: 30px;
-      }
 
       .blog-post {
           width: 100%;
           height: auto;
           margin: 20px !important;
-      }
-
-      .product{
-          width: auto;
-          float:left;
       }
       #topNav {
           padding-left:  0px;
@@ -1013,15 +683,6 @@ footer {
             height: auto;
             width: 100%;
             padding: 11px;
-
-            #author-img{
-                margin-left:auto;
-                margin-right: auto;
-                width:100%;
-            }
-            #author_details{
-                text-align: center;
-            }
         }
 
         #topNav {
@@ -1029,52 +690,12 @@ footer {
             padding-right: 0px;
         }
 
-          #mc-embedded-subscribe-form {
-              width: 100%;
-              padding: 50px;
-          }
-
-          #mc_embed_signup_scroll_footer {
-              margin-left: 5%;
-              margin-right: 5%;
-              text-align: center;
-              font-size: 12px;
-          }
-
-          #mce-EMAIL_footer {
-              width: 200px;
-              padding: 14px;
-              color: #111;
-              border-color: #fff;
-              text-align: center;
-              text-transform: capitalize;
-              border: 1px solid #fff;
-          }
-
-          #mc-embedded-subscribe_footer {
-              margin-top: 30px;
-          }
-
           .blog-post {
                 width: 100%;
                 height: auto;
                 margin: 20px !important;
             }
-
-            .product{
-                width: auto;
-                float:left;
-            }
  }
-
-
- /* Github Follow Button */
-.widget-lg .btn, .widget-lg .social-count {
-    height: 35px !important;
-    padding: 10px 30px 1px !important;
-    font-size: 15px !important;
-    line-height: 20px !important;
-}
 
 // TODO: update images?
  .switch {
@@ -1101,7 +722,6 @@ footer {
      background-size: cover;
      transition: background-image 1s ease-in-out;
  }
-
 
  .switch:after {
      content: '';
@@ -1134,8 +754,6 @@ footer {
      }
  }
 
-
-
  .switch:checked:after {
      animation: on .7s forwards cubic-bezier(.8, .5, .2, 1.4);
      box-shadow: inset -5px -5px 4px rgba(53, 53, 53, 0.3);
@@ -1157,7 +775,6 @@ footer {
          width: 46px;
      }
  }
-
 
  .switch:checked:before {
      content: '';
@@ -1207,8 +824,6 @@ footer {
          filter: blur(1px);
      }
  }
-
-
 
  .switch:before {
      content: '';
@@ -1318,7 +933,6 @@ footer {
 .highlight .gu { color: #75715e; } /* Generic.Subheading & Diff Unified/Comment? */
 .highlight .gd { color: #f92672; } /* Generic.Deleted & Diff Deleted */
 .highlight .gi { color: #a6e22e; } /* Generic.Inserted & Diff Inserted */
-
 
 /* Specific page styling */
 .infoTooltip {

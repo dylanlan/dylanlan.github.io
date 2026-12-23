@@ -59,14 +59,6 @@ hr { color: gray; border-top-color: rgba(0, 0, 0, 0.1); opacity: 1; }
   --bs-card-title-spacer-y: 0.75rem;
   color: inherit;
 }
-.breadcrumb {
-  --bs-breadcrumb-padding-x: 1rem;
-  --bs-breadcrumb-padding-y: 0.75rem;
-  --bs-breadcrumb-margin-bottom: 1rem;
-  --bs-breadcrumb-item-padding-x: 0.5rem;
-  --bs-breadcrumb-bg: #e9ecef;
-  --bs-breadcrumb-border-radius: 0.25rem;
-}
 .pagination {
   --bs-pagination-color: #007bff;
   --bs-pagination-active-bg: #007bff;

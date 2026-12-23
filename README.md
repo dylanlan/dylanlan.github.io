@@ -3,13 +3,20 @@
 
 ## Running locally
 
-1. Install ruby and jekyll: https://jekyllrb.com/docs/installation/
+1. Install Ruby: https://jekyllrb.com/docs/installation/
 2. Run `bundle install`
-3. Run `bundle exec jekyll serve --livereload --incremental` (or the `./start.ps1` script on Windows)
+3. Run `./start.ps1`, then open http://localhost:4000. It reloads the browser as you
+   edit, and restarts the server when `_config.yml` changes. Elsewhere than Windows,
+   run `bundle exec jekyll serve --livereload`.
+
+`./clean.ps1` removes the build output and caches.
+
+Pushing to `main` publishes the site through GitHub Pages. See [AGENTS.md](AGENTS.md)
+for how the project is laid out.
 
 ## Licence
 
-The theme is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT). You can do anything you want, including projects for your clients, as long as you mention an attribution back.
-
-See the original [Licence](https://github.com/sujaykundu777/devlopr-jekyll/blob/master/LICENSE) file
-
+This site started from the [devlopr](https://github.com/sujaykundu777/devlopr-jekyll)
+Jekyll theme, which is available under the
+[MIT License](https://github.com/sujaykundu777/devlopr-jekyll/blob/master/LICENSE).
+This repository's own [LICENSE](LICENSE) file has the full terms.
