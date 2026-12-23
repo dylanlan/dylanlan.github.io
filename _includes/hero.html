@@ -13,6 +13,30 @@
   margin-top: 50px;
 }
 
+/* Home page buttons: lift and change colour when pointed at or tabbed to.
+   !important beats the theme's link colour. */
+.jumbotron-btns .btn {
+  margin: 0 4px;
+  color: #212529 !important;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.jumbotron-btns .btn-light {
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: #ffe8a1;
+  --bs-btn-hover-border-color: #ffc107;
+}
+.jumbotron-btns .btn-warning {
+  --bs-btn-hover-bg: #ff9800;
+  --bs-btn-hover-border-color: #ff9800;
+}
+.jumbotron-btns .btn:hover,
+.jumbotron-btns .btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
 .jumbotron-heading, .lead {
   color: #fff;
   background-color: #382818;
@@ -33,11 +57,7 @@
   </span>
   <!-- uncomment/modify buttons as you want-->
   <div class="jumbotron-btns">
-    <a href="{{site.url}}{{site.baseurl}}/get-started">
-      <button class="btn btn-md btn-warning"> <strong>Get Started</strong> </button>
-    </a>
-    <a href="{{site.url}}{{site.baseurl}}/about">
-      <button class="btn btn-md btn-default"> <strong>About</strong> </button>
-     </a>
+    <a class="btn btn-warning" href="{{site.url}}{{site.baseurl}}/get-started"><strong>Get Started</strong></a>
+    <a class="btn btn-light" href="{{site.url}}{{site.baseurl}}/about"><strong>About</strong></a>
   </div>
 </div>
