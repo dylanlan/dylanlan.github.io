@@ -1,0 +1,160 @@
+/* Search bar in the top menu (assets/js/search.js) */
+.site-search-nav {
+    flex: 0 1 auto;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    margin-left: auto;
+    min-width: 0;
+
+    .site-search-nav__search {
+        min-width: 0;
+        margin-right: 8px;
+    }
+}
+
+.site-search {
+    position: relative;
+
+    input {
+        width: 200px;
+        max-width: 100%;
+        height: 38px;
+        padding: 0 14px;
+        border: 1px solid var(--light-border-color);
+        border-radius: 20px;
+        background-color: var(--card-background-color);
+        color: var(--main-text-color);
+    }
+}
+
+.site-search__results {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1050;
+    width: 420px;
+    max-height: 70vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    border: 1px solid var(--light-border-color);
+    border-radius: 8px;
+    background-color: var(--card-background-color);
+    color: var(--main-text-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+
+    mark {
+        padding: 0;
+        background: transparent;
+        color: var(--link-color);
+        font-weight: bold;
+    }
+}
+
+.site-search__item + .site-search__item {
+    border-top: 1px solid var(--light-border-color);
+}
+
+.site-search__link {
+    display: block;
+    padding: 8px 14px;
+    color: var(--main-text-color) !important;
+
+    &:hover {
+        text-decoration: none !important;
+    }
+}
+
+.site-search__item:hover,
+.site-search__item.is-active {
+    background-color: var(--main-background-color);
+}
+
+.site-search__title {
+    display: block;
+    font-weight: bold;
+    color: var(--link-color);
+}
+
+.site-search__snippet {
+    display: block;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.site-search__message {
+    padding: 10px 14px;
+}
+
+/* make room for the search box next to the menu links */
+@media (min-width: 992px) and (max-width: 1299.98px) {
+    #topNav {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+}
+
+/* the menu collapses below this width */
+@media (max-width: 991.98px) {
+    #topNav .navbar-collapse {
+        order: 3; /* the open menu goes below the search bar */
+    }
+
+    /* use the whole screen width for the results, not just the width of the search box */
+    .site-search {
+        position: static;
+    }
+
+    .site-search__results {
+        top: 100%;
+        left: 8px;
+        right: 8px;
+        width: auto;
+    }
+}
+
+/* on phones the box is a search icon until tapped, then it covers the header */
+@media (max-width: 575.98px) {
+    #topNav {
+        padding-left: 8px;
+        padding-right: 8px;
+
+        .navbar-brand {
+            margin-right: 4px;
+        }
+    }
+
+    .site-search-nav .site-search-nav__search {
+        margin-right: 0;
+    }
+
+    .site-search input {
+        width: 38px;
+        padding: 0;
+        color: transparent;
+        cursor: pointer;
+        background: var(--card-background-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") center / 20px no-repeat;
+
+        &::placeholder {
+            color: transparent;
+        }
+
+        &:focus {
+            position: absolute;
+            top: 11px;
+            left: 8px;
+            z-index: 2;
+            width: calc(100% - 16px);
+            padding: 0 14px;
+            color: var(--main-text-color);
+            cursor: text;
+            background-image: none;
+
+            &::placeholder {
+                color: var(--light-text-color);
+            }
+        }
+    }
+}

@@ -43,6 +43,7 @@ bundle install
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
 | `_layouts/`, `_includes/` | Templates |
+| `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching |
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |
 | `_data/galleries/`, `gallery/` | Photo galleries |
 | `assets/` | CSS, JS, images, data files and vendored `bower_components` |

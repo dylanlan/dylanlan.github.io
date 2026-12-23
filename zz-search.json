@@ -1,0 +1,23 @@
+---
+# The index used by the search bar (assets/js/search.js).
+# Jekyll renders pages in file name order. This file is named to sort last, so the
+# other pages are already rendered when their content is copied into the index.
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- assign groups = "posts,pages" | split: "," -%}
+{%- for group in groups -%}
+{%- assign items = site[group] -%}
+{%- for item in items -%}
+{%- if item.title and item.layout and item.url != "/404.html" -%}
+{%- assign text = item.content | replace: "<", " <" | strip_html | normalize_whitespace | strip -%}
+{%- if text != "" %}
+{"title": {{ item.title | jsonify }}, "url": {{ item.url | prepend: site.baseurl | jsonify }}, "text": {{ text | jsonify }}},
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor %}
+null
+]
