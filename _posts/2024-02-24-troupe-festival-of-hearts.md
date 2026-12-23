@@ -2,9 +2,11 @@
 layout: post
 title:  Festival of Hearts 2024
 date:   2024-02-24
-categories: [adventures, events]
-permalink: /adventures/2024/02/24/troupe-festival-of-hearts/
-redirect_from: /adventure/2024/02/24/troupe-festival-of-hearts/
+categories: [events, adventures]
+permalink: /events/2024/02/24/troupe-festival-of-hearts/
+redirect_from:
+  - /adventures/2024/02/24/troupe-festival-of-hearts/
+  - /adventure/2024/02/24/troupe-festival-of-hearts/
 thumbnail: thumbnails/troupe-foh-lovers-garden.png
 header: thumbnails/troupe-foh-2024-header.png
 ---

@@ -1,9 +1,9 @@
-
-            {% for tag in site.categories %} {% capture tag_name %}{{ tag | first }}{% endcapture %}
-            <div id="#{{ tag_name | slugize }}"></div>
-            <li class="tag-head">
-                <a href="{{ site.baseurl }}/blog/categories/{{ tag_name | slugify }}/">{{ tag_name }}</a>
-            </li>
-            <a name="{{ tag_name | slugize }}"></a>
-
-            {% endfor %}
+<ul>
+  {% assign sorted_categories = site.categories | sort %}
+  {% for item in sorted_categories %}
+  {% assign name = item | first %}
+  <li class="tag-head">
+    <a href="{{ site.baseurl }}/blog/categories/{{ name | slugify }}/">{{ name }}</a> ({{ item[1] | size }})
+  </li>
+  {% endfor %}
+</ul>

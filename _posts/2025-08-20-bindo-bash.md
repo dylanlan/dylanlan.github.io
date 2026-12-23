@@ -2,9 +2,11 @@
 layout: post
 title: Bindo's Bash
 date: 2025-08-20
-categories: [adventures, events]
-permalink: /adventures/2025/08/20/bindo-bash/
-redirect_from: /adventure/2025/08/20/bindo-bash/
+categories: [events, adventures]
+permalink: /events/2025/08/20/bindo-bash/
+redirect_from:
+  - /adventures/2025/08/20/bindo-bash/
+  - /adventure/2025/08/20/bindo-bash/
 thumbnail: thumbnails/bindo-bash-thumbnail.png
 header: thumbnails/bindo-bash-header.png
 ---

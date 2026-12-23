@@ -2,9 +2,11 @@
 layout: post
 title: Community Fair
 date: 2026-06-20
-categories: [adventures, events]
-permalink: /adventures/2026/06/20/community-fair/
-redirect_from: /adventure/2026/06/20/community-fair/
+categories: [events, adventures]
+permalink: /events/2026/06/20/community-fair/
+redirect_from:
+  - /adventures/2026/06/20/community-fair/
+  - /adventure/2026/06/20/community-fair/
 thumbnail: thumbnails/community-fair-thumbnail.png
 header: thumbnails/community-fair-header.png
 ---

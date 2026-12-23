@@ -2,9 +2,11 @@
 layout: post
 title: Fire Spirit Mass
 date: 2026-09-27
-categories: [adventures, religion]
-permalink: /adventures/2026/09/27/fire-spirit-mass/
-redirect_from: /adventure/2026/09/27/fire-spirit-mass/
+categories: [religion, adventures]
+permalink: /religion/2026/09/27/fire-spirit-mass/
+redirect_from:
+  - /adventures/2026/09/27/fire-spirit-mass/
+  - /adventure/2026/09/27/fire-spirit-mass/
 thumbnail: thumbnails/fire-spirit-mass-thumbnail.png
 header: thumbnails/fire-spirit-mass-header.png
 ---

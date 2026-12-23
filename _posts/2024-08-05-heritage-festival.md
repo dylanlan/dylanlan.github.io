@@ -2,9 +2,11 @@
 layout: post
 title: Heritage Festival
 date: 2024-08-05
-categories: [adventures, events]
-permalink: /adventures/2024/08/05/heritage-festival/
-redirect_from: /adventure/2024/08/05/heritage-festival/
+categories: [events, adventures]
+permalink: /events/2024/08/05/heritage-festival/
+redirect_from:
+  - /adventures/2024/08/05/heritage-festival/
+  - /adventure/2024/08/05/heritage-festival/
 thumbnail: thumbnails/heritage-festival-thumbnail.png
 header: thumbnails/heritage-festival-header.png
 ---

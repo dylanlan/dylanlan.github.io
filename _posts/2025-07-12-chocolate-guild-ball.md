@@ -2,9 +2,11 @@
 layout: post
 title: Chocolate Guild Ball
 date: 2025-07-12
-categories: [adventures, events]
-permalink: /adventures/2025/07/12/chocolate-guild-ball/
-redirect_from: /adventure/2025/07/12/chocolate-guild-ball/
+categories: [events, adventures]
+permalink: /events/2025/07/12/chocolate-guild-ball/
+redirect_from:
+  - /adventures/2025/07/12/chocolate-guild-ball/
+  - /adventure/2025/07/12/chocolate-guild-ball/
 thumbnail: thumbnails/chocolate-guild-ball-thumbnail.png
 header: thumbnails/chocolate-guild-ball-header.png
 ---
@@ -53,8 +55,6 @@ Pann:
 ![pann](/assets/img/adventures/chocolate-guild-ball/pann.png)
 
 Saeris (missing a screenshot):
-
-![saeris](/assets/img/adventures/chocolate-guild-ball/saeris.png)
 
 
 

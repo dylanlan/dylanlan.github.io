@@ -2,9 +2,11 @@
 layout: post
 title: Two Sentence Horror
 date: 2025-02-23
-categories: [adventures, college]
-permalink: /adventures/2025/02/23/two-sentence-horror/
-redirect_from: /adventure/2025/02/23/two-sentence-horror/
+categories: [college, adventures]
+permalink: /college/2025/02/23/two-sentence-horror/
+redirect_from:
+  - /adventures/2025/02/23/two-sentence-horror/
+  - /adventure/2025/02/23/two-sentence-horror/
 thumbnail: thumbnails/two-sentence-horror-thumbnail.png
 header: thumbnails/two-sentence-horror-header.png
 ---

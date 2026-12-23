@@ -2,9 +2,11 @@
 layout: post
 title: Deoch Mass by SradGar
 date: 2025-07-04
-categories: [adventures, religion]
-permalink: /adventures/2025/07/04/sradgar-deoch-mass/
-redirect_from: /adventure/2025/07/04/sradgar-deoch-mass/
+categories: [religion, adventures]
+permalink: /religion/2025/07/04/sradgar-deoch-mass/
+redirect_from:
+  - /adventures/2025/07/04/sradgar-deoch-mass/
+  - /adventure/2025/07/04/sradgar-deoch-mass/
 thumbnail: thumbnails/sradgar-mass-thumbnail.png
 header: thumbnails/sradgar-mass-header.png
 ---

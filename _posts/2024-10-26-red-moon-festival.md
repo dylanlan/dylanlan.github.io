@@ -2,9 +2,11 @@
 layout: post
 title: Red Moon Festival
 date: 2024-10-26
-categories: [adventures, events]
-permalink: /adventures/2024/10/26/red-moon-festival/
-redirect_from: /adventure/2024/10/26/red-moon-festival/
+categories: [events, adventures]
+permalink: /events/2024/10/26/red-moon-festival/
+redirect_from:
+  - /adventures/2024/10/26/red-moon-festival/
+  - /adventure/2024/10/26/red-moon-festival/
 thumbnail: thumbnails/red-moon-festival-thumbnail.png
 header: thumbnails/red-moon-festival-header.png
 ---

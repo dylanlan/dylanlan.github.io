@@ -2,9 +2,11 @@
 layout: post
 title: Bindo Video
 date: 2025-05-30
-categories: [adventures, news]
-permalink: /adventures/2025/05/30/bindo-video/
-redirect_from: /adventure/2025/05/30/bindo-video/
+categories: [news, adventures]
+permalink: /news/2025/05/30/bindo-video/
+redirect_from:
+  - /adventures/2025/05/30/bindo-video/
+  - /adventure/2025/05/30/bindo-video/
 thumbnail: thumbnails/bindo-video-thumbnail.png
 header: thumbnails/bindo-video-header.png
 ---

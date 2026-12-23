@@ -2,9 +2,11 @@
 layout: post
 title: Pet Appreciation Festival
 date: 2025-04-12
-categories: [adventures, events]
-permalink: /adventures/2025/04/12/pet-festival/
-redirect_from: /adventure/2025/04/12/pet-festival/
+categories: [events, adventures]
+permalink: /events/2025/04/12/pet-festival/
+redirect_from:
+  - /adventures/2025/04/12/pet-festival/
+  - /adventure/2025/04/12/pet-festival/
 thumbnail: thumbnails/pet-festival-thumbnail.png
 header: thumbnails/pet-festival-header.png
 ---

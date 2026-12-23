@@ -150,6 +150,31 @@ jekyll_admin:
 # firebase - For Firebase Hosting
 
 exclude:
+  # Project files that should not be published
+  - README.md
+  - TODO.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - SECURITY.md
+  - LICENSE
+  - DEPLOY_STRATEGY
+  - Dockerfile
+  - docker-compose-dev.yml
+  - docker-compose-prod.yml
+  - Procfile
+  - Rakefile
+  - app.json
+  - bower.json
+  - clean.ps1
+  - start.ps1
+  - config.ru
+  - devlopr.gemspec
+  - firebase.json
+  - netlify.toml
+  - nginx/
+  - screenshots/
+  - admin/
+  - build/
   - .sass-cache/
   - .jekyll-cache/
   - gemfiles/

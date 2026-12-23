@@ -2,9 +2,11 @@
 layout: post
 title: Aisling Exchange Site
 date: 2026-03-25
-categories: [adventures, news]
-permalink: /adventures/2026/03/25/aisling-exchange/
-redirect_from: /adventure/2026/03/25/aisling-exchange/
+categories: [news, adventures]
+permalink: /news/2026/03/25/aisling-exchange/
+redirect_from:
+  - /adventures/2026/03/25/aisling-exchange/
+  - /adventure/2026/03/25/aisling-exchange/
 thumbnail: thumbnails/aisling-exchange.png
 header: thumbnails/aisling-exchange-header.png
 ---

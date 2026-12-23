@@ -2,9 +2,11 @@
 layout: post
 title:  Fire Festival
 date:   2024-06-07
-categories: [adventures, events]
-permalink: /adventures/2024/06/07/fire-festival/
-redirect_from: /adventure/2024/06/07/fire-festival/
+categories: [events, adventures]
+permalink: /events/2024/06/07/fire-festival/
+redirect_from:
+  - /adventures/2024/06/07/fire-festival/
+  - /adventure/2024/06/07/fire-festival/
 thumbnail: thumbnails/fire-festival-thumbnail.png
 header: thumbnails/fire-festival-header.png
 ---
