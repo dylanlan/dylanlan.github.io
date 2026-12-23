@@ -151,11 +151,6 @@ jekyll_admin:
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
 
-### Switching Deployment Strategy (in DEPLOY_STRATEGY) file change the key accordingly:
-# none - For no default
-# gh-pages - For Github Pages
-# firebase - For Firebase Hosting
-
 exclude:
   # Project files that should not be published
   - AGENTS.md
@@ -165,22 +160,8 @@ exclude:
   - CODE_OF_CONDUCT.md
   - SECURITY.md
   - LICENSE
-  - DEPLOY_STRATEGY
-  - Dockerfile
-  - docker-compose-dev.yml
-  - docker-compose-prod.yml
-  - Procfile
-  - Rakefile
-  - app.json
-  - bower.json
   - clean.ps1
   - start.ps1
-  - config.ru
-  - devlopr.gemspec
-  - firebase.json
-  - netlify.toml
-  - nginx/
-  - screenshots/
   - admin/
   - build/
   - .sass-cache/

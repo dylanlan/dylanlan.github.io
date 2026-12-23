@@ -11,9 +11,6 @@ theme leftovers remain.
 ## Deployment
 
 - **GitHub Pages builds the site itself from `main`.** Pushing to `main` publishes.
-- `DEPLOY_STRATEGY` is `none`, so `.github/workflows/deploy.yml` deploys nothing.
-  `netlify.toml`, `firebase.json`, Docker files and `Procfile` are not how the live
-  site is published.
 - GitHub Pages runs Jekyll in safe mode: **custom `_plugins/` are ignored.** Only
   [plugins GitHub Pages supports](https://pages.github.com/versions/) work.
 - The live site uses GitHub Pages' Jekyll version, which is older than the Jekyll 4

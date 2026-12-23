@@ -1,6 +1,6 @@
 New TODO:
 
-1. Automatic checks on GitHub (implemented; still to confirm on GitHub)
+1. Automatic checks on GitHub (done)
     - `.github/workflows/check-site.yml` builds the site and runs `.github/scripts/check_links.py`.
     - After the first push, check the Actions tab shows "Check site" passing.
 2. Fix the phone layout
@@ -9,10 +9,8 @@ New TODO:
     - Check several page types at 360px, plus desktop widths, for no sideways scrolling.
 3. Faster page loads (done)
     - Gallery thumbnails load lazily; lightGallery and the typing effect only load where used; the unused GitHub buttons script and jquery.easing are gone.
-4. More tidying (confirm the list with me before deleting)
-    - Unused hosting files: `Dockerfile`, `docker-compose-*.yml`, `netlify.toml`, `firebase.json`, `.firebaserc`, `nginx/`, `Procfile`, `app.json`, `config.ru`, and `.github/workflows/deploy.yml` with `DEPLOY_STRATEGY` (it deploys nothing).
-    - Remove their entries under `exclude:` in `_config.yml`.
-    - Styles left from the old search overlay ("Search Overlay" / `.search-form-container` in `_sass/devlopr.scss`).
+4. More tidying (done)
+    - Removed unused hosting files, theme leftovers and the old search overlay styles. Kept the community files (CODE_OF_CONDUCT etc.).
 5. Stop the admin editor saving images into the repo
     - `admin/config.yml` has `media_folder: assets/img/posts`, but images now live in S3 (`img_url` in `_config.yml`).
     - `admin/` isn't published, and the `jekyll-admin` gem also provides a local editor. Ask me whether I use either; if not, remove them.

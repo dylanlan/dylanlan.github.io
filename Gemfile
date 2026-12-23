@@ -5,7 +5,6 @@ gem 'bundler', '~> 2.3.7'
 gem 'faraday-retry'
 gem 'backports', '~> 3.24'
 gem 'kramdown'
-gem 'puma'
 
 
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
@@ -15,7 +14,6 @@ gem 'puma'
 # Plugins
 group :jekyll_plugins do
     gem 'devlopr', '~> 0.4.5'
-    gem 'jgd', '~> 1.14'
     # TODO: figure out if I need feed or seo-tag???
     # gem 'jekyll-feed', '~> 0.17.0'
     gem 'jekyll-paginate', '~> 1.1.0'
