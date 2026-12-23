@@ -102,6 +102,11 @@ collections:
 defaults:
   -
     scope:
+      path: "pages"
+    values:
+      permalink: /:basename/
+  -
+    scope:
       path: "gallery"
     values:
       permalink: /:path/:basename:output_ext

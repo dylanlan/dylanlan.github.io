@@ -40,7 +40,7 @@ bundle install
 | Path | Contents |
 |---|---|
 | `_posts/` | Blog posts ("Adventure Log") |
-| `*.md` in the root | Standalone pages (guides, records, tools) |
+| `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
 | `_layouts/`, `_includes/` | Templates |
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |

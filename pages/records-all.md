@@ -1,3 +1,8 @@
+---
+layout: default
+title: Simple Legend Marks
+permalink: /records-all/
+---
 # Simple Legend Marks
 
 These records are for various types of legend marks that have been repeated the most times!
