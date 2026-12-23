@@ -12,7 +12,7 @@
   const ALL_CLASSES = [...BASE_CLASSES, ...ADVANCED_CLASSES];
 
   const CATEGORY_ORDER = ['Class', 'Quest', 'Daily Quest', 'Religious', 'Political', 'Guild', 'College', 'Arena', 'Pet', 'Event', 'Other'];
-  const CLASS_INFERENCE_IGNORED_GROUPS = ['Subbing'];
+  const SUBCLASS_GROUP = 'Subbing';
 
   const STATUS = {
     acquired: { label: 'Acquired' },
@@ -40,10 +40,10 @@
     'Slew Terror of the Garden',
     'Slew Terror of the Alley',
   ];
-  const SUBCLASS_ATTEMPT_MARKS = ['Warrior', 'Monk', 'Rogue', 'Priest', 'Wizard'].map(c => `Attempting ${c} Dedication`);
+  const SUBCLASS_MARKS = BASE_CLASSES.flatMap(c => [`Attempting ${c} Dedication`, `${c} Dedication`]);
   const CUSTOM_RULES = [
     { marks: LEVEL_LOCKED_MARKS, check: ctx => ctx.isMaster && 'Level-locked quest, and this Aisling has already mastered' },
-    { marks: SUBCLASS_ATTEMPT_MARKS, check: ctx => ctx.isMaster && 'Already mastered, so cannot subclass' },
+    { marks: SUBCLASS_MARKS, check: ctx => ctx.isMaster && 'Already mastered, so cannot subclass' },
     { marks: ['Great Soldier of the Goblin War'], check: ctx => ctx.player.advanced && 'Not available to Medenian classes' },
   ];
 
@@ -181,38 +181,38 @@
   }
 
   /* Works out which class(es) the Aisling has from the class-exclusive marks they hold.
-     Subclassing means one Aisling can hold marks from several classes, so this collects every class
-     with evidence ("held") rather than picking one, and only labels a primary class for display:
-     an advanced-class mark ("Learned Archer AB40...") is decisive, otherwise the API's class breaks
-     ties. Marks for any held class are treated as available, so nothing is wrongly ruled out. */
+     A "<Class> Dedication" mark means they subclassed out of that class ("former"), and can't get any
+     more of its marks, even though they may hold some. Otherwise this collects every class with
+     evidence ("held") rather than picking one, and only labels a primary class for display: an
+     advanced-class mark ("Learned Archer AB40...") is decisive, otherwise the API's class breaks ties.
+     Marks for any held class are treated as available, so nothing is wrongly ruled out. */
   function resolveClass(acquiredMarks, apiClassName, override) {
     if (override) {
       return {
         label: override, also: [], classes: classSet(override), advanced: ADVANCED_TO_BASE[override] ? override : null,
-        source: 'manual', evidence: [],
+        source: 'manual', evidence: [], former: new Set(),
       };
     }
 
     const advScores = {};
     const strong = {};   // base class -> marks that only one base class can have
     const weak = {};     // base class -> share of marks several base classes can have
-    const subs = new Set();
     const evidence = [];
+    const former = new Set(acquiredMarks
+      .filter(mark => mark.uniqueGroup === SUBCLASS_GROUP)
+      .flatMap(mark => mark.classes.map(baseOf)));
     acquiredMarks.forEach(mark => {
-      if (!mark.classes.length) return;
-      if (CLASS_INFERENCE_IGNORED_GROUPS.includes(mark.uniqueGroup)) {
-        mark.classes.forEach(c => subs.add(baseOf(c)));
-        return;
-      }
-      evidence.push(mark.text);
+      if (!mark.classes.length || mark.uniqueGroup === SUBCLASS_GROUP) return;
       const bases = [...new Set(mark.classes.map(baseOf))];
+      /* a mark the former class could have earned says nothing about the current one */
+      if (bases.some(b => former.has(b))) return;
+      evidence.push(mark.text);
       mark.classes.filter(c => ADVANCED_TO_BASE[c]).forEach(c => { advScores[c] = (advScores[c] || 0) + 1; });
       if (bases.length === 1) strong[bases[0]] = (strong[bases[0]] || 0) + 1;
       else bases.forEach(b => { weak[b] = (weak[b] || 0) + 1 / bases.length; });
     });
 
     const held = new Set(Object.keys(strong).length ? Object.keys(strong) : topKeys(weak));
-    subs.forEach(c => held.add(c));
     const apiClass = parseApiClass(apiClassName);
 
     const advTop = topKeys(advScores);
@@ -239,6 +239,8 @@
       ADVANCED_CLASSES.filter(c => held.has(ADVANCED_TO_BASE[c])).forEach(c => classes.add(c));
     }
 
+    former.forEach(b => [...classes].filter(c => baseOf(c) === b).forEach(c => classes.delete(c)));
+
     const primaryBase = baseOf(primary);
     return {
       label: primary,
@@ -247,14 +249,14 @@
       advanced: ADVANCED_TO_BASE[primary] || null,
       source,
       evidence,
+      former,
       ambiguous: primary.includes(' / '),
-      apiConflict: apiClass && held.size && !held.has(baseOf(apiClass)) ? apiClass : '',
+      apiConflict: apiClass && held.size && !held.has(baseOf(apiClass)) && !former.has(baseOf(apiClass)) ? apiClass : '',
     };
   }
 
   function allowedForClass(mark, player) {
     if (!mark.classExclusive || !player.classes.size) return true;
-    if (CLASS_INFERENCE_IGNORED_GROUPS.includes(mark.uniqueGroup)) return true;
     if (!mark.classes.length) return mark.medenianOnly ? [...player.classes].some(c => ADVANCED_TO_BASE[c]) : true;
     return mark.classes.some(c => player.classes.has(c));
   }
@@ -316,7 +318,9 @@
         info.reason = 'This mark can no longer be obtained';
       } else if (!allowedForClass(mark, player)) {
         info.status = 'otherClass';
-        info.reason = `Only for ${mark.classes.join(' / ') || 'Medenian classes'}${player.label ? `; this Aisling is ${player.label}` : ''}`;
+        const subbed = mark.classes.map(baseOf).find(c => player.former.has(c));
+        const why = subbed ? `; this Aisling subclassed out of ${subbed}` : player.label ? `; this Aisling is ${player.label}` : '';
+        info.reason = `Only for ${mark.classes.join(' / ') || 'Medenian classes'}${why}`;
       } else {
         const occupants = (groupOccupants.get(mark.uniqueGroup) || []).filter(m => m.id !== mark.id);
         const rule = rulesByMark.get(mark.text);
@@ -417,7 +421,8 @@
     if (player.label) {
       const base = ADVANCED_TO_BASE[player.label];
       classHtml = `${esc(player.label)}${base ? ` <small>(${esc(base)} path)</small>` : ''}${player.ambiguous ? ' <small>(unclear)</small>' : ''}`;
-      if (player.also.length) classHtml += ` <small>· also has ${esc(player.also.join(', '))} marks (subclassed?)</small>`;
+      if (player.former.size) classHtml += ` <small>· subclassed from ${esc([...player.former].join(', '))}</small>`;
+      if (player.also.length) classHtml += ` <small>· also has ${esc(player.also.join(', '))} marks</small>`;
     } else {
       classHtml = 'Unknown <small>(no class-exclusive marks found)</small>';
     }

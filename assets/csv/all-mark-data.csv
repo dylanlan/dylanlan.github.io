@@ -545,8 +545,8 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Suomi Inn,,,Yes,No,No,White,Person,Helped Design Suomi Inn,,
 ,Event,August,,,Yes,Yes,Yes,White,Person,Helped Egan's Father Return Home,,Not available every year?
 ,Quest,Plamit,,,Yes,No,Yes,White,Heart,Helped Gisaem Decipher The Missives,,
-,Quest,Mephit,,,Yes,No,Yes,White,Person,Helped Mephit,,
-,Quest,Morwin,,,Yes,No,Yes,White,Person,Helped Morwin,,
+,Quest,Mephit,Mephit or Morwin,,Yes,No,Yes,White,Person,Helped Mephit,,
+,Quest,Morwin,Mephit or Morwin,,Yes,No,Yes,White,Person,Helped Morwin,,
 ,Quest,Aman Jungle,,,Yes,No,Yes,White,Person,Helped Oriana find Elemus,,
 ,Event,October,,,Yes,No,No,White,Person,Helped The Temuarian Beggar,,
 ,Class,"Monk, Priest, Wizard",,Yes,Yes,Yes,Yes,White,Monk,Herbalist,,"Equip a Cloth Glove and practice herbalism at various plants in Temuair. Requires being a Monk, Priest, or Wizard class and learning Herbal Lore"
@@ -769,7 +769,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Quest,"Dark Artifact, Monk",,Yes,Yes,No,Yes,White,Person,Recovered the Obsidian,,Completed the Monk's Demon Lord's Note quest
 ,Quest,Blackstar,Blackstar Rank,,Yes,No,Yes,White,Heart,Recruit of Blackstar,,
 ,Class,Monk,Dugon,Yes,Yes,No,Yes,White,Monk,Red Dugon by <Aisling>,,"As a monk, learn the Red Dugon in Sapphire Stream"
-,Quest,"Dark Artifact, Warrior",,,Yes,No,Yes,White,Person,Reforged Eclipse,Jaice,
+,Quest,"Dark Artifact, Warrior",,Yes,Yes,No,Yes,White,Person,Reforged Eclipse,Jaice,
 ,Political,"Mileth, Rucesion",,,Yes,Yes,Yes,Orange,Person,Removed from office by <Aisling>,Jerry,
 ,Political,"Mileth, Rucesion",,,Yes,Yes,Yes,White,Person,Respected Citizen by,,
 ,Quest,Yowien Territory,,,Yes,No,Yes,White,Heart,Returned Arcella's Stolen Bag,,
@@ -826,7 +826,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,College,Philosopher,,,Yes,Yes,Yes,Blue,Person,Suomi Village Philosopher,Kedian,
 ,Event,October,,,Yes,No,Yes,White,Person,Supported The Temuarian Beggar,,
 ,Event,Recurring,,,Yes,Yes,Yes,White,Person,Survived Mech Invasion,Aon,
-,Class,"Monk, Rogue, Warrior",,,Yes,Yes,Yes,White,Rogue,Tailor,Dylanlan,"Practice Tailoring at one of the town tailors to improve a garment's quality. Requires being a Warrior, Monk, or Rogue class, and learning the Tailoring skill"
+,Class,"Monk, Rogue, Warrior",,Yes,Yes,Yes,Yes,White,Rogue,Tailor,Dylanlan,"Practice Tailoring at one of the town tailors to improve a garment's quality. Requires being a Warrior, Monk, or Rogue class, and learning the Tailoring skill"
 ,Event,April,,,Yes,No,No,White,Person,Tamed Giant Floppy,,
 ,College,Class,,,Yes,Yes,Yes,White,Person,Taught a Class at Mileth College,,
 ,Arena,Team Arena,,,Yes,Yes,No,Blue,Person,Team Arena Wins,,Win a team arena battle
