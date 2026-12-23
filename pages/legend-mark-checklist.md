@@ -401,6 +401,31 @@ Wanting to track which legend marks you're still missing? This tool can help you
     max-height: 600px;
     overflow-y: auto;
   }
+  /* Phones: one control per line */
+  @media (max-width: 600px) {
+    .character-input-group {
+      flex-wrap: wrap;
+    }
+
+    .character-input-group .input-label {
+      min-width: 100%;
+    }
+
+    .character-input-group .character-name-input,
+    .character-input-group .character-select {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .search-row {
+      flex-wrap: wrap;
+    }
+
+    .search-row > div {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+    }
+  }
 </style>
 
 <div id="legend-checklist-container">
@@ -430,7 +455,7 @@ Wanting to track which legend marks you're still missing? This tool can help you
       </div>
     </div>
     
-    <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 15px;">
+    <div class="search-row" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 15px;">
       <div style="flex: 1;">
         <label class="input-label" for="searchBox" style="display: block; margin-bottom: 5px;">Search Marks:</label>
         <input type="text" id="searchBox" class="search-box" placeholder="Search legend marks..." style="margin-bottom: 0;">

@@ -29,3 +29,119 @@
 .dt-container mark {
     padding: 0;
 }
+
+// Keep wide content inside the screen on small devices.
+
+// Images with their own height (legend marks, inline styles) are left alone,
+// as shrinking only their width would stretch them. :where() lets any class that
+// sizes a picture win over this.
+:where(.main-container img:not(.legend-mark-img):not([height]):not([style*="height"])) {
+    max-width: 100%;
+    height: auto;
+}
+
+.main-container iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 800px) {
+    // nothing outside the rows' negative margins absorbs them at this width
+    .main-container .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    // DataTables tables scroll by themselves
+    .main-container table:not(.dataTable):not([class*="dt-"]) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    // pages without a card (layout: default) would otherwise touch the edges
+    .main-container > :is(h1, h2, h3, p, .record-section) {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .main-container .pagination {
+        flex-wrap: wrap;
+    }
+}
+
+// Link tables: each link above its description, instead of two narrow columns
+@media (max-width: 600px) {
+    .main-container .links-table {
+        a {
+            overflow-wrap: anywhere;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tbody,
+        tr,
+        td {
+            display: block;
+        }
+
+        tr {
+            border-bottom: 1px solid #666;
+        }
+
+        td {
+            border: 0;
+            padding: 6px 12px;
+        }
+    }
+}
+
+// Word finder tooltips: span the heading, so they can't run off the side
+@media (max-width: 600px) {
+    .main-container h2:has(.infoTooltip) {
+        position: relative;
+    }
+
+    .main-container .infoTooltip {
+        position: static;
+    }
+
+    .main-container .infoTooltipText {
+        left: 0;
+        right: 0;
+        width: auto;
+        max-width: none;
+        transform: none;
+    }
+}
+
+// Home page "Recent Articles": title and tag stacked beside a smaller picture
+@media (max-width: 600px) {
+    #recent-articles-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+    }
+
+    #article-container {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    #article-img {
+        grid-row: span 2;
+
+        img {
+            width: 90px;
+            height: 90px;
+        }
+    }
+
+    #article-link,
+    #article-alert {
+        grid-column: 2;
+    }
+}

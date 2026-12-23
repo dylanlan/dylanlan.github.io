@@ -5,7 +5,7 @@ New TODO:
     - jQuery 4 (done)
     - Font Awesome 7 (done)
     - DataTables 3 (done)
-2. Fix the phone layout
+2. Fix the phone layout (done)
     - At 360px wide, pages are 16px wider than the screen, which cuts off the right edge of the dark/light toggle.
     - Likely cause: Bootstrap `.row` negative margins (-15px) inside `.main-container`, which is 100% wide below 800px (`assets/css/main.scss`).
     - Check several page types at 360px, plus desktop widths, for no sideways scrolling.
