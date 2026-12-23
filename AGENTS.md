@@ -32,8 +32,9 @@ bundle install
 - Build time is mostly copying files. `assets/bower_components` is hand-vendored and
   trimmed to what the site serves; don't add a library's sources, demos or tests.
 - Don't add `--incremental` back to `start.ps1`; it misses changes to some files.
-- There are no automated tests. After changing URLs or templates, check the built
-  pages for broken links and images. GitHub Pages is case-sensitive; Windows is not.
+- `.github/workflows/check-site.yml` builds each push to `main` with GitHub Pages'
+  Jekyll and fails on broken internal links or missing images. To run the same
+  check locally: `python .github/scripts/check_links.py build` after a build. GitHub Pages is case-sensitive; Windows is not.
 
 ## Layout
 

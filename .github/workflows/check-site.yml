@@ -1,0 +1,31 @@
+name: Check site
+
+# Builds the site the way GitHub Pages does, then looks for broken links and
+# missing images. It only checks: publishing is still done by GitHub Pages.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, to notice images that have gone missing
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build and check links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build with the GitHub Pages version of Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check links and images
+        run: python3 .github/scripts/check_links.py _site
