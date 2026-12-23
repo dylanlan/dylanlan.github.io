@@ -7,10 +7,8 @@ New TODO:
     - At 360px wide, pages are 16px wider than the screen, which cuts off the right edge of the dark/light toggle.
     - Likely cause: Bootstrap `.row` negative margins (-15px) inside `.main-container`, which is 100% wide below 800px (`assets/css/main.scss`).
     - Check several page types at 360px, plus desktop widths, for no sideways scrolling.
-3. Faster page loads
-    - Add `loading="lazy"` to gallery thumbnails (`_includes/gallery-layout.html`).
-    - Load lightGallery (and jquery-mousewheel, jquery.easing) only on gallery pages, not every page (`_includes/head.html`). jQuery must still load before the inline gallery script.
-    - Check the lightbox still opens on each gallery, and look for other scripts that not every page needs.
+3. Faster page loads (done)
+    - Gallery thumbnails load lazily; lightGallery and the typing effect only load where used; the unused GitHub buttons script and jquery.easing are gone.
 4. More tidying (confirm the list with me before deleting)
     - Unused hosting files: `Dockerfile`, `docker-compose-*.yml`, `netlify.toml`, `firebase.json`, `.firebaserc`, `nginx/`, `Procfile`, `app.json`, `config.ru`, and `.github/workflows/deploy.yml` with `DEPLOY_STRATEGY` (it deploys nothing).
     - Remove their entries under `exclude:` in `_config.yml`.

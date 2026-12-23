@@ -1,4 +1,8 @@
  <!-- Single Gallery -->
+<!-- Loaded here rather than in head.html, so that only gallery pages pay for them -->
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/bower_components/lightgallery/dist/css/lightgallery.min.css" />
+<script src="{{ site.baseurl }}/assets/bower_components/jquery-mousewheel/jquery.mousewheel.min.js"></script>
+<script src="{{ site.baseurl }}/assets/bower_components/lightgallery/dist/js/lightgallery-all.min.js"></script>
 <div class="col-lg-12">
   <div id="imageGallery{% if include.id_number %}-{{ include.id_number }}{% endif %}">
     <div id="gallery-sizer{% if include.id_number %}-{{ include.id_number }}{% endif %}"></div>
@@ -6,7 +10,7 @@
       <a href="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.original }}"
       data-responsive="{% for size in picture.sizes %} {{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ size }}{% endfor %}" class="image"
       {% if picture.title %} data-sub-html="<div class='lg-toolbar caption'><h4>{{ picture.title | escape }}</h4>{% if picture.caption %}<p>{{ picture.caption | escape }}</p>{% endif %}</div>"{% endif %}>
-        <img alt="{{ picture.title }}" class="img-thumbnail" src="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.thumbnail }}" />
+        <img alt="{{ picture.title }}" class="img-thumbnail" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" src="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.thumbnail }}" />
       </a>
     {% endfor %}
     </div>
@@ -16,6 +20,13 @@
   #imageGallery{% if include.id_number %}-{{ include.id_number }}{% endif %} img {
     image-rendering: -webkit-optimize-contrast;
     image-rendering: crisp-edges;
+  }
+
+  /* Hold each picture's place until it arrives. Without a size, every picture
+     would count as on screen and they would all load at once. */
+  #imageGallery{% if include.id_number %}-{{ include.id_number }}{% endif %} img:not(.is-loaded) {
+    width: 640px;
+    aspect-ratio: 4 / 3;
   }
 </style>
 
