@@ -1,0 +1,101 @@
+# AGENTS.md
+
+Notes for AI agents working in this repository.
+
+## What this is
+
+A Jekyll fan site for the MMORPG Dark Ages (in-game world: Temuair), published at
+<https://www.dylanlan.ninja>. It started from the `devlopr` Jekyll theme, so some
+theme leftovers remain.
+
+## Deployment
+
+- **GitHub Pages builds the site itself from `main`.** Pushing to `main` publishes.
+- `DEPLOY_STRATEGY` is `none`, so `.github/workflows/deploy.yml` deploys nothing.
+  `netlify.toml`, `firebase.json`, Docker files and `Procfile` are not how the live
+  site is published.
+- GitHub Pages runs Jekyll in safe mode: **custom `_plugins/` are ignored.** Only
+  [plugins GitHub Pages supports](https://pages.github.com/versions/) work.
+- The live site uses GitHub Pages' Jekyll version, which is older than the Jekyll 4
+  installed by the local `Gemfile`. Avoid Jekyll 4-only features.
+
+## Running and checking
+
+```powershell
+bundle install
+./start.ps1   # jekyll serve --livereload --incremental
+./clean.ps1   # removes build output and caches
+```
+
+- To check a change the way GitHub Pages will build it, run
+  `bundle exec jekyll build --safe`. Output goes to `build/` (gitignored).
+- A full build copies about 2 GB of images, so allow a few minutes.
+- There are no automated tests. After changing URLs or templates, check the built
+  pages for broken links and images. GitHub Pages is case-sensitive; Windows is not.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `_posts/` | Blog posts ("Adventure Log") |
+| `*.md` in the root | Standalone pages (guides, records, tools) |
+| `categories/` | One page per post category |
+| `_layouts/`, `_includes/` | Templates |
+| `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |
+| `_data/galleries/`, `gallery/` | Photo galleries |
+| `assets/` | CSS, JS, images, data files and vendored `bower_components` |
+
+## Posts
+
+```yaml
+---
+layout: post
+title: Example Festival
+date: 2027-01-15
+categories: [events, adventures]
+permalink: /events/2027/01/15/example-festival/
+thumbnail: thumbnails/example-festival-thumbnail.png
+header: thumbnails/example-festival-header.png
+---
+```
+
+- `thumbnail` and `header` are paths relative to `assets/img/`.
+- The URL date comes from `date`, not from the file name.
+- Link to other pages through `_data/urls.yml` where an entry exists.
+- Images live in `assets/img/` or, for some newer posts, in an S3 bucket. The
+  repository is already large, so ask the owner before adding many images to it.
+
+## Categories
+
+- **The first category is the primary one.** Use a specific category where one fits
+  (`events`, `college`, `news`, `religion`), with `adventures` second. Quests and
+  general adventures use just `adventures`. Others in use: `awakening`, `letters`,
+  `guides`.
+- A new category needs a page, `categories/<name>.md`, or its links will 404:
+
+  ```yaml
+  ---
+  layout: category
+  title: <name>
+  category: <name>
+  permalink: /blog/categories/<name>/
+  ---
+  ```
+
+- The default permalink puts *every* category in the URL. For a post with two
+  categories, set `permalink:` using only the primary one, as above.
+
+## Keeping old URLs working
+
+- When a post's URL changes, list the old one under `redirect_from:`
+  (`jekyll-redirect-from`), and update `_data/urls.yml`.
+- `adventure` was renamed to `adventures`. Older posts redirect from both
+  `/adventure/...` and, if moved to another category, `/adventures/...`. Keep those
+  entries.
+
+## Things to watch
+
+- GitHub Pages can publish files in the root even without front matter. Add any new
+  repository-only file (docs, scripts, config) to `exclude:` in `_config.yml`.
+- Posts and pages are written in the owner's voice, with in-game terms and
+  characters. Don't rewrite prose or fill in "Coming soon" notes unless asked.
