@@ -16,8 +16,7 @@ Here are some guild leaders, council, and members that I've seen. Mostly based o
 <a href="/assets/json/guilds-2025.json">Raw File</a>
 
 <!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.11/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/plug-ins/1.13.11/features/searchHighlight/dataTables.searchHighlight.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 
 
 <table id="guildMemberTable" class="display" style="width:100%">
@@ -41,19 +40,17 @@ Here are some guild leaders, council, and members that I've seen. Mostly based o
   </tbody>
 </table>
 
-<!-- jQuery + DataTables JS -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js"></script>
-<script src="https://bartaz.github.io/sandbox.js/jquery.highlight.js"></script>
-<script src="https://cdn.datatables.net/plug-ins/1.13.11/features/searchHighlight/dataTables.searchHighlight.min.js"></script>
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/3.1.8/js/dataTables.min.js"></script>
+<script src="/assets/js/table-highlight.js"></script>
 
 <script>
-  $(document).ready(function () {
-    $('#guildMemberTable').DataTable({
-        pageLength: 100,
-        scrollX: true,
-        order: [[0, 'asc']],
-        searchHighlight: true
-    });
-  });
+  highlightSearch(new DataTable('#guildMemberTable', {
+    pageLength: 100,
+    scrollX: true,
+    language: { lengthMenu: 'Show _MENU_ entries' },
+    order: [[0, 'asc']],
+    /* Clicking a column header switches between ascending and descending only */
+    columnDefs: [{ targets: '_all', orderSequence: ['asc', 'desc'] }],
+  }));
 </script>

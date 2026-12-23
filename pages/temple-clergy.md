@@ -16,8 +16,7 @@ Here are various Temple Clergy that I've seen. Mostly based on Aislings I've see
 <a href="/assets/json/clergy-2025.json">Raw File</a>
 
 <!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.11/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/plug-ins/1.13.11/features/searchHighlight/dataTables.searchHighlight.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 
 
 <table id="templeClergyTable" class="display" style="width:100%">
@@ -43,19 +42,17 @@ Here are various Temple Clergy that I've seen. Mostly based on Aislings I've see
   </tbody>
 </table>
 
-<!-- jQuery + DataTables JS -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js"></script>
-<script src="https://bartaz.github.io/sandbox.js/jquery.highlight.js"></script>
-<script src="https://cdn.datatables.net/plug-ins/1.13.11/features/searchHighlight/dataTables.searchHighlight.min.js"></script>
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/3.1.8/js/dataTables.min.js"></script>
+<script src="/assets/js/table-highlight.js"></script>
 
 <script>
-  $(document).ready(function () {
-    $('#templeClergyTable').DataTable({
-        pageLength: 50,
-        scrollX: true,
-        order: [[0, 'asc']],
-        searchHighlight: true
-    });
-  });
+  highlightSearch(new DataTable('#templeClergyTable', {
+    pageLength: 50,
+    scrollX: true,
+    language: { lengthMenu: 'Show _MENU_ entries' },
+    order: [[0, 'asc']],
+    /* Clicking a column header switches between ascending and descending only */
+    columnDefs: [{ targets: '_all', orderSequence: ['asc', 'desc'] }],
+  }));
 </script>

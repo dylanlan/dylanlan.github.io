@@ -24,3 +24,8 @@
         width: 100% !important;
     }
 }
+
+// search matches (assets/js/table-highlight.js): no padding, so words stay whole
+.dt-container mark {
+    padding: 0;
+}

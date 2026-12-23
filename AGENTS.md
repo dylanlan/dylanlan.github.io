@@ -53,6 +53,13 @@ The site runs Bootstrap 5.3 but keeps its Bootstrap 4 look through
 loads after `main.css`, so a theme rule with the same specificity as a Bootstrap
 one loses; put such overrides in the compat file. Use `data-bs-*` attributes.
 
+## Scripts
+
+`_layouts/compress.html` squashes each page onto one line, so use `/* */`, never
+`//`, for comments in inline scripts. `_includes/head.html` loads jQuery 4; don't
+load it again in a page. DataTables 3 (guild members, temple clergy, legend marks)
+doesn't use jQuery: `new DataTable('#id', {...})`.
+
 ## Posts
 
 ```yaml

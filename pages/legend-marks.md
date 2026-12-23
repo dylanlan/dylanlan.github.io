@@ -11,11 +11,7 @@ Here is a fun collection of most types of legend marks in-game!
 <a href="/assets/csv/legend-marks.csv">Raw File</a>
 
 <!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.11/css/jquery.dataTables.min.css">
-
-
-<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.1/css/responsive.dataTables.min.css">
-<script src="https://cdn.datatables.net/responsive/2.5.1/js/dataTables.responsive.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 
 
 <table id="legendMarkTable" class="display" style="width:100%">
@@ -37,17 +33,21 @@ Here is a fun collection of most types of legend marks in-game!
   </tbody>
 </table>
 
-<!-- jQuery + DataTables JS -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js"></script>
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/3.1.8/js/dataTables.min.js"></script>
 
 <script>
-  $(document).ready(function () {
-    $('#legendMarkTable').DataTable({
-        pageLength: 50,
-        scrollX: true,
-        responsive: true,
-        order: [[2, 'desc']],
-    });
+  new DataTable('#legendMarkTable', {
+    pageLength: 50,
+    scrollX: true,
+    language: { lengthMenu: 'Show _MENU_ entries' },
+    /* no starting sort: show the marks in the order of the data file */
+    order: [],
+    /* Clicking a column header switches between ascending and descending only */
+    columnDefs: [
+      { targets: '_all', orderSequence: ['asc', 'desc'] },
+      /* the text of each mark: searched, but not shown */
+      { targets: 1, visible: false },
+    ],
   });
 </script>

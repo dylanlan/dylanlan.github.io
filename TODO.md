@@ -2,9 +2,9 @@ New TODO:
 
 1. Major dependency upgrades
     - Bootstrap 5 (done)
-    - jQuery 4
+    - jQuery 4 (done)
     - Font Awesome 7
-    - DataTables 3
+    - DataTables 3 (done)
 2. Fix the phone layout
     - At 360px wide, pages are 16px wider than the screen, which cuts off the right edge of the dark/light toggle.
     - Likely cause: Bootstrap `.row` negative margins (-15px) inside `.main-container`, which is 100% wide below 800px (`assets/css/main.scss`).
