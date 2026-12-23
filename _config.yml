@@ -188,27 +188,28 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+  # Unused parts of the vendored libraries. Skipping these thousands of files makes
+  # builds much faster; remove a line if a page starts needing something from it.
+  - assets/bower_components/font-awesome/advanced-options/
+  - assets/bower_components/font-awesome/svg-with-js/
+  - assets/bower_components/font-awesome/use-on-desktop/
+  - assets/bower_components/font-awesome/web-fonts-with-css/less/
+  - assets/bower_components/font-awesome/web-fonts-with-css/scss/
+  - assets/bower_components/icono/less/
+  - assets/bower_components/icono/sass/
+  - assets/bower_components/jquery/external/
+  - assets/bower_components/jquery/src/
   - assets/bower_components/isotope-layout/README.md
   - assets/bower_components/icono/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-svg-core/README.md
   - assets/bower_components/ghosthunter/README.md
   - assets/bower_components/nanobar/README.md
   - assets/bower_components/lightgallery/demo/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/free-brands-svg-icons/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/free-solid-svg-icons/README.md
   - assets/bower_components/jquery-mousewheel/README.md
   - assets/bower_components/get-size/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome/README.md
   - assets/bower_components/jquery-mousewheel/ChangeLog/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-free-regular/README.md
   - assets/bower_components/desandro-matches-selector/README.md
   - assets/bower_components/ev-emitter/README.md
   - assets/bower_components/font-awesome/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-free-solid/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-free/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-free-webfonts/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-free-brands/README.md
-  - assets/bower_components/font-awesome/advanced-options/use-with-node-js/fontawesome-common-types/README.md
   - assets/bower_components/ghosthunter/example/Index.html
   - assets/bower_components/lightgallery/test/lightgallery.html
   - assets/bower_components/masonry-layout/README.md

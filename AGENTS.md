@@ -23,13 +23,15 @@ theme leftovers remain.
 
 ```powershell
 bundle install
-./start.ps1   # jekyll serve --livereload --incremental
+./start.ps1   # jekyll serve --livereload, restarts when _config.yml changes
 ./clean.ps1   # removes build output and caches
 ```
 
 - To check a change the way GitHub Pages will build it, run
   `bundle exec jekyll build --safe`. Output goes to `build/` (gitignored).
-- A full build copies everything under `assets/`, so it can take a few minutes.
+- Build time is mostly copying files. Unused parts of `assets/bower_components` are
+  listed under `exclude:` in `_config.yml`.
+- Don't add `--incremental` back to `start.ps1`; it misses changes to some files.
 - There are no automated tests. After changing URLs or templates, check the built
   pages for broken links and images. GitHub Pages is case-sensitive; Windows is not.
 
