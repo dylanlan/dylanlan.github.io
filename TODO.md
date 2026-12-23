@@ -3,7 +3,7 @@ New TODO:
 1. Major dependency upgrades
     - Bootstrap 5 (done)
     - jQuery 4 (done)
-    - Font Awesome 7
+    - Font Awesome 7 (done)
     - DataTables 3 (done)
 2. Fix the phone layout
     - At 360px wide, pages are 16px wider than the screen, which cuts off the right edge of the dark/light toggle.

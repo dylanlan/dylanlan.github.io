@@ -177,7 +177,6 @@ exclude:
   - assets/bower_components/icono/README.md
   - assets/bower_components/nanobar/README.md
   - assets/bower_components/jquery-mousewheel/README.md
-  - assets/bower_components/font-awesome/README.md
 
 
 destination: ./build
