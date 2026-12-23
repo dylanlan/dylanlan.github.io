@@ -29,8 +29,8 @@ bundle install
 
 - To check a change the way GitHub Pages will build it, run
   `bundle exec jekyll build --safe`. Output goes to `build/` (gitignored).
-- Build time is mostly copying files. Unused parts of `assets/bower_components` are
-  listed under `exclude:` in `_config.yml`.
+- Build time is mostly copying files. `assets/bower_components` is hand-vendored and
+  trimmed to what the site serves; don't add a library's sources, demos or tests.
 - Don't add `--incremental` back to `start.ps1`; it misses changes to some files.
 - There are no automated tests. After changing URLs or templates, check the built
   pages for broken links and images. GitHub Pages is case-sensitive; Windows is not.
