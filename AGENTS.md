@@ -29,7 +29,7 @@ bundle install
 
 - To check a change the way GitHub Pages will build it, run
   `bundle exec jekyll build --safe`. Output goes to `build/` (gitignored).
-- A full build copies about 2 GB of images, so allow a few minutes.
+- A full build copies everything under `assets/`, so it can take a few minutes.
 - There are no automated tests. After changing URLs or templates, check the built
   pages for broken links and images. GitHub Pages is case-sensitive; Windows is not.
 
@@ -59,11 +59,12 @@ header: thumbnails/example-festival-header.png
 ---
 ```
 
-- `thumbnail` and `header` are paths relative to `assets/img/`.
+- `thumbnail` and `header` are paths relative to `img_url` in `_config.yml`.
 - The URL date comes from `date`, not from the file name.
 - Link to other pages through `_data/urls.yml` where an entry exists.
-- Images live in `assets/img/` or, for some newer posts, in an S3 bucket. The
-  repository is already large, so ask the owner before adding many images to it.
+- Images are hosted in S3, not in this repository. Don't add images to
+  `assets/img/`; the owner uploads them to the bucket. In posts and pages use the
+  full URL; in templates use `{{ site.img_url }}`. S3 paths are case-sensitive.
 
 ## Categories
 

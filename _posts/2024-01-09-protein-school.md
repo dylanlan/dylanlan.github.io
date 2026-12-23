@@ -17,31 +17,31 @@ Protein had been a bit busy hunting a rabid wolf, and ended up tardily barging i
 
 (Coming soon: more descriptions of these memories)
 
-![Tardy Entrance](/assets/img/college/late-to-class.png){: width="100%" }
+![Tardy Entrance](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/late-to-class.png){: width="100%" }
 
-![Professor](/assets/img/college/professor.png){: width="100%" }
+![Professor](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/professor.png){: width="100%" }
 
-![Smart Professor](/assets/img/college/smart-professor.png){: width="100%" }
+![Smart Professor](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/smart-professor.png){: width="100%" }
 
-![God Opposites](/assets/img/college/god-opposites.png){: width="100%" }
+![God Opposites](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/god-opposites.png){: width="100%" }
 
-![More Opposites](/assets/img/college/more-opposites.png){: width="100%" }
+![More Opposites](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/more-opposites.png){: width="100%" }
 
-![Protein Nerd](/assets/img/college/protein-nerd.png){: width="100%" }
+![Protein Nerd](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/protein-nerd.png){: width="100%" }
 
-![Protein Cheated](/assets/img/college/protein-cheated.png){: width="100%" }
+![Protein Cheated](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/protein-cheated.png){: width="100%" }
 
-![Protein Learns Philosophy](/assets/img/college/learn-philosophy.png){: width="100%" }
+![Protein Learns Philosophy](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/learn-philosophy.png){: width="100%" }
 
-![Protein Gets Credit](/assets/img/college/get-credit.png){: width="100%" }
+![Protein Gets Credit](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/get-credit.png){: width="100%" }
 
-![Protein Gets A Backpack](/assets/img/college/backpack.png){: width="100%" }
+![Protein Gets A Backpack](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/backpack.png){: width="100%" }
 
-![Much Insight](/assets/img/college/13-levels.png){: width="100%" }
+![Much Insight](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/13-levels.png){: width="100%" }
 
-![Learnt Much](/assets/img/college/learnt-much.png){: width="100%" }
+![Learnt Much](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/learnt-much.png){: width="100%" }
 
-![College Legend](/assets/img/college/legend.png){: width="100%" }
+![College Legend](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/college/legend.png){: width="100%" }
 
 
 Next Event: [Sgrios Forsook]({{ site.data.urls.sgrios_forsook }})

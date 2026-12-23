@@ -17,7 +17,7 @@ permalink: /gallery/
         <div class="row">
 
         <a href="{{ site.url }}{{ site.baseurl }}/gallery/{{ gallery.url }}.html">
-          <img class="img-thumbnail" alt="{{ gallery.title }}" src="{{ site.url }}{{ site.baseurl }}/assets/img/{% if gallery.picture_path %}{{ gallery.picture_path }}{% else %}{{ gallery.directory }}{% endif %}/{{ gallery.preview.thumbnail }}" />
+          <img class="img-thumbnail" alt="{{ gallery.title }}" src="{{ site.img_url }}/{% if gallery.picture_path %}{{ gallery.picture_path }}{% else %}{{ gallery.directory }}{% endif %}/{{ gallery.preview.thumbnail }}" />
         </a>
         </div>
       </div>

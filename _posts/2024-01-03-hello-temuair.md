@@ -11,5 +11,5 @@ Hello Temuair! This is the awakening of my fan site, for an online [MMORPG](http
 
 More content coming soon!
 
-![Darkages Login Screen](/assets/img/darkages/da-login-screen.png)
+![Darkages Login Screen](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/darkages/da-login-screen.png)
 

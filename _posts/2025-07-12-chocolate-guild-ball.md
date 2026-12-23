@@ -20,39 +20,39 @@ The Chocolate Guild hosted an epic Ball event, lead by Solei. The Ball included 
 ## Carpet Entrances
 All attendants got to walk down a decorated carpet entrance in pairs!
 
-![carpet entrances](/assets/img/adventures/chocolate-guild-ball/carpet-entrances.png){: width="100%" }
+![carpet entrances](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/carpet-entrances.png){: width="100%" }
 
 ## Best Fashion
 Chocolate council voted for their picks of best fashion from those attending!
 
-![best dressed men](/assets/img/adventures/chocolate-guild-ball/best-dressed-men.png){: width="100%" }
+![best dressed men](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/best-dressed-men.png){: width="100%" }
 
 Best Dressed Men were:
 
 Ector:
 
-![ector](/assets/img/adventures/chocolate-guild-ball/ector.png)
+![ector](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/ector.png)
 
 faster:
 
-![faster](/assets/img/adventures/chocolate-guild-ball/faster.png)
+![faster](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/faster.png)
 
 Dashe:
 
-![Dashe](/assets/img/adventures/chocolate-guild-ball/dashe.png)
+![Dashe](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/dashe.png)
 
 
-![best dressed women](/assets/img/adventures/chocolate-guild-ball/best-dressed-women.png){: width="100%" }
+![best dressed women](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/best-dressed-women.png){: width="100%" }
 
 Best Dressed Women:
 
 Zephie:
 
-![zephie](/assets/img/adventures/chocolate-guild-ball/zephie.png)
+![zephie](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/zephie.png)
 
 Pann:
 
-![pann](/assets/img/adventures/chocolate-guild-ball/pann.png)
+![pann](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/pann.png)
 
 Saeris (missing a screenshot):
 
@@ -61,17 +61,17 @@ Saeris (missing a screenshot):
 ## Tic Tac Toe
 There was a tic tac toe board setup for attendants to play on, with different colored rings as the pieces
 
-![tic tac toe](/assets/img/adventures/chocolate-guild-ball/tic-tac-toe.png){: width="100%" }
+![tic tac toe](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/tic-tac-toe.png){: width="100%" }
 
 ## Fior Fiddler Game
 Dezy hosted a fun game of chance for attendants, where they had to guess which pile a fior sal item was hiding underneath
 
-![fior fiddler](/assets/img/adventures/chocolate-guild-ball/fior-fiddling.png){: width="100%" }
+![fior fiddler](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/fior-fiddling.png){: width="100%" }
 
 ## Comedy Contest
 Attendants could sign up to tell jokes, and the funniest joke would win a prize!
 
-![comedy contest](/assets/img/adventures/chocolate-guild-ball/jokes.png){: width="100%" }
+![comedy contest](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/jokes.png){: width="100%" }
 
 <details><summary>Winner:</summary>
 boomers
@@ -80,26 +80,26 @@ boomers
 ## Proposal
 MarieFinch proposed to Amorgane during the Ball, and it was heckin cute!
 
-![proposal](/assets/img/adventures/chocolate-guild-ball/proposal.png){: width="100%" }
+![proposal](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/proposal.png){: width="100%" }
 
 ## King & Queen
 All attendants got to vote for the King and Queen of the Ball
 
-![king](/assets/img/adventures/chocolate-guild-ball/king.png){: width="100%" }
+![king](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/king.png){: width="100%" }
 
 Amorgane:
 
-![amorgane](/assets/img/adventures/chocolate-guild-ball/amorgane.png)
+![amorgane](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/amorgane.png)
 
-![queen](/assets/img/adventures/chocolate-guild-ball/queen.png){: width="100%" }
+![queen](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/queen.png){: width="100%" }
 
 MarieFinch:
 
-![mariefinch](/assets/img/adventures/chocolate-guild-ball/mariefinch.png)
+![mariefinch](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/mariefinch.png)
 
 ## Trivia
 Solei hosted some fun trivia near the end of the Ball, to hand out more prizes
 
-![trivia](/assets/img/adventures/chocolate-guild-ball/trivia.png){: width="100%" }
+![trivia](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/chocolate-guild-ball/trivia.png){: width="100%" }
 
 Truly an epic night of fun for the Chocolate Guild! Thanks Solei and everyone who helped host it! `<3`

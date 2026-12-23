@@ -8,9 +8,9 @@ layout: default
                   <div class="row">
                       {% for post in paginator.posts %}
                       <div class="card blog-post">
-                          <img class="card-img-top" src="{{site.url}}{{site.baseurl}}/assets/img/{{ post.header }}" alt="{{ post.title }}">
+                          <img class="card-img-top" src="{{ site.img_url }}/{{ post.header }}" alt="{{ post.title }}">
                           <div class="card-body center">
-                              <!-- <img src="{{site.url}}{{site.baseurl}}/assets/img/{{ site.author_logo }}" class="author-profile-img"> -->
+                              <!-- <img src="{{ site.img_url }}/{{ site.author_logo }}" class="author-profile-img"> -->
                               <h4 class="card-title">{{ post.title }}</h4>
 
                               <h6 class="card-subtitle mb-2 text-muted">{{ post.date | date: "%b %-d, %Y" }}</h6>

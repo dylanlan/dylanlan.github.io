@@ -8,7 +8,7 @@ Here's a short list of some typos in Darkages game text:
 - You can't deposit Yowien Territory gear in a bank easily. You need to append a "1" to the item names for some reason! (apparently someone used a glitch to duplicate too many of the original items!)
 
 
-![Append 1 Item Name](/assets/img/typos/yt-gear-1-appended.png)
+![Append 1 Item Name](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/typos/yt-gear-1-appended.png)
 
 
 Coming Soon: more screenshots!

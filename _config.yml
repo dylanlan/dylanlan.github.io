@@ -5,6 +5,8 @@ description: >- # this means to ignore newlines until "baseurl:"
 
 url: "https://dylanlan.ninja" # the base hostname & protocol for your site, e.g. https://example.github.io
 baseurl: "" # the subpath of your site, e.g. /blog
+# Where images are hosted (no trailing slash)
+img_url: "https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site"
 
 # Navigation
 urls:
@@ -38,7 +40,7 @@ author_email: "dylanlan.darkages@gmail.com"
 author_location: Canada
 author_website_url: "https://dylanlan.ninja"
 typewrite-text: Hello, fellow Aisling. Thanks for stopping by!
-hero_cover_img: da-login-screen.png # replace this for changing homepage cover (eg. try cover.jpeg). Image should be in /assets/img
+hero_cover_img: da-login-screen.png # replace this for changing homepage cover (eg. try cover.jpeg). Path is relative to img_url
 
 github_username:  dylanlan
 

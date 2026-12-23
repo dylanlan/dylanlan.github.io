@@ -19,35 +19,35 @@ And some screenshots:
 
 (Coming soon: narrative descriptions of these screenshots)
 
-![Start](/assets/img/adventures/arena-circuit/start.png){: width="100%" }
+![Start](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/start.png){: width="100%" }
 
-![strategy](/assets/img/adventures/arena-circuit/strategy.png){: width="100%" }
+![strategy](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/strategy.png){: width="100%" }
 
-![swords](/assets/img/adventures/arena-circuit/swords.png){: width="100%" }
+![swords](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/swords.png){: width="100%" }
 
-![smart](/assets/img/adventures/arena-circuit/smart.png){: width="100%" }
+![smart](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/smart.png){: width="100%" }
 
-![murder](/assets/img/adventures/arena-circuit/murder.png){: width="100%" }
+![murder](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/murder.png){: width="100%" }
 
-![death](/assets/img/adventures/arena-circuit/death.png){: width="100%" }
+![death](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/death.png){: width="100%" }
 
-![scar](/assets/img/adventures/arena-circuit/scar.png){: width="100%" }
+![scar](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/scar.png){: width="100%" }
 
-![pure](/assets/img/adventures/arena-circuit/pure.png){: width="100%" }
+![pure](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/pure.png){: width="100%" }
 
-![peasant](/assets/img/adventures/arena-circuit/peasant.png){: width="100%" }
+![peasant](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/peasant.png){: width="100%" }
 
-![law](/assets/img/adventures/arena-circuit/law.png){: width="100%" }
+![law](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/law.png){: width="100%" }
 
-![no-red](/assets/img/adventures/arena-circuit/no-red.png){: width="100%" }
+![no-red](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/no-red.png){: width="100%" }
 
-![no-help](/assets/img/adventures/arena-circuit/no-help.png){: width="100%" }
+![no-help](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/no-help.png){: width="100%" }
 
-![success](/assets/img/adventures/arena-circuit/success.png){: width="100%" }
+![success](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/success.png){: width="100%" }
 
-![legend](/assets/img/adventures/arena-circuit/legend.png){: width="100%" }
+![legend](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/legend.png){: width="100%" }
 
-![selfie](/assets/img/adventures/arena-circuit/selfie.png){: width="100%" }
+![selfie](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/selfie.png){: width="100%" }
 
-![alt-f4](/assets/img/adventures/arena-circuit/alt-f4.png){: width="100%" }
+![alt-f4](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/arena-circuit/alt-f4.png){: width="100%" }
 

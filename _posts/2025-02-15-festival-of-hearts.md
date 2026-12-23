@@ -31,23 +31,23 @@ We hope to see you there!
 
 Lover's Garden: Participants used whatever items they saw fit to create a garden in the Wastelands that evoked themes of the season.
 
-![1](/assets/img/troupe/foh-2025/1.png){: width="100%" }
+![1](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/1.png){: width="100%" }
 
-![2](/assets/img/troupe/foh-2025/2.png){: width="100%" }
+![2](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/2.png){: width="100%" }
 
-![3](/assets/img/troupe/foh-2025/3.png){: width="100%" }
+![3](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/3.png){: width="100%" }
 
-![4](/assets/img/troupe/foh-2025/4.png){: width="100%" }
+![4](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/4.png){: width="100%" }
 
-![5](/assets/img/troupe/foh-2025/5.png){: width="100%" }
+![5](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/5.png){: width="100%" }
 
-![6](/assets/img/troupe/foh-2025/6.png){: width="100%" }
+![6](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/6.png){: width="100%" }
 
-![7](/assets/img/troupe/foh-2025/7.png){: width="100%" }
+![7](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/7.png){: width="100%" }
 
-![8](/assets/img/troupe/foh-2025/8.png){: width="100%" }
+![8](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/8.png){: width="100%" }
 
-![9](/assets/img/troupe/foh-2025/9.png){: width="100%" }
+![9](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/troupe/foh-2025/9.png){: width="100%" }
 
 
 Love Ballad: Aislings stepped up on stage and shared their season-inspired poem! Whether sonnet or free verse, all forms were welcome:

@@ -17,7 +17,7 @@ His family has set up a gofundme if you're wishing to donate: <a href="https://g
 
 Rest in peace, Zaos <3
 
-![zaos](/assets/img/misc/zaos.png)
+![zaos](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/misc/zaos.png)
 
 Here's a recording of the memorial:
 

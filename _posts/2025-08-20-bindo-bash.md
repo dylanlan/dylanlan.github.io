@@ -22,25 +22,25 @@ Bindo returned to Temuair for a fun evening of games and prizes, organized by So
 
 Aislings were tasked with finding the location of a blue or purple potion hidden underneath 5 red potions.
 
-![fioring fiddles](/assets/img/adventures/bindo-bash/fioring-fiddles.png){: width="100%" }
+![fioring fiddles](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/fioring-fiddles.png){: width="100%" }
 
 # Slot Machines
 
 Three event hosts quickly swapped the color of the balloons they were holding, to mimic the randomness of a slot machine. Participants would then say when to Stop, and if the balloon colors matched up in certain ways, they'd win a prize!
 
-![slot machines](/assets/img/adventures/bindo-bash/slot-machine.png){: width="100%" }
+![slot machines](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/slot-machine.png){: width="100%" }
 
 # Who's that Aisling
 
 Three volunteers each whispered a secret about themselves to the event host Phever. The host would then announce each secret to the crowd, and participants tried to match each secret to a volunteer.
 
-![whos that aisling](/assets/img/adventures/bindo-bash/whos-that-aisling.png){: width="100%" }
+![whos that aisling](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/whos-that-aisling.png){: width="100%" }
 
 # Rap Battles
 
 Lyrically inclined Aislings battled each other in a tournament of 4-verse raps.
 
-![rap battles](/assets/img/adventures/bindo-bash/rap-battle.png){: width="100%" }
+![rap battles](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/rap-battle.png){: width="100%" }
 
 <details><summary>Winners:</summary>
 1. Woodlyn
@@ -53,7 +53,7 @@ Lyrically inclined Aislings battled each other in a tournament of 4-verse raps.
 
 Bindo shouted a bunch of commands which participants had to follow, but ONLY if he started his statement with "Bindo says".
 
-![bindo says](/assets/img/adventures/bindo-bash/bindo-says.png){: width="100%" }
+![bindo says](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/bindo-says.png){: width="100%" }
 
 
 <details><summary>Winner:</summary>
@@ -64,21 +64,21 @@ Bindo shouted a bunch of commands which participants had to follow, but ONLY if 
 
 Aislings were judged on their outfits throughout the Bash, and the swaggiest Aislings won some prizes!
 
-![swag competition](/assets/img/adventures/bindo-bash/swag-off.png){: width="100%" }
+![swag competition](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/swag-off.png){: width="100%" }
 
 
 <details><summary>Winners:</summary>
 1. Tizarah:
 <br />
-<img src="/assets/img/adventures/bindo-bash/tizarah.png" />
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/tizarah.png" />
 <br />
 2. Aphoxia:
 <br />
-<img src="/assets/img/adventures/bindo-bash/aphoxia.png" />
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/aphoxia.png" />
 <br />
 3. Armada:
 <br />
-<img src="/assets/img/adventures/bindo-bash/armada.png" />
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/adventures/bindo-bash/armada.png" />
 </details>
 
 
