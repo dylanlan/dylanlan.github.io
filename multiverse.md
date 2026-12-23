@@ -2,9 +2,10 @@
 layout: page
 title:  Temuair Multiverse
 permalink: /multiverse/
+redirect_from:
+  - /private-servers/
 ---
 
-<!-- Reminder: this page was motivated by my ideas being called "retarded" in DAU... -->
 # Temuair Multiverse
 
 Are you bored of the official Temuair by Kru, and want to check out other options?
@@ -16,9 +17,9 @@ Player counts were based on January 8, 2026 at around 5pm MT.
 - [Retail USDA](#retail-usda)
 - [Unora](#unora)
 - [Legends](#legends)
-- [Zolian](#zolian)
 - [Fragments](#fragments)
 - [Hybrasyl](#hybrasyl)
+- [Zolian (Shut down)](#zolian)
 
 
 ## Retail USDA
@@ -67,26 +68,6 @@ Player count: ~11
 - [Claudine's Fan Site](https://sevmccauley.wixsite.com/legends)
 - [Reddit](https://www.reddit.com/r/Darkages/comments/13nrgfw/legends_age_of_chaos_private_server/)
 
-
-## Zolian
-
-![Zolian Icon](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/zolian/spinning-logo.gif){: width="100" }
-
-Zolian is a server based on Dungeons & Dragons, Final Fantasy, Diablo 3, Zelda, Elder Scrolls, World of Warcraft and many other MMORPGs.
-
-Many of the grind mechanics are from traditional Hack and Slashers that you know and love. Here you'll be able to build a character up and play either with friends or run solo. The main focus of Zolian is to balance the characters while breathing new life into Nexon's Darkages. That includes new music, new maps, classes, races, and pvp zones much like you would see in open world MMOs.
-
-Current state: Released
-
-Player count: ~8
-
-![Player Count](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/multiverse/zolian-online-8-jan-8-2026.png){: width="50%" }
-
-- [Download](https://www.thebucknetwork.com/zolian)
-- [Discord](https://discord.gg/WbP2wU5CcB)
-- [Item Info](https://www.thebucknetwork.com/DataPages/ZolianInfo)
-- [May's Fan Site](https://youhavereachedmayl.wixsite.com/zolianguide)
-
 ## Fragments
 
 Fragments of Temuair (FoT) is a game that is awaiting a better description!
@@ -118,3 +99,18 @@ Player count: ~1
 
 - [Website](https://www.hybrasyl.com/)
 - [Discord](https://discord.gg/6xhf6Ck2ra)
+
+## Zolian
+
+![Zolian Icon](https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site/zolian/spinning-logo.gif){: width="100" }
+
+The Zolian private server shut down on September 28, 2026.
+
+Zolian was a server based on Dungeons & Dragons, Final Fantasy, Diablo 3, Zelda, Elder Scrolls, World of Warcraft and many other MMORPGs.
+
+Many of the grind mechanics were from traditional Hack and Slashers that you know and love. Here you'll be able to build a character up and play either with friends or run solo. The main focus of Zolian was to balance the characters while breathing new life into Nexon's Darkages. That includes new music, new maps, classes, races, and pvp zones much like you would see in open world MMOs.
+
+Current state: Retired
+
+- [Discord](https://discord.gg/WbP2wU5CcB)
+- [May's Fan Site](https://youhavereachedmayl.wixsite.com/zolianguide)
