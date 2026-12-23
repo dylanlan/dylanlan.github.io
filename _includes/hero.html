@@ -13,6 +13,33 @@
   margin-top: 50px;
 }
 
+#typewriteText {
+  padding: 0 8px;
+  /* Letter-pair spacing and joined letters don't work across the split between
+     typed and untyped text, so the line would shift slightly as it types */
+  font-kerning: none;
+  font-feature-settings: "kern" 0, "liga" 0;
+  font-variant-ligatures: none;
+  text-rendering: geometricPrecision;
+}
+.untyped {
+  visibility: hidden;
+}
+/* The cursor takes up no room, so blinking can't shift the letters */
+.blinkingCursor {
+  position: relative;
+}
+.blinkingCursor::after {
+  content: "|";
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
 /* Home page buttons: lift and change colour when pointed at or tabbed to.
    !important beats the theme's link colour. */
 .jumbotron-btns .btn {
@@ -50,7 +77,7 @@
 <div class="jumbotron">
   <img class="author-profile-img" src="{{ site.img_url }}/{{site.author_logo}}" />
 
-  <p class="lead" id="typewriteText"></p>
+  <p class="lead" id="typewriteText">{{ site.typewrite-text }}</p>
   <span>
     {%- include github_star_button.html -%}
     {%- include github_fork_button.html -%}
