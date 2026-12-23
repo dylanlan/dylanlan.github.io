@@ -1,6 +1,6 @@
 {
   "name": "jquery-mousewheel",
-  "version": "3.1.13",
+  "version": "3.2.2",
   "main": "./jquery.mousewheel.js",
   "ignore": [
     "*.json",
@@ -15,7 +15,7 @@
     "jquery": ">=1.2.2"
   },
   "homepage": "https://github.com/jquery/jquery-mousewheel",
-  "_release": "3.1.13",
+  "_release": "3.2.2",
   "_resolution": {
     "type": "version",
     "tag": "3.1.13",

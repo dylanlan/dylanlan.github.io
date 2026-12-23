@@ -23,7 +23,7 @@ group :jekyll_plugins do
     # gem 'jekyll-seo-tag', '~> 2.8.0'
     gem 'jekyll-sitemap', '~> 1.4.0'
     gem 'jekyll-redirect-from', '~> 0.16.0'
-    gem 'jekyll-admin', '~> 0.11.1'
+    gem 'jekyll-admin', '~> 0.12.0'
 end
 
 
@@ -35,5 +35,5 @@ install_if -> { RUBY_PLATFORM =~ %r!mingw|mswin|java! } do
 end
 
 # Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1.1", :install_if => Gem.win_platform?
+gem "wdm", "~> 0.2.0", :install_if => Gem.win_platform?
 gem "webrick", "~> 1.7"
