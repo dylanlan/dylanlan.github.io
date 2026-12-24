@@ -24,6 +24,8 @@ After completing Part 1 of the questline ([guide](https://vorlof.com/quests/tava
 
 The Ruins are 15 separate maps of 25x25 size. They only have a single entrance/exit in each room, either going right or down.
 
+![ruins]({{ site.img_url }}/adventures/tav2/ruins-room.png)
+
 # Tavaly Part 2
 
 Tavaly Forest Uprising (Part 2) basically just involves two steps: Kill Monsters, and Kill Bosses
