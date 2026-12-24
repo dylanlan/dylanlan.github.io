@@ -4,11 +4,15 @@ title: Legend Mark Checklist
 permalink: /legend-mark-checklist/
 ---
 
+<div class="lmc-intro" markdown="1">
+
 # Legend Mark Checklist
 
 Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from Aisling Exchange, so private marks and recently acquired marks won't show up automatically. Hover a mark for more details.
 
 Planning a new character? Skip the name, and pick a class and optional subclass to see which marks you can get.
+
+</div>
 
 <link rel="stylesheet" href="/assets/css/legend-mark-checklist-v2.css">
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>

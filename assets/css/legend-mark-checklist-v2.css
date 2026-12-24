@@ -16,6 +16,9 @@
   margin: 0 auto;
 }
 
+/* The heading and intro share the checklist's width */
+.lmc-intro { max-width: 1100px; margin: 0 auto; }
+
 #lmc * { box-sizing: border-box; }
 
 .lmc-panel {
