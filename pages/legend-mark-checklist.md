@@ -20,7 +20,10 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   <div class="lmc-panel">
     <form id="lmc-form" class="lmc-row" autocomplete="off">
       <label class="lmc-label" for="lmc-name">Aisling:</label>
-      <input id="lmc-name" class="lmc-grow" type="text" list="lmc-recent" placeholder="Enter an Aisling name..." maxlength="12" spellcheck="false" autocapitalize="off">
+      <span class="lmc-clearable lmc-grow">
+        <input id="lmc-name" type="text" list="lmc-recent" placeholder="Enter an Aisling name..." maxlength="12" spellcheck="false" autocapitalize="off">
+        <button type="button" class="lmc-x" data-clear="lmc-name" aria-label="Clear the name" title="Clear the name"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </span>
       <datalist id="lmc-recent"></datalist>
       <button type="submit" class="lmc-btn primary" id="lmc-load">Load</button>
       <button type="button" class="lmc-btn" id="lmc-refresh" disabled title="Fetch the latest legend from the API">Refresh</button>
@@ -57,12 +60,18 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
       <div class="lmc-stat available" title="Counts one mark per exclusive group, since getting one locks out the rest"><b id="lmc-n-remaining">0</b>can still be acquired</div>
       <div class="lmc-stat" title="Locked out, for another class, or no longer obtainable"><b id="lmc-n-unavailable">0</b>unavailable</div>
       <div class="lmc-stat"><b id="lmc-n-percent">0%</b>complete</div>
+      <div class="lmc-stat"><b id="lmc-n-slots">255</b><span id="lmc-slots-label">of 255 legend slots left</span>
+        <span class="lmc-info" tabindex="0" aria-label="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every mark you tick takes a slot, and % complete is measured against what fits." data-tip="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every mark you tick takes a slot, and % complete is measured against what fits."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      </div>
       <div class="lmc-stat" id="lmc-stat-ignored" title="Left out of the other numbers" hidden><b id="lmc-n-ignored">0</b>ignored</div>
     </div>
   </div>
   <div class="lmc-panel">
     <div class="lmc-row">
-      <input id="lmc-search" class="lmc-grow" type="text" placeholder="Search marks, categories, groups..." aria-label="Search marks">
+      <span class="lmc-clearable lmc-grow">
+        <input id="lmc-search" type="text" placeholder="Search marks, categories, groups..." aria-label="Search marks">
+        <button type="button" class="lmc-x" data-clear="lmc-search" aria-label="Clear the search" title="Clear the search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </span>
       <button type="button" class="lmc-btn" id="lmc-collapse">Collapse all</button>
       <button type="button" class="lmc-btn" id="lmc-copy" title="Copy the marks currently shown as text">Copy list</button>
     </div>

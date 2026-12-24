@@ -46,6 +46,13 @@
 }
 #lmc input[type="text"]:focus, #lmc select:focus { outline: none; border-color: var(--lmc-available); }
 
+/* The "x" inside a text box, shown once something is typed */
+.lmc-clearable { position: relative; display: flex; }
+#lmc .lmc-clearable input { width: 100%; padding-right: 36px; }
+.lmc-x { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--light-text-color); cursor: pointer; }
+.lmc-x:hover, .lmc-x:focus-visible { color: var(--main-text-color); background: var(--light-border-color); }
+.lmc-clearable input:placeholder-shown + .lmc-x { display: none; }
+
 .lmc-btn {
   padding: 8px 14px;
   font-size: 14px;
@@ -69,7 +76,7 @@
 .lmc-field { display: inline-flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; max-width: 100%; }
 .lmc-field[hidden] { display: none; }
 #lmc-warning { margin-top: 8px; padding: 8px 12px; font-size: 14px; border: 1px solid var(--lmc-locked); border-left-width: 4px; border-radius: 4px; color: var(--main-text-color); }
-#lmc-player .lmc-row { position: relative; }
+#lmc-player .lmc-row, .lmc-stats { position: relative; }
 .lmc-info { cursor: help; }
 .lmc-info i { margin-left: 4px; color: var(--light-text-color); }
 .lmc-info::after {

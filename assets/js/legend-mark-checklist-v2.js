@@ -5,6 +5,7 @@
   const CSV_URL = '/assets/csv/all-mark-data.csv';
   const STORAGE_KEY = 'legendChecklistV2';
   const MAX_RECENT = 10;
+  const LEGEND_LIMIT = 255; // past this, the game hides other marks at random
 
   const ADVANCED_TO_BASE = { Druid: 'Monk', Bard: 'Priest', Archer: 'Rogue', Gladiator: 'Warrior', Summoner: 'Wizard' };
   const BASE_CLASSES = ['Monk', 'Priest', 'Rogue', 'Warrior', 'Wizard'];
@@ -34,7 +35,7 @@
   const TABS = [
     { id: 'relevant', label: 'Acquired + available', hint: 'Marks you have, plus those you can still get', test: s => s === 'acquired' || s === 'available' },
     { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
-    { id: 'available', label: 'Can acquire', hint: 'Only marks you can still get', test: s => s === 'available' },
+    { id: 'available', label: 'Available', hint: 'Only marks you can still get', test: s => s === 'available' },
     { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
     { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
     { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },
@@ -71,6 +72,7 @@
     nUnavailable: el('lmc-n-unavailable'), nPercent: el('lmc-n-percent'),
     search: el('lmc-search'), tabs: el('lmc-tabs'), chips: el('lmc-chips'), list: el('lmc-list'), shown: el('lmc-shown'),
     collapse: el('lmc-collapse'), copy: el('lmc-copy'), clear: el('lmc-clear'), tip: el('lmc-tip'),
+    nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
     toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
@@ -524,8 +526,17 @@
   }
 
   function renderSummary() {
-    const { totals, player, isMaster } = state.computed;
-    const total = totals.acquired + totals.remaining;
+    const { infos, totals, player, isMaster } = state.computed;
+    /* every line on a legend takes a slot, recognized or not; private marks are only known if ticked */
+    const onLegend = state.current && state.current.api ? state.current.api.legends.length : 0;
+    const ticked = state.marks.filter(m => infos.get(m.id).status === 'acquired' && infos.get(m.id).source === 'manual').length;
+    const used = onLegend ? Math.max(onLegend + ticked, totals.acquired) : totals.acquired;
+    const free = Math.max(0, LEGEND_LIMIT - used);
+    /* the most that can be acquired: what you have, plus whatever still fits */
+    const total = totals.acquired + Math.min(totals.remaining, free);
+    const over = used - LEGEND_LIMIT;
+    dom.nSlots.textContent = over > 0 ? over : free;
+    dom.slotsLabel.textContent = over > 0 ? `over the ${LEGEND_LIMIT} legend limit` : `of ${LEGEND_LIMIT} legend slots left`;
     dom.nAcquired.textContent = totals.acquired;
     dom.nRemaining.textContent = totals.remaining;
     dom.nUnavailable.textContent = totals.unavailable;
@@ -963,6 +974,14 @@
       renderList();
     });
 
+    el('lmc').addEventListener('click', e => {
+      const button = e.target.closest('[data-clear]');
+      if (!button) return;
+      const input = el(button.dataset.clear);
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    });
     dom.search.addEventListener('input', () => {
       state.filters.search = dom.search.value;
       renderList();
