@@ -146,7 +146,6 @@
       color: (row.color || 'White').toLowerCase(),
       icon: row.icon || '',
       description: row.description || '',
-      example: row.aisling || '',
     };
   }
 
@@ -743,7 +742,6 @@
     add('Visibility', mark.isPublic ? '' : 'Private. Not on the public legend, so tick it manually.');
     if (mark.obtainable === 'maybe') add('Obtainable', 'Unconfirmed');
     if (info.legends.length) add('Your legend', info.legends.slice(0, 3).map(esc).join('<br>'));
-    add('Example', esc(mark.example));
 
     let statusLine = STATUS[info.status].label;
     if (info.status === 'acquired') statusLine += info.source === 'manual' ? ' (ticked manually)' : ' (found on legend)';
