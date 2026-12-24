@@ -163,7 +163,18 @@
 .lmc-mark.locked .lmc-mark-name,
 .lmc-mark.otherClass .lmc-mark-name,
 .lmc-mark.unobtainable .lmc-mark-name { opacity: 0.55; }
-.lmc-mark.acquired .lmc-mark-name { text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, 0.35); }
+
+/* Crossed off: green tick, and a solid line through a faded name */
+.lmc-mark input:checked {
+  appearance: none;
+  margin: 0;
+  border-radius: 3px;
+  /* white tick over green; the disabled (from the legend) box would otherwise be grey */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E") center / cover,
+    var(--lmc-acquired);
+}
+.lmc-mark.acquired .lmc-mark-name { opacity: 0.6; text-decoration: line-through 2px var(--lmc-acquired); }
 
 .lmc-mark-name { flex: 1 1 auto; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
 .lmc-mark-name .ph { opacity: 0.6; font-style: italic; }
