@@ -62,6 +62,32 @@
 /* Aisling card */
 #lmc-status { min-height: 1.4em; font-size: 14px; }
 #lmc-status.error { color: #dc3545; }
+#lmc-plan { margin-top: 12px; }
+.lmc-field { display: inline-flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; max-width: 100%; }
+.lmc-field[hidden] { display: none; }
+#lmc-warning { margin-top: 8px; padding: 8px 12px; font-size: 14px; border: 1px solid var(--lmc-locked); border-left-width: 4px; border-radius: 4px; color: var(--main-text-color); }
+#lmc-player .lmc-row { position: relative; }
+.lmc-info { cursor: help; }
+.lmc-info i { margin-left: 4px; color: var(--light-text-color); }
+.lmc-info::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #101013;
+  color: #e6e6e6;
+  border: 1px solid #55555f;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  white-space: pre-line;
+  display: none;
+}
+.lmc-info:hover::after, .lmc-info:focus::after { display: block; }
 #lmc-player { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--light-border-color); }
 .lmc-player-name { font-size: 20px; font-weight: bold; color: var(--main-text-color); }
 .lmc-class { font-size: 16px; font-weight: bold; color: var(--main-text-color); }
@@ -77,6 +103,8 @@
 .lmc-stat.available b { color: var(--lmc-available); }
 
 /* Filters */
+.lmc-filter { margin-top: 10px; padding: 10px 12px 12px; border: 1px solid var(--light-border-color); border-radius: 6px; }
+.lmc-filter-head { position: relative; margin-bottom: 8px; font-size: 14px; font-weight: bold; color: var(--main-text-color); }
 .lmc-tabs, .lmc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .lmc-tab, .lmc-chip {
   padding: 6px 12px;
@@ -158,6 +186,8 @@
 .lmc-badge.sub { background: transparent; border: 1px solid var(--lmc-list-border); }
 .lmc-badge.group { background: #4a3a10; color: #f0c860; }
 .lmc-badge.class { background: #3b2757; color: #cfaef5; }
+.lmc-badge.phase-before { background: #4d2a16; color: #ffb784; }
+.lmc-badge.phase-after { background: #12403a; color: #7fe3d0; }
 .lmc-badge.private { background: #2a3b3b; color: #8fd0d0; }
 .lmc-badge.status-acquired { background: #163d26; color: #6fe09c; }
 .lmc-badge.status-available { background: #163050; color: #8fbfff; }

@@ -13,6 +13,15 @@
 
   const CATEGORY_ORDER = ['Class', 'Quest', 'Daily Quest', 'Religious', 'Political', 'Guild', 'College', 'Arena', 'Pet', 'Event', 'Other'];
   const SUBCLASS_GROUP = 'Subbing';
+  /* What players call a subclassed Aisling: SUB_NAMES[subbed from][subbed into] */
+  const SUB_NAMES = {
+    Warrior: { Monk: 'Wonk', Priest: 'War/Priest', Wizard: 'War/Wiz', Rogue: 'War/Rogue' },
+    Monk: { Warrior: 'Morrior', Priest: 'Miest', Wizard: 'Miz', Rogue: 'Mogue' },
+    Wizard: { Warrior: 'Wiz/War', Monk: 'Wink', Priest: 'Wiest', Rogue: 'Wigue' },
+    Rogue: { Warrior: 'Rogue/War', Monk: 'Ronk', Priest: 'Riest', Wizard: 'Riz' },
+    Priest: { Warrior: 'Paladin', Wizard: 'Priz', Rogue: 'Progue', Monk: 'Pronk' },
+  };
+  const PHASES = { before: 'Before subclassing', after: 'After subclassing' };
 
   const STATUS = {
     acquired: { label: 'Acquired' },
@@ -23,11 +32,11 @@
   };
 
   const TABS = [
-    { id: 'relevant', label: 'Acquired + available', test: s => s === 'acquired' || s === 'available' },
-    { id: 'acquired', label: 'Acquired', test: s => s === 'acquired' },
-    { id: 'available', label: 'Can acquire', test: s => s === 'available' },
-    { id: 'unavailable', label: 'Unavailable', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
-    { id: 'all', label: 'Everything', test: () => true },
+    { id: 'relevant', label: 'Acquired + available', hint: 'Marks you have, plus those you can still get', test: s => s === 'acquired' || s === 'available' },
+    { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
+    { id: 'available', label: 'Can acquire', hint: 'Only marks you can still get', test: s => s === 'available' },
+    { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
+    { id: 'all', label: 'Everything', hint: 'Every mark, whatever its status', test: () => true },
   ];
 
   /* Rules the CSV can't express. Each returns a lock reason, or null if the mark is still available. */
@@ -44,7 +53,7 @@
   const CUSTOM_RULES = [
     { marks: LEVEL_LOCKED_MARKS, check: ctx => ctx.isMaster && 'Level-locked quest, and this Aisling has already mastered' },
     { marks: SUBCLASS_MARKS, check: ctx => ctx.isMaster && 'Already mastered, so cannot subclass' },
-    { marks: ['Great Soldier of the Goblin War'], check: ctx => ctx.player.advanced && 'Not available to Medenian classes' },
+    { marks: ['Great Soldier of the Goblin War'], check: ctx => !ctx.planning && ctx.player.advanced && 'Not available to Medenian classes' },
   ];
 
   const el = id => document.getElementById(id);
@@ -52,6 +61,9 @@
     form: el('lmc-form'), name: el('lmc-name'), recent: el('lmc-recent'), refresh: el('lmc-refresh'), status: el('lmc-status'),
     player: el('lmc-player'), playerName: el('lmc-player-name'), playerMeta: el('lmc-player-meta'),
     classText: el('lmc-class'), classOverride: el('lmc-class-override'), classNote: el('lmc-class-note'),
+    subclass: el('lmc-subclass'), planNote: el('lmc-plan-note'), newPlan: el('lmc-new'),
+    phaseRow: el('lmc-phase-row'), phases: el('lmc-phases'),
+    subclassField: el('lmc-subclass-field'), subclassLabel: el('lmc-subclass-label'), warning: el('lmc-warning'),
     bar: el('lmc-bar'), nAcquired: el('lmc-n-acquired'), nRemaining: el('lmc-n-remaining'),
     nUnavailable: el('lmc-n-unavailable'), nPercent: el('lmc-n-percent'),
     search: el('lmc-search'), tabs: el('lmc-tabs'), chips: el('lmc-chips'), list: el('lmc-list'), shown: el('lmc-shown'),
@@ -64,9 +76,10 @@
     markById: new Map(),
     markByText: new Map(),
     index: null,
-    current: null,       // { name, key, api, manual:Set, classOverride }
+    current: null,       // { name, key, api, manual:Set, classOverride, subclass }
+    draft: { manual: new Set(), classOverride: '', subclass: '' }, // a planned character, with no name yet
     computed: null,      // result of analyze()
-    filters: { tab: 'relevant', category: '', search: '' },
+    filters: { tab: 'relevant', category: '', phase: '', search: '' },
     collapsed: new Set(),
     loadToken: 0,
   };
@@ -91,10 +104,16 @@
     const store = readStore();
     store.last = cur.name;
     store.recent = [cur.name, ...store.recent.filter(n => n.toLowerCase() !== cur.key)].slice(0, MAX_RECENT);
-    if (cur.manual.size || cur.classOverride) store.aislings[cur.key] = { manual: [...cur.manual], classOverride: cur.classOverride };
+    if (cur.manual.size || cur.classOverride || cur.subclass) store.aislings[cur.key] = { manual: [...cur.manual], classOverride: cur.classOverride, subclass: cur.subclass };
     else delete store.aislings[cur.key];
     writeStore(store);
     renderRecent(store.recent);
+  }
+
+  function saveDraft() {
+    const store = readStore();
+    store.plan = { ...state.draft, manual: [...state.draft.manual] };
+    writeStore(store);
   }
 
   function renderRecent(recent) {
@@ -173,12 +192,18 @@
 
   const baseOf = cls => ADVANCED_TO_BASE[cls] || cls;
   const classSet = cls => new Set([cls, baseOf(cls)]);
+  /* a base class and the Medenian class it can later advance to */
+  const withAdvanced = base => [base, ...ADVANCED_CLASSES.filter(c => ADVANCED_TO_BASE[c] === base)];
 
   /* The API's class_name can be "Master Priest", plain "Master" or "Peasant"; only real classes are useful */
   function parseApiClass(className) {
     const name = (className || '').replace(/^Master /, '').trim();
     return ALL_CLASSES.includes(name) ? name : '';
   }
+
+  /* "Attempting <Class> Dedication" is replaced by "<Class> Dedication" a day later, once they commit.
+     Only the full mark means they've left the class. */
+  const isDedication = mark => mark.uniqueGroup === SUBCLASS_GROUP && !mark.text.startsWith('Attempting ');
 
   /* Works out which class(es) the Aisling has from the class-exclusive marks they hold.
      A "<Class> Dedication" mark means they subclassed out of that class ("former"), and can't get any
@@ -199,10 +224,10 @@
     const weak = {};     // base class -> share of marks several base classes can have
     const evidence = [];
     const former = new Set(acquiredMarks
-      .filter(mark => mark.uniqueGroup === SUBCLASS_GROUP)
+      .filter(isDedication)
       .flatMap(mark => mark.classes.map(baseOf)));
     acquiredMarks.forEach(mark => {
-      if (!mark.classes.length || mark.uniqueGroup === SUBCLASS_GROUP) return;
+      if (!mark.classes.length || isDedication(mark)) return;
       const bases = [...new Set(mark.classes.map(baseOf))];
       /* a mark the former class could have earned says nothing about the current one */
       if (bases.some(b => former.has(b))) return;
@@ -256,12 +281,79 @@
   }
 
   function allowedForClass(mark, player) {
-    if (!mark.classExclusive || !player.classes.size) return true;
+    if (!mark.classExclusive) return true;
+    /* current class unknown: rule out only what belongs to a class they've left */
+    if (!player.classes.size) return !mark.classes.length || mark.classes.some(c => !player.former.has(baseOf(c)));
     if (!mark.classes.length) return mark.medenianOnly ? [...player.classes].some(c => ADVANCED_TO_BASE[c]) : true;
     return mark.classes.some(c => player.classes.has(c));
   }
 
-  /* Computes, for the current Aisling, every mark's status and the summary numbers. */
+  /* ---------- class planning ---------- */
+
+  /* Subclassing is open to an Aisling with a known base class who hasn't mastered or already done it.
+     Returns the plan, if any, plus why the choice isn't available. */
+  function planSubclass(player, isMaster, wanted, isDraft) {
+    const first = baseOf(player.label);
+    /* ticking the Dedication mark in a plan is progress along it, not a reason to drop it */
+    const done = isDraft && player.former.has(first);
+    let blocked = '';
+    if (done) blocked = '';
+    else if (player.former.size) blocked = `Already subclassed from ${[...player.former].join(', ')}.`;
+    else if (isMaster) blocked = 'Masters can\'t subclass.';
+    else if (!BASE_CLASSES.includes(player.label)) {
+      blocked = ADVANCED_TO_BASE[player.label] ? `A ${player.label} can't subclass.` : 'Pick a class to plan a subclass.';
+    }
+    const into = baseOf(wanted || '');
+    const valid = !blocked && into && into !== first;
+    return { blocked, plan: valid ? { from: first, into, done } : null };
+  }
+
+  /* Whether a class mark has to be got before the planned subclass, or only after it */
+  function phaseOf(mark, plan) {
+    if (!plan || !mark.classExclusive) return '';
+    if (mark.uniqueGroup === SUBCLASS_GROUP) return 'before';
+    const before = mark.classes.includes(plan.from);
+    const after = mark.classes.length ? mark.classes.some(c => withAdvanced(plan.into).includes(c)) : mark.medenianOnly;
+    return before === after ? '' : before ? 'before' : 'after';
+  }
+
+  /* Works out the class of a loaded Aisling or planned character from the legend and the two dropdowns.
+     The first dropdown is the class they started as, the second the class they subclass(ed) into. */
+  function classFor(cur, choices, acquiredMarks, apiClassName) {
+    const override = choices.classOverride;
+    /* a plan's class is whatever was picked; ticking marks off shouldn't change it */
+    if (!cur) return { player: resolveClass([], '', override), subbed: false, known: false, into: '', conflict: '' };
+
+    const detected = resolveClass(acquiredMarks, apiClassName, '');
+    const subbed = detected.former.size > 0;
+    const former = [...detected.former].join(', ');
+    let conflict = '';
+
+    if (!subbed) {
+      const clash = override ? acquiredMarks.filter(m => m.classes.length && !m.classes.some(c => classSet(override).has(c))) : [];
+      if (clash.length) {
+        const others = clash.length > 1 ? ` and ${clash.length - 1} other mark${clash.length > 2 ? 's' : ''}` : '';
+        conflict = `${override} conflicts with this Aisling's legend: "${clash[0].text}"${others} can't be had by a ${override}.`;
+      }
+      return { player: override ? resolveClass(acquiredMarks, apiClassName, override) : detected, subbed, known: false, into: '', conflict };
+    }
+
+    if (override && !detected.former.has(baseOf(override))) {
+      conflict = `${override} conflicts with this Aisling's legend, which shows they subclassed from ${former}.`;
+    }
+    const known = !!detected.label && !detected.ambiguous;
+    const first = baseOf(override) || [...detected.former][0];
+    const picked = baseOf(choices.subclass);
+    /* the pick is only needed if the new class can't be detected, or detection is being overridden */
+    const into = picked && picked !== first && !detected.former.has(picked) && (override || !known) ? picked : '';
+    let player = detected;
+    if (into) {
+      player = { ...detected, label: into, classes: new Set(withAdvanced(into)), also: [], ambiguous: false, source: 'manual', apiConflict: '' };
+    }
+    return { player, subbed, known, into: into || (known ? baseOf(detected.label) : ''), conflict };
+  }
+
+  /* Computes, for the current Aisling or planned character, every mark's status and the summary numbers. */
   function analyze() {
     const cur = state.current;
     const acquiredInfo = new Map(); // mark.id -> { source, legends }
@@ -272,16 +364,15 @@
         if (mark) acquiredInfo.set(mark.id, { source: 'api', legends });
       });
     }
-    if (cur) {
-      cur.manual.forEach(text => {
-        const mark = state.markByText.get(text);
-        if (mark && !acquiredInfo.has(mark.id)) acquiredInfo.set(mark.id, { source: 'manual', legends: [] });
-      });
-    }
+    const choices = cur || state.draft;
+    choices.manual.forEach(text => {
+      const mark = state.markByText.get(text);
+      if (mark && !acquiredInfo.has(mark.id)) acquiredInfo.set(mark.id, { source: 'manual', legends: [] });
+    });
 
     const acquiredMarks = [...acquiredInfo.keys()].map(id => state.markById.get(id));
     const apiPlayer = cur && cur.api && cur.api.player;
-    const player = resolveClass(acquiredMarks, apiPlayer && apiPlayer.class_name, cur && cur.classOverride);
+    const { player, subbed, known, into, conflict } = classFor(cur, choices, acquiredMarks, apiPlayer && apiPlayer.class_name);
 
     const acquiredTexts = new Set(acquiredMarks.map(m => m.text));
     const groupOccupants = new Map(); // group -> acquired marks
@@ -291,10 +382,21 @@
       groupOccupants.get(m.uniqueGroup).push(m);
     });
 
-    const ctx = {
-      player,
-      isMaster: acquiredTexts.has('Master') || !!(apiPlayer && apiPlayer.is_master),
-    };
+    const isMaster = acquiredTexts.has('Master') || !!(apiPlayer && apiPlayer.is_master);
+    /* a manually chosen class doesn't undo a subclass the legend shows */
+    acquiredMarks.filter(isDedication).forEach(m => m.classes.forEach(c => player.former.add(baseOf(c))));
+    const { plan, blocked } = planSubclass(player, isMaster, choices.subclass, !cur);
+    /* A planned character can go on to master and advance, so its Medenian marks count too. After
+       subclassing, that's the new class's Medenian path only, never the old one's. */
+    if (!cur) player.former.forEach(b => withAdvanced(b).forEach(c => player.classes.delete(c)));
+    if (plan) {
+      withAdvanced(plan.from).filter(c => c !== plan.from).forEach(c => player.classes.delete(c));
+      withAdvanced(plan.into).forEach(c => player.classes.add(c));
+    } else if (!cur && BASE_CLASSES.includes(player.label) && !player.former.has(player.label)) {
+      withAdvanced(player.label).forEach(c => player.classes.add(c));
+    }
+
+    const ctx = { player, isMaster, planning: !cur || !!plan };
     const rulesByMark = new Map();
     CUSTOM_RULES.forEach(rule => rule.marks.forEach(text => rulesByMark.set(text, rule)));
 
@@ -309,7 +411,7 @@
 
     state.marks.forEach(mark => {
       const have = acquiredInfo.get(mark.id);
-      const info = { status: 'available', reason: '', source: have ? have.source : '', legends: have ? have.legends : [], counted: false };
+      const info = { status: 'available', reason: '', source: have ? have.source : '', legends: have ? have.legends : [], counted: false, phase: phaseOf(mark, plan) };
       if (have) {
         info.status = 'acquired';
         info.counted = true;
@@ -320,9 +422,13 @@
         info.status = 'otherClass';
         const subbed = mark.classes.map(baseOf).find(c => player.former.has(c));
         const why = subbed ? `; this Aisling subclassed out of ${subbed}` : player.label ? `; this Aisling is ${player.label}` : '';
-        info.reason = `Only for ${mark.classes.join(' / ') || 'Medenian classes'}${why}`;
+        info.reason = `Only for ${mark.classes.join(' / ') || 'Medenian classes'}${plan ? `; the plan is ${plan.from}, then ${plan.into}` : why}`;
+      } else if (plan && mark.uniqueGroup === SUBCLASS_GROUP && mark.classExclusive && !mark.classes.includes(plan.from)) {
+        info.status = 'locked';
+        info.reason = `The plan subclasses from ${plan.from}`;
       } else {
-        const occupants = (groupOccupants.get(mark.uniqueGroup) || []).filter(m => m.id !== mark.id);
+        /* an attempt doesn't block the full mark that replaces it */
+        const occupants = (groupOccupants.get(mark.uniqueGroup) || []).filter(m => m.id !== mark.id && m.text !== `Attempting ${mark.text}`);
         const rule = rulesByMark.get(mark.text);
         const ruleReason = rule && rule.check(ctx);
         if (occupants.length) {
@@ -361,7 +467,7 @@
     });
     byCategory.forEach(cat => { cat.total = cat.acquired + cat.remaining; });
 
-    return { infos, player, totals, byCategory, groupMembers, groupOccupants };
+    return { infos, player, isMaster, plan, blocked, subbed, known, into, conflict, totals, byCategory, groupMembers, groupOccupants };
   }
 
   /* ---------- rendering ---------- */
@@ -379,6 +485,12 @@
     return i === -1 ? CATEGORY_ORDER.length : i;
   }
 
+  /* Alphabetical, ignoring the "- " that starts a private mark, with numbers in counting order */
+  function byName(a, b) {
+    const name = m => m.text.replace(/^- /, '');
+    return name(a).localeCompare(name(b), undefined, { numeric: true });
+  }
+
   function matchesSearch(mark, term) {
     if (!term) return true;
     return [mark.text, mark.category, mark.subcategories.join(' '), mark.uniqueGroup, mark.description, mark.classes.join(' ')]
@@ -391,12 +503,13 @@
     const term = state.filters.search.trim().toLowerCase();
     return state.marks.filter(mark =>
       tab.test(infos.get(mark.id).status) &&
+      (!state.computed.plan || !state.filters.phase || infos.get(mark.id).phase === state.filters.phase) &&
       (!state.filters.category || mark.category === state.filters.category) &&
       matchesSearch(mark, term));
   }
 
   function renderSummary() {
-    const { totals, player } = state.computed;
+    const { totals, player, isMaster } = state.computed;
     const total = totals.acquired + totals.remaining;
     dom.nAcquired.textContent = totals.acquired;
     dom.nRemaining.textContent = totals.remaining;
@@ -408,7 +521,8 @@
     const cur = state.current;
     dom.player.hidden = !cur;
     dom.refresh.disabled = !cur;
-    dom.clear.disabled = !cur || !cur.manual.size;
+    dom.clear.disabled = !(cur || state.draft).manual.size;
+    renderPlan();
     if (!cur) return;
 
     const api = cur.api && cur.api.player;
@@ -418,31 +532,86 @@
       : '';
 
     let classHtml;
+    let spokenName = player.label;
+    const tip = [];
     if (player.label) {
       const base = ADVANCED_TO_BASE[player.label];
-      classHtml = `${esc(player.label)}${base ? ` <small>(${esc(base)} path)</small>` : ''}${player.ambiguous ? ' <small>(unclear)</small>' : ''}`;
-      if (player.former.size) classHtml += ` <small>· subclassed from ${esc([...player.former].join(', '))}</small>`;
+      const from = [...player.former][0];
+      const shortName = from && (SUB_NAMES[from] || {})[baseOf(player.label)];
+      if (shortName) {
+        classHtml = esc(shortName);
+        spokenName = shortName;
+        tip.push(`${player.label}${base ? ` (${base} path)` : ''} subbed from ${from}`);
+      } else if (player.ambiguous) {
+        classHtml = `${esc(player.label)} <small>(unclear)</small>`;
+      } else {
+        /* never subclassed; only a master can have a Medenian class */
+        if (!from && (isMaster || base)) spokenName = `Pure ${player.label}`;
+        classHtml = esc(spokenName);
+      }
       if (player.also.length) classHtml += ` <small>· also has ${esc(player.also.join(', '))} marks</small>`;
     } else {
       classHtml = 'Unknown <small>(no class-exclusive marks found)</small>';
+      if (player.former.size) classHtml += ` <small>· subclassed from ${esc([...player.former].join(', '))}</small>`;
+    }
+    const explanation = {
+      marks: 'Detected from class exclusive legend marks',
+      'marks+api': 'Detected from class exclusive legend marks',
+      api: 'No class exclusive legend marks yet, so this is the class the Aisling API reports',
+    }[player.source];
+    if (explanation) tip.push(explanation);
+    if (tip.length) {
+      /* hovering or tapping the class name works as well as the icon */
+      const text = esc(tip.join('\n'));
+      classHtml = `<span class="lmc-info" tabindex="0" aria-label="${esc(spokenName)}: ${text}" data-tip="${text}">${classHtml} <i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>`;
     }
     dom.classText.innerHTML = `Class: ${classHtml}`;
-    dom.classText.title = player.evidence.length ? `Based on: ${player.evidence.join(', ')}` : '';
 
-    const notes = {
-      manual: 'Class set manually.',
-      marks: `Detected from ${player.evidence.length} class-exclusive mark${player.evidence.length === 1 ? '' : 's'}.`,
-      'marks+api': `Detected from ${player.evidence.length} class-exclusive mark${player.evidence.length === 1 ? '' : 's'}, refined using the API.`,
-      api: 'No class-exclusive marks yet, so using the class reported by the API.',
-      none: 'Class-exclusive marks are shown for every class until one can be detected. You can also set it manually.',
-    };
-    let note = notes[player.source] || '';
+    let note = player.source === 'none' && !player.former.size
+      ? 'Class-exclusive marks are shown for every class until one can be detected. You can also set it manually.' : '';
     if (player.apiConflict) note += ` The API reports ${player.apiConflict}, which doesn't match these marks.`;
-    if (cur.api && cur.api.player && cur.api.player.last_sense_update) {
-      note += ` Legend data last updated ${formatDate(cur.api.player.last_sense_update)}.`;
+    if (cur.api && cur.api.player && cur.api.player.last_seen) {
+      note += ` Legend data last updated ${formatDate(cur.api.player.last_seen)}.`;
     }
     dom.classNote.textContent = note.trim();
-    dom.classOverride.value = cur.classOverride || '';
+  }
+
+  function renderPlan() {
+    const { player, plan, blocked, subbed, known, into, conflict } = state.computed;
+    const choices = state.current || state.draft;
+    const option = (value, label) => `<option value="${value}">${label}</option>`;
+
+    /* Medenian classes are only needed to correct a loaded Aisling */
+    const classes = state.current ? ALL_CLASSES : BASE_CLASSES;
+    dom.classOverride.innerHTML = option('', state.current ? 'Auto-detect' : 'Any class') + classes.map(c => option(c, c)).join('');
+    dom.classOverride.value = choices.classOverride || '';
+
+    /* For a loaded Aisling, only ask about a second class if it was asked for or can't be worked out */
+    const override = choices.classOverride;
+    dom.subclassField.hidden = !!state.current && !override && (subbed ? known : !!blocked);
+    dom.subclassLabel.textContent = subbed ? 'Subclassed into:' : 'Then subclass into:';
+    const first = subbed ? baseOf(override) || [...player.former][0] : player.label;
+    let options = option('', subbed ? 'Not sure' : 'No subclass');
+    if (subbed || !blocked) {
+      options += BASE_CLASSES.filter(c => c !== first && !player.former.has(c)).map(c => option(c, c)).join('');
+    }
+    dom.subclass.innerHTML = options;
+    dom.subclass.value = subbed ? into : plan ? plan.into : '';
+    dom.subclass.disabled = !subbed && !!blocked;
+    dom.subclass.title = dom.subclass.disabled ? blocked : '';
+    dom.newPlan.hidden = !state.current;
+
+    let note = '';
+    if (plan) note = `Plan: ${plan.from}, then ${plan.into}. Get the ${plan.from} marks before subclassing.`;
+    else if (!subbed && (!state.current || override)) note = blocked;
+    dom.planNote.textContent = note;
+
+    const warnings = conflict ? [conflict] : [];
+    if (subbed && !known && !into) {
+      warnings.push(`This Aisling subclassed from ${[...player.former].join(', ')}, but the new class can't be determined from their legend marks. Pick it under "Subclassed into".`);
+    }
+    dom.warning.hidden = !warnings.length;
+    dom.warning.textContent = warnings.join(' ');
   }
 
   function formatDate(iso) {
@@ -462,17 +631,29 @@
       TABS.forEach(t => { if (t.test(status)) counts[t.id]++; });
     });
     dom.tabs.innerHTML = TABS.map(t =>
-      `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" role="tab">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
+      `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" title="${esc(t.hint)}" aria-pressed="${state.filters.tab === t.id}">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
     ).join('');
 
     const categories = [...byCategory.keys()].sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b));
     const chip = (value, label, count) =>
-      `<button type="button" class="lmc-chip ${state.filters.category === value ? 'active' : ''}" data-category="${esc(value)}">${esc(label)}<span class="n">${count}</span></button>`;
-    dom.chips.innerHTML = chip('', 'All categories', '') +
+      `<button type="button" class="lmc-chip ${state.filters.category === value ? 'active' : ''}" data-category="${esc(value)}" aria-pressed="${state.filters.category === value}">${esc(label)}<span class="n">${count}</span></button>`;
+    dom.chips.innerHTML = chip('', 'All', '') +
       categories.map(c => {
         const cat = byCategory.get(c);
         return chip(c, c, `${cat.acquired}/${cat.total}`);
       }).join('');
+
+    const { plan } = state.computed;
+    dom.phaseRow.hidden = !plan;
+    if (!plan) return;
+    const phaseCount = phase => state.marks.filter(m => {
+      const info = infos.get(m.id);
+      return info.phase === phase && (info.status === 'available' || info.status === 'acquired');
+    }).length;
+    const phaseChip = (value, label, count) =>
+      `<button type="button" class="lmc-chip ${state.filters.phase === value ? 'active' : ''}" data-phase="${value}" aria-pressed="${state.filters.phase === value}">${label}<span class="n">${count}</span></button>`;
+    dom.phases.innerHTML = phaseChip('', 'All', '') +
+      Object.keys(PHASES).map(p => phaseChip(p, PHASES[p], phaseCount(p))).join('');
   }
 
   function badgesFor(mark, info) {
@@ -480,6 +661,7 @@
     if (mark.subcategories.length && !mark.classes.length) badges.push(`<span class="lmc-badge sub">${esc(mark.subcategories.join(', '))}</span>`);
     if (mark.uniqueGroup) badges.push(`<span class="lmc-badge group" title="Only one mark from this group can be held">${esc(mark.uniqueGroup)}</span>`);
     if (mark.classExclusive) badges.push(`<span class="lmc-badge class" title="Class exclusive">${esc(mark.classes.join(' / ') || 'Medenian')}${mark.pureOnly ? ' (pure)' : ''}</span>`);
+    if (info.phase && info.status === 'available') badges.push(`<span class="lmc-badge phase-${info.phase}">${PHASES[info.phase]}</span>`);
     if (!mark.isPublic) badges.push('<span class="lmc-badge private" title="Not shown on the public legend, so it can\'t be detected automatically">Private</span>');
     badges.push(`<span class="lmc-badge status-${info.status}">${STATUS[info.status].label}</span>`);
     return badges.join('');
@@ -493,7 +675,6 @@
       return;
     }
     const { infos } = state.computed;
-    const canTick = !!state.current;
     const byCategory = new Map();
     marks.forEach(m => {
       if (!byCategory.has(m.category)) byCategory.set(m.category, []);
@@ -502,8 +683,7 @@
     const categories = [...byCategory.keys()].sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b));
 
     dom.list.innerHTML = categories.map(category => {
-      const rows = byCategory.get(category).sort((a, b) =>
-        a.subcategories.join().localeCompare(b.subcategories.join()) || a.text.localeCompare(b.text));
+      const rows = byCategory.get(category).sort(byName);
       const acquired = rows.filter(m => infos.get(m.id).status === 'acquired').length;
       const open = state.collapsed.has(category) ? '' : 'open';
       return `<details class="lmc-cat" data-category="${esc(category)}" ${open}>
@@ -512,10 +692,9 @@
           const info = infos.get(mark.id);
           const fromApi = info.source === 'api';
           const checked = info.status === 'acquired';
-          const disabled = !canTick || fromApi;
-          const title = !canTick ? 'Load an Aisling to tick marks' : fromApi ? 'Found on the Aisling\'s legend' : 'Tick if you have this mark';
+          const title = fromApi ? 'Found on the Aisling\'s legend' : 'Tick if you have this mark';
           return `<div class="lmc-mark ${info.status}" data-id="${mark.id}" tabindex="0">
-            <input type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
+            <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
             <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
           </div>`;
@@ -569,6 +748,7 @@
     let statusLine = STATUS[info.status].label;
     if (info.status === 'acquired') statusLine += info.source === 'manual' ? ' (ticked manually)' : ' (found on legend)';
     if (info.status === 'available' && info.groupAlternative) statusLine += ' (alternative in an exclusive group)';
+    if (info.status === 'available' && info.phase) statusLine += ` (${PHASES[info.phase].toLowerCase()})`;
     if (info.reason) statusLine += `: ${esc(info.reason)}`;
 
     return `<h4 class="lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</h4>
@@ -618,7 +798,7 @@
     const token = ++state.loadToken;
     const key = name.toLowerCase();
     const saved = readStore().aislings[key] || {};
-    state.current = { name, key, api: null, manual: new Set(saved.manual || []), classOverride: saved.classOverride || '' };
+    state.current = { name, key, api: null, manual: new Set(saved.manual || []), classOverride: saved.classOverride || '', subclass: saved.subclass || '' };
     dom.name.value = name;
     dom.refresh.disabled = true;
     setStatus(`Loading ${name}...`);
@@ -654,24 +834,44 @@
     } catch (e) { /* ignore */ }
   }
 
+  /* Leave the loaded Aisling and go back to planning from scratch */
+  function closeAisling() {
+    state.loadToken++;
+    state.current = null;
+    const store = readStore();
+    store.last = '';
+    writeStore(store);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('aisling');
+      history.replaceState(null, '', url);
+    } catch (e) { /* ignore */ }
+    dom.name.value = '';
+    setStatus('Pick a class to plan a new character, or enter an Aisling name.');
+    renderAll();
+  }
+
   function toggleManual(markId, checked) {
     const mark = state.markById.get(markId);
-    if (!mark || !state.current) return;
-    if (checked) state.current.manual.add(mark.text);
-    else state.current.manual.delete(mark.text);
-    saveCurrent();
+    if (!mark) return;
+    const { manual } = state.current || state.draft;
+    if (checked) manual.add(mark.text);
+    else manual.delete(mark.text);
+    if (state.current) saveCurrent(); else saveDraft();
     renderAll();
   }
 
   function copyVisible() {
     const { infos } = state.computed;
     const marks = visibleMarks();
-    const lines = [`${state.current ? state.current.name : 'Legend marks'} - ${TABS.find(t => t.id === state.filters.tab).label}`];
+    const lines = [`${state.current ? state.current.name : 'Planned character'} - ${TABS.find(t => t.id === state.filters.tab).label}`];
     let lastCategory = '';
-    marks.sort((a, b) => categoryRank(a.category) - categoryRank(b.category) || a.category.localeCompare(b.category) || a.text.localeCompare(b.text))
+    marks.sort((a, b) => categoryRank(a.category) - categoryRank(b.category) || a.category.localeCompare(b.category) || byName(a, b))
       .forEach(m => {
         if (m.category !== lastCategory) { lines.push('', `[${m.category}]`); lastCategory = m.category; }
-        lines.push(`${infos.get(m.id).status === 'acquired' ? '[x]' : '[ ]'} ${m.text}`);
+        const info = infos.get(m.id);
+        const when = info.phase && info.status === 'available' ? ` (${PHASES[info.phase].toLowerCase()})` : '';
+        lines.push(`${info.status === 'acquired' ? '[x]' : '[ ]'} ${m.text}${when}`);
       });
     const text = lines.join('\n');
     const done = () => { dom.copy.textContent = 'Copied!'; setTimeout(() => { dom.copy.textContent = 'Copy list'; }, 1500); };
@@ -692,11 +892,20 @@
     dom.name.addEventListener('input', () => { dom.name.value = dom.name.value.replace(/[^a-zA-Z]/g, ''); });
     dom.refresh.addEventListener('click', () => state.current && loadAisling(state.current.name));
 
-    dom.classOverride.addEventListener('change', () => {
-      if (!state.current) return;
-      state.current.classOverride = dom.classOverride.value;
-      saveCurrent();
+    const choose = (key, value) => {
+      (state.current || state.draft)[key] = value;
+      if (state.current) saveCurrent(); else saveDraft();
       renderAll();
+    };
+    dom.classOverride.addEventListener('change', () => choose('classOverride', dom.classOverride.value));
+    dom.subclass.addEventListener('change', () => choose('subclass', dom.subclass.value));
+    dom.newPlan.addEventListener('click', closeAisling);
+    dom.phases.addEventListener('click', e => {
+      const btn = e.target.closest('[data-phase]');
+      if (!btn) return;
+      state.filters.phase = btn.dataset.phase;
+      renderFilters();
+      renderList();
     });
 
     dom.search.addEventListener('input', () => {
@@ -728,9 +937,12 @@
     });
     dom.copy.addEventListener('click', copyVisible);
     dom.clear.addEventListener('click', () => {
-      if (!state.current || !confirm(`Clear all marks you've ticked by hand for ${state.current.name}? Marks found on their legend stay.`)) return;
-      state.current.manual.clear();
-      saveCurrent();
+      const question = state.current
+        ? `Clear all marks you've ticked by hand for ${state.current.name}? Marks found on their legend stay.`
+        : 'Clear all marks ticked on your planned character?';
+      if (!confirm(question)) return;
+      (state.current || state.draft).manual.clear();
+      if (state.current) saveCurrent(); else saveDraft();
       renderAll();
     });
 
@@ -768,15 +980,11 @@
 
   /* ---------- startup ---------- */
 
-  function populateClassOverride() {
-    dom.classOverride.innerHTML = '<option value="">Auto-detect</option>' +
-      ALL_CLASSES.map(c => `<option value="${c}">${c}</option>`).join('');
-  }
-
   async function init() {
-    populateClassOverride();
     bindEvents();
     const store = readStore();
+    Object.assign(state.draft, store.plan, { manual: new Set((store.plan && store.plan.manual) || []) });
+    state.draft.classOverride = baseOf(state.draft.classOverride);
     renderRecent(store.recent);
     try {
       await loadMarks();
@@ -792,7 +1000,7 @@
     try { initial = new URLSearchParams(window.location.search).get('aisling') || ''; } catch (e) { /* ignore */ }
     initial = initial || store.last;
     if (initial) loadAisling(initial);
-    else setStatus('Enter an Aisling name to get started.');
+    else setStatus('Enter an Aisling name, or pick a class to plan a new character.');
   }
 
   init();

@@ -6,7 +6,9 @@ permalink: /legend-mark-checklist/
 
 # Legend Mark Checklist
 
-Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from the public legend, so private marks (the ones starting with a "-") and very recent changes won't show up automatically; tick those yourself. Hover a mark for more details.
+Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from Aisling Exchange, so private marks and recently acquired marks won't show up automatically. Hover a mark for more details.
+
+Planning a new character? Skip the name, and pick a class and optional subclass to see which marks you can get.
 
 <link rel="stylesheet" href="/assets/css/legend-mark-checklist-v2.css">
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>
@@ -20,6 +22,19 @@ Enter an Aisling name to see which legend marks they have, and which ones they c
       <button type="button" class="lmc-btn" id="lmc-refresh" disabled title="Fetch the latest legend from the API">Refresh</button>
     </form>
     <div id="lmc-status" class="lmc-muted" role="status"></div>
+    <div class="lmc-row" id="lmc-plan">
+      <span class="lmc-field">
+        <label class="lmc-label" for="lmc-class-override">Class:</label>
+        <select id="lmc-class-override"></select>
+      </span>
+      <span class="lmc-field" id="lmc-subclass-field">
+        <label class="lmc-label" id="lmc-subclass-label" for="lmc-subclass">Then subclass into:</label>
+        <select id="lmc-subclass"></select>
+      </span>
+      <button type="button" class="lmc-btn" id="lmc-new" hidden>Plan a new character</button>
+    </div>
+    <div class="lmc-muted" id="lmc-plan-note"></div>
+    <div id="lmc-warning" role="alert" hidden></div>
     <div id="lmc-player" hidden>
       <div class="lmc-row">
         <span class="lmc-player-name" id="lmc-player-name"></span>
@@ -27,9 +42,6 @@ Enter an Aisling name to see which legend marks they have, and which ones they c
       </div>
       <div class="lmc-row">
         <span class="lmc-class" id="lmc-class"></span>
-        <span class="lmc-grow"></span>
-        <label class="lmc-muted" for="lmc-class-override">Class:</label>
-        <select id="lmc-class-override" title="Override the class detected from legend marks"></select>
       </div>
       <div class="lmc-muted" id="lmc-class-note"></div>
     </div>
@@ -49,8 +61,27 @@ Enter an Aisling name to see which legend marks they have, and which ones they c
       <button type="button" class="lmc-btn" id="lmc-collapse">Collapse all</button>
       <button type="button" class="lmc-btn" id="lmc-copy" title="Copy the marks currently shown as text">Copy list</button>
     </div>
-    <div class="lmc-row"><div class="lmc-tabs" id="lmc-tabs" role="tablist"></div></div>
-    <div class="lmc-row"><div class="lmc-chips" id="lmc-chips"></div></div>
+    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-status">
+      <div class="lmc-filter-head">
+        <span id="lmc-f-status">Status</span>
+        <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      </div>
+      <div class="lmc-tabs" id="lmc-tabs"></div>
+    </div>
+    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-phase" id="lmc-phase-row" hidden>
+      <div class="lmc-filter-head">
+        <span id="lmc-f-phase">Subclass timing</span>
+        <span class="lmc-info" tabindex="0" aria-label="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time." data-tip="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      </div>
+      <div class="lmc-chips" id="lmc-phases"></div>
+    </div>
+    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-category">
+      <div class="lmc-filter-head">
+        <span id="lmc-f-category">Category</span>
+        <span class="lmc-info" tabindex="0" aria-label="Show one kind of mark. The numbers are how many you have out of how many you can have." data-tip="Show one kind of mark. The numbers are how many you have out of how many you can have."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      </div>
+      <div class="lmc-chips" id="lmc-chips"></div>
+    </div>
   </div>
   <div id="lmc-list" aria-live="polite"><div class="lmc-empty">Loading legend marks...</div></div>
   <div class="lmc-muted" style="text-align: center; padding: 10px;">Showing <b id="lmc-shown">0</b> marks</div>
@@ -60,7 +91,7 @@ Enter an Aisling name to see which legend marks they have, and which ones they c
     <ul id="lmc-unmatched-list"></ul>
   </details>
   <div class="lmc-panel lmc-row" id="lmc-footer">
-    <span class="lmc-muted lmc-grow">Ticked marks are saved in this browser only.</span>
+    <span class="lmc-muted lmc-grow">Ticked marks and class plans are saved in this browser only.</span>
     <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
   </div>
   <div id="lmc-tip" role="tooltip"></div>

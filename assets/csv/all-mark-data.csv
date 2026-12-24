@@ -141,9 +141,9 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Other,Sparked,,,Yes,No,No,White,Person,Atavism Age Aisling,Kedian,
 ,Other,Sparked,,,Yes,No,No,White,Person,Atavism Age II Aisling,,
 ,Other,Sparked,,,Yes,No,No,White,Person,Atavism Age III Aisling,BioMagus,
-,Class,Monk,Subbing,,Yes,No,Yes,Brown,Monk,Attempting Monk Dedication,Winkster,
-,Class,Priest,Subbing,,Yes,No,Yes,Brown,Priest,Attempting Priest Dedication,Moondrop,
-,Class,Rogue,Subbing,,Yes,No,Yes,Brown,Rogue,Attempting Rogue Dedication,BadArch,
+,Class,Monk,Subbing,Yes,Yes,No,Yes,Brown,Monk,Attempting Monk Dedication,Winkster,
+,Class,Priest,Subbing,Yes,Yes,No,Yes,Brown,Priest,Attempting Priest Dedication,Moondrop,
+,Class,Rogue,Subbing,Yes,Yes,No,Yes,Brown,Rogue,Attempting Rogue Dedication,BadArch,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,Brown,Person,Attempting to become Burgess,Aon,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,Brown,Person,Attempting to become Demagogue,Alvino,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,Brown,Person,Attempting to become Guard,NaLyd,
@@ -151,8 +151,8 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,Brown,Person,Attempting to become Judge,Angelique,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,Brown,Person,Attempting to become Respected Citizen,FFnine,
 ,Political,Tagor,,,Yes,No,No,Brown,Person,Attempting to become Sheriff,"Ukkyo, Dender",Running for Sheriff of Tagor
-,Class,Warrior,Subbing,,Yes,No,Yes,Brown,Warrior,Attempting Warrior Dedication,Kurohige,
-,Class,Wizard,Subbing,,Yes,No,Yes,Brown,Wizard,Attempting Wizard Dedication,iGNORAMUS,
+,Class,Warrior,Subbing,Yes,Yes,No,Yes,Brown,Warrior,Attempting Warrior Dedication,Kurohige,
+,Class,Wizard,Subbing,Yes,Yes,No,Yes,Brown,Wizard,Attempting Wizard Dedication,iGNORAMUS,
 ,College,Class,,,Yes,Yes,Yes,White,Person,Attended a Class at Mileth College,ariesyeo,
 ,Quest,Avid Daydreamer,,,Yes,Yes,Yes,White,Person,Avid Temuairian Daydreamer,Warginald,
 ,Arena,Balanced Arena,,,Yes,No,No,White,Heart,Balanced Arena Combatant,Amarranth,Compete in the Balanced Arena
