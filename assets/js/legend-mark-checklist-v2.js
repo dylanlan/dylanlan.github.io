@@ -42,6 +42,8 @@
   ];
   /* An ignored mark is left out of every tab but Ignored */
   const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status);
+  /* A mark can be on a legend more than once (e.g. with different dates), and each copy counts */
+  const copies = info => info.status === 'acquired' ? Math.max(1, info.legends.length) : 1;
 
   /* Rules the CSV can't express. Each returns a lock reason, or null if the mark is still available. */
   const LEVEL_LOCKED_MARKS = [
@@ -76,7 +78,7 @@
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
     toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
-    unmatched: el('lmc-unmatched'), unmatchedN: el('lmc-unmatched-n'), unmatchedList: el('lmc-unmatched-list'),
+    unmatched: el('lmc-unmatched'), unmatchedTitle: el('lmc-unmatched-title'), unmatchedList: el('lmc-unmatched-list'),
   };
 
   const state = {
@@ -478,7 +480,7 @@
       if (!byCategory.has(mark.category)) byCategory.set(mark.category, { acquired: 0, remaining: 0, total: 0 });
       const cat = byCategory.get(mark.category);
       if (info.ignored) totals.ignored++;
-      else if (info.status === 'acquired') { totals.acquired++; cat.acquired++; }
+      else if (info.status === 'acquired') { totals.acquired += copies(info); cat.acquired += copies(info); }
       else if (info.status === 'available') { if (info.counted) { totals.remaining++; cat.remaining++; } }
       else totals.unavailable++;
     });
@@ -656,7 +658,7 @@
     TABS.forEach(t => { counts[t.id] = 0; });
     state.marks.forEach(m => {
       const info = infos.get(m.id);
-      TABS.forEach(t => { if (inTab(t, info)) counts[t.id]++; });
+      TABS.forEach(t => { if (inTab(t, info)) counts[t.id] += copies(info); });
     });
     dom.tabs.innerHTML = TABS.map(t =>
       `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" title="${esc(t.hint)}" aria-pressed="${state.filters.tab === t.id}">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
@@ -691,6 +693,7 @@
     if (mark.classExclusive) badges.push(`<span class="lmc-badge class" title="Class exclusive">${esc(mark.classes.join(' / ') || 'Medenian')}${mark.pureOnly ? ' (pure)' : ''}</span>`);
     if (info.phase && info.status === 'available') badges.push(`<span class="lmc-badge phase-${info.phase}">${PHASES[info.phase]}</span>`);
     if (!mark.isPublic) badges.push('<span class="lmc-badge private" title="Not shown on the public legend, so it can\'t be detected automatically">Private</span>');
+    if (copies(info) > 1) badges.push(`<span class="lmc-badge" title="On the legend ${copies(info)} times">×${copies(info)}</span>`);
     badges.push(`<span class="lmc-badge status-${info.status}">${STATUS[info.status].label}</span>`);
     return badges.join('');
   }
@@ -704,7 +707,9 @@
 
   function renderList() {
     const marks = visibleMarks();
-    dom.shown.textContent = marks.length;
+    const { infos } = state.computed;
+    const sum = rows => rows.reduce((n, m) => n + copies(infos.get(m.id)), 0);
+    dom.shown.textContent = sum(marks);
     const ignoredTab = state.filters.tab === 'ignored';
     dom.ignoredBar.hidden = !ignoredTab || !state.ignored.size;
     if (!marks.length) {
@@ -713,7 +718,6 @@
         : 'No legend marks match these filters'}</div>`;
       return;
     }
-    const { infos } = state.computed;
     const byCategory = new Map();
     marks.forEach(m => {
       if (!byCategory.has(m.category)) byCategory.set(m.category, []);
@@ -723,10 +727,10 @@
 
     dom.list.innerHTML = categories.map(category => {
       const rows = byCategory.get(category).sort(byName);
-      const acquired = rows.filter(m => infos.get(m.id).status === 'acquired').length;
+      const acquired = sum(rows.filter(m => infos.get(m.id).status === 'acquired'));
       const open = state.collapsed.has(category) ? '' : 'open';
       return `<details class="lmc-cat" data-category="${esc(category)}" ${open}>
-        <summary>${esc(category)}<span class="lmc-cat-count">${acquired} / ${rows.length} shown</span></summary>
+        <summary>${esc(category)}<span class="lmc-cat-count">${acquired} / ${sum(rows)} shown</span></summary>
         ${rows.map(mark => {
           const info = infos.get(mark.id);
           const fromApi = info.source === 'api';
@@ -743,12 +747,14 @@
     }).join('');
   }
 
+  /* Legends the mark database doesn't know, so they're not counted */
   function renderUnmatched() {
     const cur = state.current;
     const legends = cur && cur.api ? cur.api.legends : [];
     const { unmatched } = legends.length ? LegendMatcher.matchLegends(legends, state.index) : { unmatched: [] };
-    dom.unmatched.hidden = !unmatched.length;
-    dom.unmatchedN.textContent = unmatched.length;
+    const count = unmatched.length;
+    dom.unmatched.hidden = !count;
+    dom.unmatchedTitle.textContent = `${count} ${count === 1 ? 'legend isn\'t' : 'legends aren\'t'} in the mark database, so not counted`;
     dom.unmatchedList.innerHTML = unmatched.map(t => `<li>${esc(t)}</li>`).join('');
   }
 
@@ -852,8 +858,8 @@
       state.current.api = { player: data.player || null, legends: data.legends || [] };
       dom.name.value = canonical;
       renderAll();
-      const { matched, unmatched } = LegendMatcher.matchLegends(state.current.api.legends, state.index);
-      setStatus(`Loaded ${state.current.api.legends.length} legends for ${canonical}: ${matched.size} matched to known marks${unmatched.length ? `, ${unmatched.length} not recognized` : ''}.`);
+      const { unmatched } = LegendMatcher.matchLegends(state.current.api.legends, state.index);
+      setStatus(`Loaded ${state.current.api.legends.length} legends for ${canonical}: ${state.current.api.legends.length - unmatched.length} matched to known marks${unmatched.length ? `, ${unmatched.length} not recognized` : ''}.`);
     } catch (error) {
       if (token !== state.loadToken) return;
       console.error('Error loading Aisling:', error);
@@ -937,7 +943,7 @@
         if (m.category !== lastCategory) { lines.push('', `[${m.category}]`); lastCategory = m.category; }
         const info = infos.get(m.id);
         const when = info.phase && info.status === 'available' ? ` (${PHASES[info.phase].toLowerCase()})` : '';
-        lines.push(`${info.status === 'acquired' ? '[x]' : '[ ]'} ${m.text}${when}`);
+        lines.push(`${info.status === 'acquired' ? '[x]' : '[ ]'} ${m.text}${copies(info) > 1 ? ` x${copies(info)}` : ''}${when}`);
       });
     const text = lines.join('\n');
     const done = () => { dom.copy.textContent = 'Copied!'; setTimeout(() => { dom.copy.textContent = 'Copy list'; }, 1500); };

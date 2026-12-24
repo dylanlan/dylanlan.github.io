@@ -263,9 +263,10 @@ button.lmc-ignore:hover, button.lmc-ignore:focus-visible { background: #3a3a44; 
 #lmc-tip .have { color: #6fe09c; }
 #lmc-tip .miss { color: #c0c0c8; }
 
-/* Unrecognized legends */
-#lmc-unmatched summary { cursor: pointer; font-weight: bold; }
-#lmc-unmatched ul { margin: 10px 0 0; padding-left: 20px; max-height: 240px; overflow-y: auto; font-size: 14px; }
+/* Legends that aren't counted */
+#lmc-unmatched { margin-top: 12px; padding: 8px 12px; font-size: 13px; border: 1px solid var(--lmc-locked); border-left-width: 4px; border-radius: 4px; color: var(--main-text-color); overflow-wrap: anywhere; }
+#lmc-unmatched i { color: var(--lmc-locked); margin-right: 4px; }
+#lmc-unmatched ul { margin: 6px 0 0; padding-left: 20px; max-height: 240px; overflow-y: auto; }
 
 @media (max-width: 640px) {
   .lmc-mark { flex-wrap: wrap; }

@@ -103,14 +103,13 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   </div>
   <div id="lmc-list" aria-live="polite"><div class="lmc-empty">Loading legend marks...</div></div>
   <div class="lmc-muted" style="text-align: center; padding: 10px;">Showing <b id="lmc-shown">0</b> marks</div>
-  <details class="lmc-panel" id="lmc-unmatched" hidden>
-    <summary>Legends not in the mark database (<span id="lmc-unmatched-n">0</span>)</summary>
-    <div class="lmc-muted">These legends are on the Aisling but didn't match any row in the mark data, so they're not counted above.</div>
-    <ul id="lmc-unmatched-list"></ul>
-  </details>
   <div class="lmc-panel lmc-row" id="lmc-footer">
     <span class="lmc-muted lmc-grow">Ticked marks, ignored marks and class plans are saved in this browser only.</span>
     <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
+  </div>
+  <div id="lmc-unmatched" hidden>
+    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <b id="lmc-unmatched-title"></b>
+    <ul id="lmc-unmatched-list"></ul>
   </div>
   <div id="lmc-toast" role="status" hidden>
     <span id="lmc-toast-text"></span>
