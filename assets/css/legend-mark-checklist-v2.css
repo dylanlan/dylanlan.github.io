@@ -230,7 +230,7 @@
 }
 #lmc-tip.show { display: block; }
 #lmc-tip h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
-#lmc-tip .desc { margin-bottom: 8px; color: #d0d0d6; }
+#lmc-tip .details { margin-top: 8px; padding-top: 8px; border-top: 1px solid #33333b; color: #d0d0d6; overflow-wrap: anywhere; }
 #lmc-tip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
 #lmc-tip dt { color: #8a8a94; }
 #lmc-tip dd { margin: 0; overflow-wrap: anywhere; }

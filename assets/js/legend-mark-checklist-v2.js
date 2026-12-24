@@ -145,7 +145,8 @@
       obtainable,
       color: (row.color || 'White').toLowerCase(),
       icon: row.icon || '',
-      description: row.description || '',
+      acquiredFrom: (row.acquiredFrom || '').trim(),
+      details: (row.details || '').trim(),
     };
   }
 
@@ -492,7 +493,7 @@
 
   function matchesSearch(mark, term) {
     if (!term) return true;
-    return [mark.text, mark.category, mark.subcategories.join(' '), mark.uniqueGroup, mark.description, mark.classes.join(' ')]
+    return [mark.text, mark.category, mark.subcategories.join(' '), mark.uniqueGroup, mark.details, mark.classes.join(' ')]
       .some(v => v && v.toLowerCase().includes(term));
   }
 
@@ -728,6 +729,7 @@
     const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
 
     add('Category', esc([mark.category, ...(mark.classes.length ? [] : mark.subcategories)].join(' › ')));
+    add('Acquired from', esc(mark.acquiredFrom));
     if (mark.classExclusive) {
       add('Class', esc(mark.classes.join(' / ') || 'Medenian classes') + (mark.pureOnly ? ' (pure only)' : ''));
     }
@@ -751,8 +753,8 @@
 
     return `<h4 class="lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</h4>
       <div class="status ${info.status}">${statusLine}</div>
-      ${mark.description ? `<div class="desc">${esc(mark.description)}</div>` : ''}
-      <dl>${rows.join('')}</dl>`;
+      <dl>${rows.join('')}</dl>
+      ${mark.details ? `<div class="details">${esc(mark.details)}</div>` : ''}`;
   }
 
   function positionTip(row) {
