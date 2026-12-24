@@ -179,6 +179,19 @@
 }
 .lmc-mark.acquired .lmc-mark-name { opacity: 0.6; text-decoration: line-through 2px var(--lmc-acquired); }
 
+/* Ignore button: appears on the row under the pointer, always there on touch screens */
+.lmc-ignore { flex: none; width: 28px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--lmc-list-dim); }
+button.lmc-ignore { cursor: pointer; opacity: 0; }
+.lmc-mark:hover button.lmc-ignore, .lmc-mark:focus-within button.lmc-ignore { opacity: 1; }
+button.lmc-ignore:hover, button.lmc-ignore:focus-visible { background: #3a3a44; color: #fff; }
+@media (hover: none) { button.lmc-ignore { opacity: 1; } }
+
+/* "Ignored ... Undo" */
+#lmc-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 10001; display: flex; gap: 14px; align-items: center; width: max-content; max-width: calc(100vw - 24px); padding: 8px 8px 8px 14px; border-radius: 6px; background: #101013; border: 1px solid #44444d; color: #e6e6e6; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+#lmc-toast[hidden], #lmc-ignored-bar[hidden], #lmc-stat-ignored[hidden] { display: none; }
+#lmc-toast span { min-width: 0; overflow-wrap: anywhere; }
+#lmc-toast .lmc-btn { flex: none; color: #fff; }
+
 .lmc-mark-name { flex: 1 1 auto; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
 .lmc-mark-name .ph { opacity: 0.6; font-style: italic; }
 .lmc-color-white { color: #fff; }
@@ -249,5 +262,6 @@
 
 @media (max-width: 640px) {
   .lmc-mark { flex-wrap: wrap; }
-  .lmc-badges { max-width: 100%; justify-content: flex-start; margin-left: 27px; }
+  .lmc-mark-name { flex-basis: 0; }
+  .lmc-badges { order: 1; width: 100%; max-width: 100%; justify-content: flex-start; padding-left: 27px; }
 }

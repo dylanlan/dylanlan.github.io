@@ -36,8 +36,11 @@
     { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
     { id: 'available', label: 'Can acquire', hint: 'Only marks you can still get', test: s => s === 'available' },
     { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
-    { id: 'all', label: 'Everything', hint: 'Every mark, whatever its status', test: () => true },
+    { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
+    { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },
   ];
+  /* An ignored mark is left out of every tab but Ignored */
+  const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status);
 
   /* Rules the CSV can't express. Each returns a lock reason, or null if the mark is still available. */
   const LEVEL_LOCKED_MARKS = [
@@ -68,6 +71,9 @@
     nUnavailable: el('lmc-n-unavailable'), nPercent: el('lmc-n-percent'),
     search: el('lmc-search'), tabs: el('lmc-tabs'), chips: el('lmc-chips'), list: el('lmc-list'), shown: el('lmc-shown'),
     collapse: el('lmc-collapse'), copy: el('lmc-copy'), clear: el('lmc-clear'), tip: el('lmc-tip'),
+    statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
+    ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
+    toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
     unmatched: el('lmc-unmatched'), unmatchedN: el('lmc-unmatched-n'), unmatchedList: el('lmc-unmatched-list'),
   };
 
@@ -82,6 +88,8 @@
     filters: { tab: 'relevant', category: '', phase: '', search: '' },
     collapsed: new Set(),
     loadToken: 0,
+    ignored: new Set(),   // text of marks not wanted, shared by every Aisling
+    lastIgnored: '',      // what Undo brings back
   };
 
   /* ---------- storage ---------- */
@@ -442,10 +450,16 @@
       infos.set(mark.id, info);
     });
 
+    /* a mark you have is always shown, even if you once ignored it */
+    state.marks.forEach(mark => {
+      const info = infos.get(mark.id);
+      info.ignored = info.status !== 'acquired' && state.ignored.has(mark.text);
+    });
+
     /* "Can still be acquired" counts one mark per untaken exclusive group, since getting one locks the rest */
     state.marks.forEach(mark => {
       const info = infos.get(mark.id);
-      if (info.status !== 'available') return;
+      if (info.status !== 'available' || info.ignored) return;
       if (!mark.uniqueGroup) { info.counted = true; return; }
       if (!countedGroups.has(mark.uniqueGroup)) {
         countedGroups.add(mark.uniqueGroup);
@@ -455,13 +469,14 @@
       }
     });
 
-    const totals = { acquired: 0, remaining: 0, unavailable: 0 };
+    const totals = { acquired: 0, remaining: 0, unavailable: 0, ignored: 0 };
     const byCategory = new Map();
     state.marks.forEach(mark => {
       const info = infos.get(mark.id);
       if (!byCategory.has(mark.category)) byCategory.set(mark.category, { acquired: 0, remaining: 0, total: 0 });
       const cat = byCategory.get(mark.category);
-      if (info.status === 'acquired') { totals.acquired++; cat.acquired++; }
+      if (info.ignored) totals.ignored++;
+      else if (info.status === 'acquired') { totals.acquired++; cat.acquired++; }
       else if (info.status === 'available') { if (info.counted) { totals.remaining++; cat.remaining++; } }
       else totals.unavailable++;
     });
@@ -502,7 +517,7 @@
     const tab = TABS.find(t => t.id === state.filters.tab);
     const term = state.filters.search.trim().toLowerCase();
     return state.marks.filter(mark =>
-      tab.test(infos.get(mark.id).status) &&
+      inTab(tab, infos.get(mark.id)) &&
       (!state.computed.plan || !state.filters.phase || infos.get(mark.id).phase === state.filters.phase) &&
       (!state.filters.category || mark.category === state.filters.category) &&
       matchesSearch(mark, term));
@@ -516,6 +531,8 @@
     dom.nUnavailable.textContent = totals.unavailable;
     const percent = total ? Math.round((totals.acquired / total) * 100) : 0;
     dom.nPercent.textContent = `${percent}%`;
+    dom.nIgnored.textContent = totals.ignored;
+    dom.statIgnored.hidden = !totals.ignored;
     dom.bar.style.width = `${percent}%`;
 
     const cur = state.current;
@@ -627,8 +644,8 @@
     const counts = {};
     TABS.forEach(t => { counts[t.id] = 0; });
     state.marks.forEach(m => {
-      const status = infos.get(m.id).status;
-      TABS.forEach(t => { if (t.test(status)) counts[t.id]++; });
+      const info = infos.get(m.id);
+      TABS.forEach(t => { if (inTab(t, info)) counts[t.id]++; });
     });
     dom.tabs.innerHTML = TABS.map(t =>
       `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" title="${esc(t.hint)}" aria-pressed="${state.filters.tab === t.id}">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
@@ -648,7 +665,7 @@
     if (!plan) return;
     const phaseCount = phase => state.marks.filter(m => {
       const info = infos.get(m.id);
-      return info.phase === phase && (info.status === 'available' || info.status === 'acquired');
+      return !info.ignored && info.phase === phase && (info.status === 'available' || info.status === 'acquired');
     }).length;
     const phaseChip = (value, label, count) =>
       `<button type="button" class="lmc-chip ${state.filters.phase === value ? 'active' : ''}" data-phase="${value}" aria-pressed="${state.filters.phase === value}">${label}<span class="n">${count}</span></button>`;
@@ -667,11 +684,22 @@
     return badges.join('');
   }
 
+  function ignoreButton(mark, info) {
+    /* an empty space keeps the badges lined up */
+    if (info.status === 'acquired') return '<span class="lmc-ignore"></span>';
+    const label = info.ignored ? 'Stop ignoring this mark' : 'Ignore this mark';
+    return `<button type="button" class="lmc-ignore" data-ignore="${info.ignored ? 'no' : 'yes'}" title="${label}" aria-label="${label}: ${esc(mark.text)}"><i class="fa-solid ${info.ignored ? 'fa-eye' : 'fa-eye-slash'}" aria-hidden="true"></i></button>`;
+  }
+
   function renderList() {
     const marks = visibleMarks();
     dom.shown.textContent = marks.length;
+    const ignoredTab = state.filters.tab === 'ignored';
+    dom.ignoredBar.hidden = !ignoredTab || !state.ignored.size;
     if (!marks.length) {
-      dom.list.innerHTML = '<div class="lmc-empty">No legend marks match these filters</div>';
+      dom.list.innerHTML = `<div class="lmc-empty">${ignoredTab && !state.computed.totals.ignored
+        ? 'No ignored marks. Use the eye button on a mark you don\'t want.'
+        : 'No legend marks match these filters'}</div>`;
       return;
     }
     const { infos } = state.computed;
@@ -697,6 +725,7 @@
             <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
             <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
+            ${ignoreButton(mark, info)}
           </div>`;
         }).join('')}
       </details>`;
@@ -861,6 +890,32 @@
     renderAll();
   }
 
+  function saveIgnored() {
+    const store = readStore();
+    store.ignored = [...state.ignored];
+    writeStore(store);
+  }
+
+  let toastTimer = 0;
+  function closeToast() {
+    clearTimeout(toastTimer);
+    dom.toast.hidden = true;
+  }
+
+  function setIgnored(mark, ignore) {
+    if (ignore) state.ignored.add(mark.text);
+    else state.ignored.delete(mark.text);
+    saveIgnored();
+    hideTip();
+    renderAll();
+    closeToast();
+    if (!ignore) return;
+    state.lastIgnored = mark.text;
+    dom.toastText.textContent = `Ignored "${mark.text.replace(/^- /, '')}"`;
+    dom.toast.hidden = false;
+    toastTimer = setTimeout(closeToast, 8000);
+  }
+
   function copyVisible() {
     const { infos } = state.computed;
     const marks = visibleMarks();
@@ -936,6 +991,17 @@
       dom.collapse.textContent = allCollapsed ? 'Collapse all' : 'Expand all';
     });
     dom.copy.addEventListener('click', copyVisible);
+    dom.undo.addEventListener('click', () => {
+      const mark = state.markByText.get(state.lastIgnored);
+      if (mark) setIgnored(mark, false);
+    });
+    dom.unignoreAll.addEventListener('click', () => {
+      if (!confirm(`Stop ignoring all ${state.ignored.size} marks?`)) return;
+      state.ignored.clear();
+      saveIgnored();
+      closeToast();
+      renderAll();
+    });
     dom.clear.addEventListener('click', () => {
       const question = state.current
         ? `Clear all marks you've ticked by hand for ${state.current.name}? Marks found on their legend stay.`
@@ -973,7 +1039,10 @@
     dom.list.addEventListener('click', e => {
       if (e.target.type === 'checkbox') return;
       const row = e.target.closest('.lmc-mark');
-      if (row) showTip(row);
+      if (!row) return;
+      const button = e.target.closest('[data-ignore]');
+      if (button) setIgnored(state.markById.get(Number(row.dataset.id)), button.dataset.ignore === 'yes');
+      else showTip(row);
     });
     window.addEventListener('scroll', hideTip, { passive: true });
   }
@@ -985,6 +1054,7 @@
     const store = readStore();
     Object.assign(state.draft, store.plan, { manual: new Set((store.plan && store.plan.manual) || []) });
     state.draft.classOverride = baseOf(state.draft.classOverride);
+    state.ignored = new Set(store.ignored || []);
     renderRecent(store.recent);
     try {
       await loadMarks();
