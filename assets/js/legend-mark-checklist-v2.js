@@ -886,7 +886,10 @@
       state.current.api = { player: data.player || null, legends: data.legends || [] };
       dom.name.value = canonical;
       renderAll();
-      const { unmatched } = LegendMatcher.matchLegends(state.current.api.legends, state.index);
+      const { matched, unmatched } = LegendMatcher.matchLegends(state.current.api.legends, state.index);
+      matched.forEach((legends, text) => {
+        if (legends.length > 1) console.log(`Legend checklist: ${canonical} has "${text}" ${legends.length} times:`, legends);
+      });
       setStatus(`Loaded ${state.current.api.legends.length} legends for ${canonical}: ${state.current.api.legends.length - unmatched.length} matched to known marks${unmatched.length ? `, ${unmatched.length} not recognized` : ''}.`);
     } catch (error) {
       if (token !== state.loadToken) return;

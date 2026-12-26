@@ -346,7 +346,6 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,March,,,Yes,No,No,,,Green,Person,Event - Earned Lumen Amulet from Leprechaun,Acesin,,"Complete the ""Catch a Leprechaun"" event in March"
 ,Event,Eggs,,,Yes,No,No,,,White,Person,Event - Eggcellent Erbie Egg Collector,Bea,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event - Festival of Hearts Trivia Winner,Huhuman,,
-,Event,Arena,,,Yes,No,No,,,White,Person,Event - Finalists of the 2v2 Tag Battle,yLo,,
 ,Event,Arena,,,Yes,No,No,No,No,White,Person,Event - Finalists of the 2v2 Tag Battle,yLo,,
 ,Event,Fashion,,,Yes,No,No,,,White,Person,Event - Fittest of them All,Eiscego,,
 ,Event,Error,,,Yes,No,No,,,White,Person,Event - Found Error,Eternalty,,
@@ -416,7 +415,6 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Scavenger Hunt,,,Yes,No,No,,,White,Person,Event - Treasure Hunt Champion,Moogle,,
 ,Event,Spring Fling,,,Yes,No,No,,,White,Person,Event - Troubadour of Spring Fling,Merisa,,
 ,Event,March,,,Yes,No,No,,,White,Person,Event - Uncovered The Pot of Gold,Kallina,,
-,Event,Fair,,,Yes,No,No,,,White,Person,Event - Volunteered at the Community Fair,NaLyd,,Volunteered at the 2026 Community Fair event
 ,Event,Community Fair,,,Yes,No,No,No,No,White,Person,Event - Volunteered at the Community Fair,NaLyd,,
 ,Event,Path of Blood,,,Yes,No,No,,,White,Person,Event - Walked the Path of Blood,notvorlof,,
 ,Event,Arena,,,Yes,No,No,No,No,White,Person,Event - WFF Duel Community Fair Champion,yLo,,
