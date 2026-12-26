@@ -36,6 +36,7 @@
     { id: 'relevant', label: 'Acquired + available', hint: 'Marks you have, plus those you can still get', test: s => s === 'acquired' || s === 'available' },
     { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
     { id: 'available', label: 'Available', hint: 'Only marks you can still get', test: s => s === 'available' },
+    { id: 'missable', label: 'Before it\'s too late', hint: 'Marks you can still get, but would lose by mastering, subclassing or advancing', test: (s, info) => info.risks.length > 0 },
     { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
     { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
     { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },
@@ -46,7 +47,7 @@
     { id: 'all', label: 'Public + private', test: () => true },
   ];
   /* An ignored mark is left out of every tab but Ignored */
-  const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status);
+  const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status, info);
   /* A mark can be on a legend more than once (e.g. with different dates), and each copy counts */
   const copies = info => info.status === 'acquired' ? Math.max(1, info.legends.length) : 1;
 
@@ -334,6 +335,34 @@
     return before === after ? '' : before ? 'before' : 'after';
   }
 
+  /* What would put a still-available mark out of reach: a list of { label, text }.
+     sub is { from, into } where into is '' until a subclass is planned, or null if subclassing is off the table. */
+  function risksFor(mark, player, isMaster, sub) {
+    const risks = [];
+    const add = (label, text) => risks.push({ label, text });
+    /* attempting is only a step towards the Dedication mark, and goes away once subclassed */
+    if (mark.uniqueGroup === SUBCLASS_GROUP && !isDedication(mark)) return risks;
+    if (!isMaster && LEVEL_LOCKED_MARKS.includes(mark.text)) add('Before mastering', 'Level-locked quest: gone once you master');
+    else if (!isMaster && sub && SUBCLASS_MARKS.includes(mark.text)) add('Before mastering', 'Masters can\'t subclass');
+    /* a Medenian can't get it, and only a master can advance */
+    if (mark.text === 'Great Soldier of the Goblin War' && !player.advanced) add('Before advancing', 'Not available to Medenian classes');
+    if (!sub || !mark.classExclusive || mark.uniqueGroup === SUBCLASS_GROUP) return risks;
+
+    if (mark.pureOnly) {
+      if (mark.classes.some(c => withAdvanced(sub.from).includes(c))) add('Before subclassing', 'Only for a Pure Aisling: subclassing rules it out');
+      return risks;
+    }
+    /* marks of the class being left that the new one can't get */
+    if (!mark.classes.includes(sub.from)) return risks;
+    const others = sub.into ? [sub.into] : BASE_CLASSES.filter(c => c !== sub.from);
+    const keeps = others.filter(into => mark.classes.some(c => withAdvanced(into).includes(c)));
+    if (keeps.length === others.length) return risks;
+    add('Before subclassing', keeps.length
+      ? `Lost if you subclass, unless into ${keeps.join(' or ')}`
+      : `Lost once you subclass from ${sub.from}`);
+    return risks;
+  }
+
   /* Works out the class of a loaded Aisling or planned character from the legend and the two dropdowns.
      The first dropdown is the class they started as, the second the class they subclass(ed) into. */
   function classFor(cur, choices, acquiredMarks, apiClassName) {
@@ -417,6 +446,10 @@
     const rulesByMark = new Map();
     CUSTOM_RULES.forEach(rule => rule.marks.forEach(text => rulesByMark.set(text, rule)));
 
+    /* subclassing is still ahead for a base class that hasn't mastered or already done it */
+    const first = plan ? plan.from : player.label;
+    const sub = !isMaster && !player.former.size && BASE_CLASSES.includes(first) ? { from: first, into: plan ? plan.into : '' } : null;
+
     const infos = new Map();
     const countedGroups = new Set();
     const groupMembers = new Map();
@@ -428,13 +461,16 @@
 
     state.marks.forEach(mark => {
       const have = acquiredInfo.get(mark.id);
-      const info = { status: 'available', reason: '', source: have ? have.source : '', legends: have ? have.legends : [], counted: false, phase: phaseOf(mark, plan) };
+      const info = { status: 'available', reason: '', source: have ? have.source : '', legends: have ? have.legends : [], counted: false, phase: phaseOf(mark, plan), risks: [] };
       if (have) {
         info.status = 'acquired';
         info.counted = true;
       } else if (mark.obtainable === 'no') {
         info.status = 'unobtainable';
         info.reason = 'This mark can no longer be obtained';
+      } else if (mark.pureOnly && (player.former.size || (plan && !mark.classes.some(c => withAdvanced(plan.from).includes(c))))) {
+        info.status = 'locked';
+        info.reason = plan && !player.former.size ? 'Only for a Pure Aisling, and the plan subclasses' : 'Only for a Pure Aisling, and this one has subclassed';
       } else if (!allowedForClass(mark, player)) {
         info.status = 'otherClass';
         const subbed = mark.classes.map(baseOf).find(c => player.former.has(c));
@@ -456,6 +492,7 @@
           info.reason = ruleReason;
         }
       }
+      if (info.status === 'available') info.risks = risksFor(mark, player, isMaster, sub);
       infos.set(mark.id, info);
     });
 
@@ -492,7 +529,7 @@
       else totals.unavailable++;
     });
 
-    return { infos, player, isMaster, plan, blocked, subbed, known, into, conflict, totals, byCategory, groupMembers, groupOccupants };
+    return { infos, player, isMaster, sub, plan, blocked, subbed, known, into, conflict, totals, byCategory, groupMembers, groupOccupants };
   }
 
   /* ---------- rendering ---------- */
@@ -722,6 +759,9 @@
     if (info.phase && info.status === 'available') badges.push(`<span class="lmc-badge phase-${info.phase}">${PHASES[info.phase]}</span>`);
     if (!mark.isPublic) badges.push('<span class="lmc-badge private" title="Not shown on the public legend, so it can\'t be detected automatically">Private</span>');
     if (copies(info) > 1) badges.push(`<span class="lmc-badge" title="On the legend ${copies(info)} times">×${copies(info)}</span>`);
+    if (state.filters.tab === 'missable') {
+      info.risks.forEach(r => badges.push(`<span class="lmc-badge risk" title="${esc(r.text)}">${r.label}</span>`));
+    }
     badges.push(`<span class="lmc-badge status-${info.status}">${STATUS[info.status].label}</span>`);
     return badges.join('');
   }
@@ -733,6 +773,18 @@
     return `<button type="button" class="lmc-ignore" data-ignore="${info.ignored ? 'no' : 'yes'}" title="${label}" aria-label="${label}: ${esc(mark.text)}"><i class="fa-solid ${info.ignored ? 'fa-eye' : 'fa-eye-slash'}" aria-hidden="true"></i></button>`;
   }
 
+  function emptyMessage() {
+    const { infos, isMaster, sub, player } = state.computed;
+    if (state.filters.tab === 'ignored' && !state.ignored.size) return 'No ignored marks. Use the eye button on a mark you don\'t want.';
+    /* only say there's nothing to lose if the other filters aren't what's hiding it */
+    if (state.filters.tab === 'missable' && ![...infos.values()].some(i => !i.ignored && i.risks.length)) {
+      if (!isMaster) return 'Nothing left that mastering, subclassing or advancing would take away.';
+      return player.advanced ? 'Already mastered and advanced, so there\'s nothing left to miss.' : 'Already mastered, so there\'s nothing left to miss.';
+    }
+    if (state.filters.tab === 'missable' && !sub && !player.label && !isMaster) return 'No marks match. Pick a class to see what subclassing would lose.';
+    return 'No legend marks match these filters';
+  }
+
   function renderList() {
     const marks = visibleMarks();
     const { infos } = state.computed;
@@ -741,9 +793,7 @@
     const ignoredTab = state.filters.tab === 'ignored';
     dom.ignoredBar.hidden = !ignoredTab || !state.ignored.size;
     if (!marks.length) {
-      dom.list.innerHTML = `<div class="lmc-empty">${ignoredTab && !state.ignored.size
-        ? 'No ignored marks. Use the eye button on a mark you don\'t want.'
-        : 'No legend marks match these filters'}</div>`;
+      dom.list.innerHTML = `<div class="lmc-empty">${emptyMessage()}</div>`;
       return;
     }
     const byCategory = new Map();
@@ -814,6 +864,7 @@
       add('Exclusive group', `${esc(mark.uniqueGroup)}. Only one can be held.` +
         (shown.length ? `<br>Others: ${shown.join(', ')}${members.length > shown.length ? `, +${members.length - shown.length} more` : ''}` : ''));
     }
+    add('Before it\'s too late', info.risks.map(r => esc(r.text)).join('<br>'));
     add('Counts up', mark.countsUp !== 'No' ? esc(mark.countsUp) : '');
     add('Visibility', mark.isPublic ? '' : 'Private. Not on the public legend, so tick it manually.');
     if (mark.obtainable === 'maybe') add('Obtainable', 'Unconfirmed');
@@ -973,7 +1024,8 @@
       .forEach(m => {
         if (m.category !== lastCategory) { lines.push('', `[${m.category}]`); lastCategory = m.category; }
         const info = infos.get(m.id);
-        const when = info.phase && info.status === 'available' ? ` (${PHASES[info.phase].toLowerCase()})` : '';
+        const when = state.filters.tab === 'missable' ? ` (${info.risks.map(r => r.label.toLowerCase()).join(', ')})`
+          : info.phase && info.status === 'available' ? ` (${PHASES[info.phase].toLowerCase()})` : '';
         lines.push(`${info.status === 'acquired' ? '[x]' : '[ ]'} ${m.text}${copies(info) > 1 ? ` x${copies(info)}` : ''}${when}`);
       });
     const text = lines.join('\n');

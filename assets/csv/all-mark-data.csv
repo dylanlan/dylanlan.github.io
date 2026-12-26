@@ -142,9 +142,9 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Other,Sparked,,,Yes,No,No,,,White,Person,Atavism Age Aisling,Kedian,,
 ,Other,Sparked,,,Yes,No,No,,,White,Person,Atavism Age II Aisling,,,
 ,Other,Sparked,,,Yes,No,No,,,White,Person,Atavism Age III Aisling,BioMagus,,
-,Class,Monk,Subbing,,Yes,No,Yes,,,Brown,Monk,Attempting Monk Dedication,Winkster,Begin Subbing,
-,Class,Priest,Subbing,,Yes,No,Yes,,,Brown,Priest,Attempting Priest Dedication,Moondrop,Begin Subbing,
-,Class,Rogue,Subbing,,Yes,No,Yes,,,Brown,Rogue,Attempting Rogue Dedication,BadArch,Begin Subbing,
+,Class,Monk,Subbing,Yes,Yes,No,Yes,,,Brown,Monk,Attempting Monk Dedication,Winkster,Begin Subbing,
+,Class,Priest,Subbing,Yes,Yes,No,Yes,,,Brown,Priest,Attempting Priest Dedication,Moondrop,Begin Subbing,
+,Class,Rogue,Subbing,Yes,Yes,No,Yes,,,Brown,Rogue,Attempting Rogue Dedication,BadArch,Begin Subbing,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,,,Brown,Person,Attempting to become Burgess,Aon,Mileth/Rucesion Political Office,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,,,Brown,Person,Attempting to become Demagogue,Alvino,Mileth/Rucesion Political Office,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,,,Brown,Person,Attempting to become Guard,NaLyd,Mileth/Rucesion Political Office,
@@ -152,8 +152,8 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,,,Brown,Person,Attempting to become Judge,Angelique,Mileth/Rucesion Political Office,
 ,Political,"Mileth, Rucesion",Running for,,Yes,No,Yes,,,Brown,Person,Attempting to become Respected Citizen,FFnine,Mileth/Rucesion Political Office,
 ,Political,Tagor,,,Yes,No,No,,,Brown,Person,Attempting to become Sheriff,"Ukkyo, Dender",,Running for Sheriff of Tagor
-,Class,Warrior,Subbing,,Yes,No,Yes,,,Brown,Warrior,Attempting Warrior Dedication,Kurohige,Begin Subbing,
-,Class,Wizard,Subbing,,Yes,No,Yes,,,Brown,Wizard,Attempting Wizard Dedication,iGNORAMUS,Begin Subbing,
+,Class,Warrior,Subbing,Yes,Yes,No,Yes,,,Brown,Warrior,Attempting Warrior Dedication,Kurohige,Begin Subbing,
+,Class,Wizard,Subbing,Yes,Yes,No,Yes,,,Brown,Wizard,Attempting Wizard Dedication,iGNORAMUS,Begin Subbing,
 ,College,Class,,,Yes,Yes,Yes,,,White,Person,Attended a Class at Mileth College,ariesyeo,Mileth College Library,
 ,Quest,Avid Daydreamer,,,Yes,Yes,Yes,,,White,Person,Avid Temuairian Daydreamer,Warginald,Celesta in Pravat,
 ,Arena,Balanced Arena,,,Yes,No,No,,,White,Heart,Balanced Arena Combatant,Amarranth,,Compete in the Balanced Arena

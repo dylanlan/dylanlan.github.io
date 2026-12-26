@@ -273,3 +273,5 @@ button.lmc-ignore:hover, button.lmc-ignore:focus-visible { background: #3a3a44; 
   .lmc-mark-name { flex-basis: 0; }
   .lmc-badges { order: 1; width: 100%; max-width: 100%; justify-content: flex-start; padding-left: 27px; }
 }
+
+.lmc-badge.risk { color: #1f1400; background: #e8a33d; border-color: #e8a33d; }
