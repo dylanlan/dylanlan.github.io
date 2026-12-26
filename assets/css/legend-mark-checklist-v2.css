@@ -205,6 +205,18 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
 #lmc-wish.warn { border-color: var(--lmc-locked); }
 #lmc-wish[hidden] { display: none; }
 
+#lmc-dialog { margin: auto; width: min(440px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--light-border-color); border-radius: 8px; background: var(--box-background-color); color: var(--main-text-color); }
+#lmc-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+#lmc-dialog-buttons { justify-content: flex-end; }
+
+/* Planning mode or Aisling mode */
+#lmc-mode { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; padding: 8px 12px; border: 1px solid; border-left-width: 6px; border-radius: 4px; color: var(--main-text-color); }
+#lmc-mode.planning { border-color: var(--lmc-other); background: rgba(160, 106, 216, 0.14); }
+#lmc-mode.aisling { border-color: var(--lmc-acquired); background: rgba(63, 181, 107, 0.14); }
+#lmc-mode .lmc-grow { flex-basis: 0; overflow-wrap: anywhere; }
+#lmc-mode .lmc-btn { flex: none; }
+#lmc-back[hidden] { display: none; }
+
 /* "Ignored ... Undo" */
 #lmc-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 10001; display: flex; gap: 14px; align-items: center; width: max-content; max-width: calc(100vw - 24px); padding: 8px 8px 8px 14px; border-radius: 6px; background: #101013; border: 1px solid #44444d; color: #e6e6e6; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
 #lmc-toast[hidden], #lmc-ignored-bar[hidden], #lmc-stat-ignored[hidden] { display: none; }

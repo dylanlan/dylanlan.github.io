@@ -84,7 +84,9 @@
     nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
-    wish: el('lmc-wish'),
+    wish: el('lmc-wish'), mode: el('lmc-mode'), modeName: el('lmc-mode-name'), modeText: el('lmc-mode-text'), backToPlan: el('lmc-back'),
+    exportBtn: el('lmc-export'), importBtn: el('lmc-import'), importFile: el('lmc-import-file'),
+    dialog: el('lmc-dialog'), dialogText: el('lmc-dialog-text'), dialogButtons: el('lmc-dialog-buttons'),
     toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
     unmatched: el('lmc-unmatched'), unmatchedTitle: el('lmc-unmatched-title'), unmatchedList: el('lmc-unmatched-list'),
   };
@@ -617,6 +619,18 @@
     dom.wish.innerHTML = notes.map(n => `<div>${esc(n)}</div>`).join('');
   }
 
+  /* Says whether this is a plan or a loaded Aisling */
+  function renderMode() {
+    const cur = state.current;
+    dom.mode.className = cur ? 'aisling' : 'planning';
+    dom.mode.querySelector('i').className = `fa-solid ${cur ? 'fa-user' : 'fa-pen-ruler'}`;
+    dom.modeName.textContent = cur ? `Aisling mode: ${cur.name}` : 'Planning mode';
+    dom.modeText.textContent = cur
+      ? 'Ticks and wishlist are saved for this Aisling.'
+      : 'A new character that isn\'t linked to any Aisling.';
+    dom.backToPlan.hidden = !cur || !hasPlan();
+  }
+
   function renderSummary() {
     const { infos, totals, player, isMaster } = state.computed;
     /* every public line on a legend takes a slot, recognized or not */
@@ -639,6 +653,7 @@
     dom.bar.style.width = `${percent}%`;
     renderWishlist(free);
 
+    renderMode();
     const cur = state.current;
     dom.player.hidden = !cur;
     dom.refresh.disabled = !cur;
@@ -720,7 +735,6 @@
     dom.subclass.value = subbed ? into : plan ? plan.into : '';
     dom.subclass.disabled = !subbed && !!blocked;
     dom.subclass.title = dom.subclass.disabled ? blocked : '';
-    dom.newPlan.hidden = !state.current;
 
     let note = '';
     if (plan) note = `Plan: ${plan.from}, then ${plan.into}. Get the ${plan.from} marks before subclassing.`;
@@ -1017,7 +1031,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  /* Leave the loaded Aisling and go back to planning from scratch */
+  /* Leave the loaded Aisling, if any, and show the plan */
   function closeAisling() {
     state.loadToken++;
     state.current = null;
@@ -1030,8 +1044,39 @@
       history.replaceState(null, '', url);
     } catch (e) { /* ignore */ }
     dom.name.value = '';
-    setStatus('Pick a class to plan a new character, or enter an Aisling name.');
+    setStatus('Pick a class for your planned character, or enter an Aisling name.');
     renderAll();
+  }
+
+  function hasPlan() {
+    const { manual, wishlist, classOverride, subclass } = state.draft;
+    return !!(manual.size || wishlist.size || classOverride || subclass);
+  }
+
+  /* Wipes the plan and the ignored marks. What's saved for each Aisling is kept. */
+  async function newPlan() {
+    if (hasPlan() || state.ignored.size) {
+      let exported = false;
+      let choice;
+      do {
+        choice = await ask(
+          'Start a new character plan? This erases your planned class, subclass, ticked marks and wishlist, plus your ignored marks (for every Aisling). ' +
+          (exported ? 'Check that your backup downloaded before erasing.' : 'We recommend exporting a backup first.'),
+          [{ value: 'export', label: 'Export backup', style: exported ? '' : 'primary' }, { value: 'erase', label: 'Erase and start new', style: 'danger' }]);
+        if (choice === 'export') {
+          exportBackup();
+          exported = true;
+        }
+      } while (choice === 'export');
+      if (choice !== 'erase') return;
+    }
+    state.draft = { manual: new Set(), wishlist: new Set(), classOverride: '', subclass: '' };
+    state.ignored.clear();
+    state.filters.phase = '';
+    saveDraft();
+    saveIgnored();
+    closeToast();
+    closeAisling();
   }
 
   function toggleManual(markId, checked) {
@@ -1079,6 +1124,109 @@
     toastTimer = setTimeout(closeToast, 8000);
   }
 
+  /* ---------- backup ---------- */
+
+  /* Asks a question with its own button labels. Resolves to the chosen value, or '' if cancelled. */
+  function ask(text, choices) {
+    return new Promise(resolve => {
+      dom.dialogText.textContent = text;
+      dom.dialogButtons.innerHTML = [...choices, { value: '', label: 'Cancel' }]
+        .map(c => `<button type="submit" class="lmc-btn ${c.style || ''}" value="${c.value}">${esc(c.label)}</button>`).join('');
+      dom.dialog.returnValue = '';
+      dom.dialog.addEventListener('close', () => resolve(dom.dialog.returnValue), { once: true });
+      dom.dialog.showModal();
+    });
+  }
+
+  const strings = value => Array.isArray(value) ? value.filter(v => typeof v === 'string') : [];
+  const union = (a, b) => [...new Set([...strings(a), ...strings(b)])];
+  const isName = name => typeof name === 'string' && /^[A-Za-z]{1,12}$/.test(name);
+  const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
+
+  /* One saved Aisling or plan, keeping only what the checklist understands */
+  function cleanEntry(entry) {
+    const e = isObject(entry) ? entry : {};
+    const cls = value => ALL_CLASSES.includes(value) ? value : '';
+    return { manual: strings(e.manual), wishlist: strings(e.wishlist), classOverride: cls(e.classOverride), subclass: cls(e.subclass) };
+  }
+
+  function cleanStore(data) {
+    if (!isObject(data) || !isObject(data.aislings)) return null;
+    const aislings = {};
+    Object.keys(data.aislings).filter(isName).forEach(name => { aislings[name.toLowerCase()] = cleanEntry(data.aislings[name]); });
+    return {
+      last: isName(data.last) ? data.last : '',
+      recent: strings(data.recent).filter(isName).slice(0, MAX_RECENT),
+      aislings,
+      plan: cleanEntry(data.plan),
+      ignored: strings(data.ignored),
+    };
+  }
+
+  /* Keeps everything from both; where only one class can be kept, this browser's wins */
+  function mergeStores(mine, theirs) {
+    const mergeEntry = (a, b) => {
+      const x = cleanEntry(a);
+      const y = cleanEntry(b);
+      return {
+        manual: union(x.manual, y.manual), wishlist: union(x.wishlist, y.wishlist),
+        classOverride: x.classOverride || y.classOverride, subclass: x.subclass || y.subclass,
+      };
+    };
+    const aislings = { ...mine.aislings };
+    Object.keys(theirs.aislings).forEach(key => {
+      aislings[key] = mergeEntry(Object.prototype.hasOwnProperty.call(aislings, key) ? aislings[key] : {}, theirs.aislings[key]);
+    });
+    return {
+      last: mine.last || theirs.last,
+      recent: union(mine.recent, theirs.recent).slice(0, MAX_RECENT),
+      aislings,
+      plan: mergeEntry(mine.plan, theirs.plan),
+      ignored: union(mine.ignored, theirs.ignored),
+    };
+  }
+
+  /* Puts what's saved into the page, without fetching the loaded Aisling again */
+  function applyStore() {
+    const store = readStore();
+    const plan = cleanEntry(store.plan);
+    state.draft = { ...plan, classOverride: baseOf(plan.classOverride), manual: new Set(plan.manual), wishlist: new Set(plan.wishlist) };
+    state.ignored = new Set(strings(store.ignored));
+    if (state.current) {
+      const saved = cleanEntry(store.aislings[state.current.key]);
+      Object.assign(state.current, saved, { manual: new Set(saved.manual), wishlist: new Set(saved.wishlist) });
+    }
+    renderRecent(store.recent || []);
+    closeToast();
+    renderAll();
+  }
+
+  function exportBackup() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(readStore(), null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `legend-checklist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importBackup(file) {
+    let backup = null;
+    try { backup = cleanStore(JSON.parse(await file.text())); } catch (e) { /* not JSON */ }
+    if (!backup) {
+      setStatus('That file isn\'t a legend checklist backup.', true);
+      return;
+    }
+    const count = Object.keys(backup.aislings).length;
+    const choice = await ask(
+      `This backup has saved marks for ${count} Aisling${count === 1 ? '' : 's'}. Merge keeps what's in this browser and adds the backup to it. Replace throws away what's in this browser.`,
+      [{ value: 'merge', label: 'Merge', style: 'primary' }, { value: 'replace', label: 'Replace', style: 'danger' }]);
+    if (!choice) return;
+    writeStore(choice === 'merge' ? mergeStores(readStore(), backup) : backup);
+    applyStore();
+    setStatus('Backup imported.');
+  }
+
   function copyVisible() {
     const { infos } = state.computed;
     const marks = visibleMarks();
@@ -1118,7 +1266,8 @@
     };
     dom.classOverride.addEventListener('change', () => choose('classOverride', dom.classOverride.value));
     dom.subclass.addEventListener('change', () => choose('subclass', dom.subclass.value));
-    dom.newPlan.addEventListener('click', closeAisling);
+    dom.newPlan.addEventListener('click', newPlan);
+    dom.backToPlan.addEventListener('click', closeAisling);
     dom.phases.addEventListener('click', e => {
       const btn = e.target.closest('[data-phase]');
       if (!btn) return;
@@ -1170,6 +1319,13 @@
       dom.collapse.textContent = allCollapsed ? 'Collapse all' : 'Expand all';
     });
     dom.copy.addEventListener('click', copyVisible);
+    dom.exportBtn.addEventListener('click', exportBackup);
+    dom.importBtn.addEventListener('click', () => dom.importFile.click());
+    dom.importFile.addEventListener('change', () => {
+      const file = dom.importFile.files[0];
+      dom.importFile.value = ''; // so the same file can be picked again
+      if (file) importBackup(file);
+    });
     dom.undo.addEventListener('click', () => {
       const mark = state.markByText.get(state.lastIgnored);
       if (mark) setIgnored(mark, false);

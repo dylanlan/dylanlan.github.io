@@ -18,6 +18,11 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>
 <div id="lmc">
   <div class="lmc-panel">
+    <div id="lmc-mode" class="planning" role="status">
+      <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+      <span class="lmc-grow"><b id="lmc-mode-name">Planning mode</b> <span class="lmc-muted" id="lmc-mode-text"></span></span>
+      <button type="button" class="lmc-btn" id="lmc-back" hidden>Back to my plan</button>
+    </div>
     <form id="lmc-form" class="lmc-row" autocomplete="off">
       <label class="lmc-label" for="lmc-name">Aisling:</label>
       <span class="lmc-clearable lmc-grow">
@@ -38,7 +43,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
         <label class="lmc-label" id="lmc-subclass-label" for="lmc-subclass">Then subclass into:</label>
         <select id="lmc-subclass"></select>
       </span>
-      <button type="button" class="lmc-btn" id="lmc-new" hidden>Plan a new character</button>
+      <button type="button" class="lmc-btn" id="lmc-new">Plan a new character</button>
     </div>
     <div class="lmc-muted" id="lmc-plan-note"></div>
     <div id="lmc-warning" role="alert" hidden></div>
@@ -113,6 +118,9 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   <div class="lmc-muted" style="text-align: center; padding: 10px;">Showing <b id="lmc-shown">0</b> marks</div>
   <div class="lmc-panel lmc-row" id="lmc-footer">
     <span class="lmc-muted lmc-grow">Ticked marks, wishlists, ignored marks and class plans are saved in this browser only.</span>
+    <button type="button" class="lmc-btn" id="lmc-export" title="Download everything saved here as a file">Export backup</button>
+    <button type="button" class="lmc-btn" id="lmc-import" title="Load a backup file">Import backup</button>
+    <input type="file" id="lmc-import-file" accept=".json,application/json" hidden>
     <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
   </div>
   <div id="lmc-unmatched" hidden>
@@ -123,6 +131,12 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
     <span id="lmc-toast-text"></span>
     <button type="button" class="lmc-btn" id="lmc-undo">Undo</button>
   </div>
+  <dialog id="lmc-dialog" aria-labelledby="lmc-dialog-text">
+    <form method="dialog">
+      <p id="lmc-dialog-text"></p>
+      <div class="lmc-row" id="lmc-dialog-buttons"></div>
+    </form>
+  </dialog>
   <div id="lmc-tip" role="tooltip"></div>
 </div>
 <script src="/assets/js/legend-mark-matcher.js"></script>

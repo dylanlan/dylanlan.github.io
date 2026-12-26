@@ -13,11 +13,9 @@ The legacy checklist stays as it is.
    Aisling and per plan (unlike `ignored`, which is global). Add a "Wishlist" status tab,
    and show whether the wishlisted public marks fit in the free legend slots (255 limit,
    public marks only; one per exclusive group, and warn if two starred marks share a group).
-3. Backup and sharing: "Export" downloads the whole `legendChecklistV2` store as JSON,
-   "Import" validates it and asks before replacing or merging. A "Share plan" button copies
-   a URL holding the class, subclass and ticked marks of a planned character (compact,
-   in the `#` fragment; key marks by text, not row number, since CSV rows move). Opening a
-   shared link must not overwrite the visitor's own plan without asking.
+3. Backup (done): "Export" downloads the whole `legendChecklistV2` store as JSON, "Import"
+   validates it and asks before merging or replacing. Plan sharing by link was tried and
+   dropped: not wanted.
 4. One-click ignore for groups: ignore every unacquired mark of a color (orange, brown) or
    of the selected category, with a confirm showing the count, and Undo.
 5. Link "acquired from" to site guides: where it matches a page here, link it in the hover
