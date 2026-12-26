@@ -84,6 +84,7 @@
     nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
+    filterSummary: el('lmc-filter-summary'),
     wish: el('lmc-wish'), mode: el('lmc-mode'), modeName: el('lmc-mode-name'), modeText: el('lmc-mode-text'), backToPlan: el('lmc-back'),
     exportBtn: el('lmc-export'), importBtn: el('lmc-import'), importFile: el('lmc-import-file'),
     dialog: el('lmc-dialog'), dialogText: el('lmc-dialog-text'), dialogButtons: el('lmc-dialog-buttons'),
@@ -798,6 +799,13 @@
     }).join('');
 
     const { plan } = state.computed;
+    /* says what's filtering the list while the filters are closed */
+    dom.filterSummary.textContent = [
+      TABS.find(t => t.id === state.filters.tab).label,
+      VISIBILITY.find(v => v.id === state.filters.visibility).label,
+      plan ? PHASES[state.filters.phase] : '',
+      state.filters.category,
+    ].filter(Boolean).join(' · ');
     dom.phaseRow.hidden = !plan;
     if (!plan) return;
     const phaseCount = phase => shownMarks.filter(m => {

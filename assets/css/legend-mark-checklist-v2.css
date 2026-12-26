@@ -217,6 +217,12 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
 #lmc-mode .lmc-btn { flex: none; }
 #lmc-back[hidden] { display: none; }
 
+/* The collapsed "Filters" section */
+#lmc-filters { margin-top: 10px; }
+#lmc-filters > summary { cursor: pointer; font-weight: bold; font-size: 14px; color: var(--main-text-color); padding: 6px 0; }
+#lmc-filters > summary .lmc-muted { font-weight: normal; margin-left: 8px; }
+#lmc-filters[open] > summary .lmc-muted { display: none; }
+
 /* "Ignored ... Undo" */
 #lmc-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 10001; display: flex; gap: 14px; align-items: center; width: max-content; max-width: calc(100vw - 24px); padding: 8px 8px 8px 14px; border-radius: 6px; background: #101013; border: 1px solid #44444d; color: #e6e6e6; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
 #lmc-toast[hidden], #lmc-ignored-bar[hidden], #lmc-stat-ignored[hidden] { display: none; }

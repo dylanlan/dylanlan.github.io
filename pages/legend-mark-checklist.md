@@ -81,34 +81,37 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
       <button type="button" class="lmc-btn" id="lmc-collapse">Collapse all</button>
       <button type="button" class="lmc-btn" id="lmc-copy" title="Copy the marks currently shown as text">Copy list</button>
     </div>
-    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-status">
-      <div class="lmc-filter-head">
-        <span id="lmc-f-status">Status</span>
-        <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+    <details id="lmc-filters">
+      <summary>Filters <span class="lmc-muted" id="lmc-filter-summary"></span></summary>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-status">
+        <div class="lmc-filter-head">
+          <span id="lmc-f-status">Status</span>
+          <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-tabs" id="lmc-tabs"></div>
       </div>
-      <div class="lmc-tabs" id="lmc-tabs"></div>
-    </div>
-    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-visibility">
-      <div class="lmc-filter-head">
-        <span id="lmc-f-visibility">Visibility</span>
-        <span class="lmc-info" tabindex="0" aria-label="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks." data-tip="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-visibility">
+        <div class="lmc-filter-head">
+          <span id="lmc-f-visibility">Visibility</span>
+          <span class="lmc-info" tabindex="0" aria-label="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks." data-tip="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-chips" id="lmc-visibility"></div>
       </div>
-      <div class="lmc-chips" id="lmc-visibility"></div>
-    </div>
-    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-phase" id="lmc-phase-row" hidden>
-      <div class="lmc-filter-head">
-        <span id="lmc-f-phase">Subclass timing</span>
-        <span class="lmc-info" tabindex="0" aria-label="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time." data-tip="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-phase" id="lmc-phase-row" hidden>
+        <div class="lmc-filter-head">
+          <span id="lmc-f-phase">Subclass timing</span>
+          <span class="lmc-info" tabindex="0" aria-label="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time." data-tip="For your planned subclass: show only the marks to get before subclassing, or only those you can get after it. All also includes marks you can get at any time."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-chips" id="lmc-phases"></div>
       </div>
-      <div class="lmc-chips" id="lmc-phases"></div>
-    </div>
-    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-category">
-      <div class="lmc-filter-head">
-        <span id="lmc-f-category">Category</span>
-        <span class="lmc-info" tabindex="0" aria-label="Show one kind of mark. The numbers are how many you have out of how many you can have." data-tip="Show one kind of mark. The numbers are how many you have out of how many you can have."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-category">
+        <div class="lmc-filter-head">
+          <span id="lmc-f-category">Category</span>
+          <span class="lmc-info" tabindex="0" aria-label="Show one kind of mark. The numbers are how many you have out of how many you can have." data-tip="Show one kind of mark. The numbers are how many you have out of how many you can have."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-chips" id="lmc-chips"></div>
       </div>
-      <div class="lmc-chips" id="lmc-chips"></div>
-    </div>
+    </details>
   </div>
   <div class="lmc-panel lmc-row" id="lmc-ignored-bar" hidden>
     <span class="lmc-muted lmc-grow">Ignored marks are ignored for every Aisling, and left out of your progress.</span>
