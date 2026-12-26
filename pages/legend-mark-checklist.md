@@ -65,6 +65,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
       </div>
       <div class="lmc-stat" id="lmc-stat-ignored" title="Left out of the other numbers" hidden><b id="lmc-n-ignored">0</b>ignored</div>
     </div>
+    <div id="lmc-wish" role="status" hidden></div>
   </div>
   <div class="lmc-panel">
     <div class="lmc-row">
@@ -78,7 +79,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
     <div class="lmc-filter" role="group" aria-labelledby="lmc-f-status">
       <div class="lmc-filter-head">
         <span id="lmc-f-status">Status</span>
-        <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the eye button on a mark to ignore it for every Aisling." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the eye button on a mark to ignore it for every Aisling."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the star button on a mark to add it to your wishlist, or the eye button to ignore it for every Aisling."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
       </div>
       <div class="lmc-tabs" id="lmc-tabs"></div>
     </div>
@@ -111,7 +112,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   <div id="lmc-list" aria-live="polite"><div class="lmc-empty">Loading legend marks...</div></div>
   <div class="lmc-muted" style="text-align: center; padding: 10px;">Showing <b id="lmc-shown">0</b> marks</div>
   <div class="lmc-panel lmc-row" id="lmc-footer">
-    <span class="lmc-muted lmc-grow">Ticked marks, ignored marks and class plans are saved in this browser only.</span>
+    <span class="lmc-muted lmc-grow">Ticked marks, wishlists, ignored marks and class plans are saved in this browser only.</span>
     <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
   </div>
   <div id="lmc-unmatched" hidden>

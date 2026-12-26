@@ -9,7 +9,7 @@ The legacy checklist stays as it is.
 
 1. "Before it's too late" view (done): marks still available that would be lost by mastering,
    subclassing or advancing to Medenian, with a count and the reason on each mark.
-2. Wishlist: a star button on unacquired marks (beside the ignore button), saved per
+2. Wishlist (done): a star button on unacquired marks (beside the ignore button), saved per
    Aisling and per plan (unlike `ignored`, which is global). Add a "Wishlist" status tab,
    and show whether the wishlisted public marks fit in the free legend slots (255 limit,
    public marks only; one per exclusive group, and warn if two starred marks share a group).

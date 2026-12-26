@@ -36,6 +36,7 @@
     { id: 'relevant', label: 'Acquired + available', hint: 'Marks you have, plus those you can still get', test: s => s === 'acquired' || s === 'available' },
     { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
     { id: 'available', label: 'Available', hint: 'Only marks you can still get', test: s => s === 'available' },
+    { id: 'wishlist', label: 'Wishlist', hint: 'Marks you have starred as ones you\'re aiming for', test: (s, info) => info.wished },
     { id: 'missable', label: 'Before it\'s too late', hint: 'Marks you can still get, but would lose by mastering, subclassing or advancing', test: (s, info) => info.risks.length > 0 },
     { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
     { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
@@ -83,6 +84,7 @@
     nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
+    wish: el('lmc-wish'),
     toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
     unmatched: el('lmc-unmatched'), unmatchedTitle: el('lmc-unmatched-title'), unmatchedList: el('lmc-unmatched-list'),
   };
@@ -92,8 +94,8 @@
     markById: new Map(),
     markByText: new Map(),
     index: null,
-    current: null,       // { name, key, api, manual:Set, classOverride, subclass }
-    draft: { manual: new Set(), classOverride: '', subclass: '' }, // a planned character, with no name yet
+    current: null,       // { name, key, api, manual:Set, wishlist:Set, classOverride, subclass }
+    draft: { manual: new Set(), wishlist: new Set(), classOverride: '', subclass: '' }, // a planned character, with no name yet
     computed: null,      // result of analyze()
     filters: { tab: 'relevant', category: '', visibility: 'public', phase: '', search: '' },
     collapsed: new Set(),
@@ -122,7 +124,7 @@
     const store = readStore();
     store.last = cur.name;
     store.recent = [cur.name, ...store.recent.filter(n => n.toLowerCase() !== cur.key)].slice(0, MAX_RECENT);
-    if (cur.manual.size || cur.classOverride || cur.subclass) store.aislings[cur.key] = { manual: [...cur.manual], classOverride: cur.classOverride, subclass: cur.subclass };
+    if (cur.manual.size || cur.wishlist.size || cur.classOverride || cur.subclass) store.aislings[cur.key] = { manual: [...cur.manual], wishlist: [...cur.wishlist], classOverride: cur.classOverride, subclass: cur.subclass };
     else delete store.aislings[cur.key];
     writeStore(store);
     renderRecent(store.recent);
@@ -130,7 +132,7 @@
 
   function saveDraft() {
     const store = readStore();
-    store.plan = { ...state.draft, manual: [...state.draft.manual] };
+    store.plan = { ...state.draft, manual: [...state.draft.manual], wishlist: [...state.draft.wishlist] };
     writeStore(store);
   }
 
@@ -500,6 +502,8 @@
     state.marks.forEach(mark => {
       const info = infos.get(mark.id);
       info.ignored = info.status !== 'acquired' && state.ignored.has(mark.text);
+      /* a wish is kept while acquired or ignored, just not shown */
+      info.wished = info.status !== 'acquired' && !info.ignored && choices.wishlist.has(mark.text);
     });
 
     /* "Can still be acquired" counts one mark per untaken exclusive group, since getting one locks the rest.
@@ -573,6 +577,46 @@
       matchesSearch(mark, term));
   }
 
+  /* Whether the wishlisted marks fit in the free legend slots */
+  function renderWishlist(free) {
+    const { infos, groupOccupants } = state.computed;
+    const wished = state.marks.filter(m => infos.get(m.id).wished);
+    dom.wish.hidden = !wished.length;
+    if (!wished.length) return;
+
+    const open = wished.filter(m => infos.get(m.id).status === 'available');
+    const gone = wished.length - open.length;
+    const groups = new Map(); // exclusive group -> wished marks in it
+    open.forEach(m => {
+      if (!m.uniqueGroup) return;
+      if (!groups.has(m.uniqueGroup)) groups.set(m.uniqueGroup, []);
+      groups.get(m.uniqueGroup).push(m);
+    });
+
+    let slots = 0;
+    const counted = new Set();
+    open.filter(m => m.isPublic).forEach(m => {
+      /* the Dedication mark takes over the slot of the attempt */
+      if ((groupOccupants.get(m.uniqueGroup) || []).some(o => o.text === `Attempting ${m.text}`)) return;
+      if (m.uniqueGroup && counted.has(m.uniqueGroup)) return;
+      counted.add(m.uniqueGroup);
+      slots++;
+    });
+
+    const notes = [];
+    const over = slots - free;
+    notes.push(`Wishlist: ${wished.length} mark${wished.length === 1 ? '' : 's'}, needing ${slots} legend slot${slots === 1 ? '' : 's'} (${free} free).`);
+    if (over > 0) notes.push(`That's ${over} too many to fit.`);
+    groups.forEach((marks, group) => {
+      /* an attempt and its Dedication are steps of one mark, not a choice */
+      const names = marks.map(m => m.text).filter(t => !marks.some(m => t === `Attempting ${m.text}`));
+      if (names.length > 1) notes.push(`Only one can be held from "${group}": ${names.map(n => n.replace(/^- /, '')).join(', ')}.`);
+    });
+    if (gone) notes.push(`${gone} can't be acquired ${state.current ? 'by this Aisling' : 'with this plan'}.`);
+    dom.wish.classList.toggle('warn', over > 0 || gone > 0 || notes.length > 1);
+    dom.wish.innerHTML = notes.map(n => `<div>${esc(n)}</div>`).join('');
+  }
+
   function renderSummary() {
     const { infos, totals, player, isMaster } = state.computed;
     /* every public line on a legend takes a slot, recognized or not */
@@ -593,6 +637,7 @@
     dom.nIgnored.textContent = totals.ignored;
     dom.statIgnored.hidden = !totals.ignored;
     dom.bar.style.width = `${percent}%`;
+    renderWishlist(free);
 
     const cur = state.current;
     dom.player.hidden = !cur;
@@ -775,6 +820,7 @@
 
   function emptyMessage() {
     const { infos, isMaster, sub, player } = state.computed;
+    if (state.filters.tab === 'wishlist' && ![...infos.values()].some(i => i.wished)) return 'Nothing on your wishlist. Use the star button on a mark you\'re aiming for.';
     if (state.filters.tab === 'ignored' && !state.ignored.size) return 'No ignored marks. Use the eye button on a mark you don\'t want.';
     /* only say there's nothing to lose if the other filters aren't what's hiding it */
     if (state.filters.tab === 'missable' && ![...infos.values()].some(i => !i.ignored && i.risks.length)) {
@@ -783,6 +829,14 @@
     }
     if (state.filters.tab === 'missable' && !sub && !player.label && !isMaster) return 'No marks match. Pick a class to see what subclassing would lose.';
     return 'No legend marks match these filters';
+  }
+
+  function wishButton(mark, info) {
+    const wished = info.wished;
+    /* only offered on marks that can still be got, but always removable */
+    if (info.ignored || info.status === 'acquired' || (!wished && info.status !== 'available')) return '<span class="lmc-wish-btn"></span>';
+    const label = wished ? 'Remove from wishlist' : 'Add to wishlist';
+    return `<button type="button" class="lmc-wish-btn ${wished ? 'on' : ''}" data-wish="${wished ? 'no' : 'yes'}" title="${label}" aria-label="${label}: ${esc(mark.text)}" aria-pressed="${wished}"><i class="${wished ? 'fa-solid' : 'fa-regular'} fa-star" aria-hidden="true"></i></button>`;
   }
 
   function renderList() {
@@ -818,6 +872,7 @@
             <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
             <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
+            ${wishButton(mark, info)}
             ${ignoreButton(mark, info)}
           </div>`;
         }).join('')}
@@ -923,7 +978,7 @@
     const token = ++state.loadToken;
     const key = name.toLowerCase();
     const saved = readStore().aislings[key] || {};
-    state.current = { name, key, api: null, manual: new Set(saved.manual || []), classOverride: saved.classOverride || '', subclass: saved.subclass || '' };
+    state.current = { name, key, api: null, manual: new Set(saved.manual || []), wishlist: new Set(saved.wishlist || []), classOverride: saved.classOverride || '', subclass: saved.subclass || '' };
     dom.name.value = name;
     dom.refresh.disabled = true;
     setStatus(`Loading ${name}...`);
@@ -986,6 +1041,15 @@
     if (checked) manual.add(mark.text);
     else manual.delete(mark.text);
     if (state.current) saveCurrent(); else saveDraft();
+    renderAll();
+  }
+
+  function setWished(mark, wish) {
+    const { wishlist } = state.current || state.draft;
+    if (wish) wishlist.add(mark.text);
+    else wishlist.delete(mark.text);
+    if (state.current) saveCurrent(); else saveDraft();
+    hideTip();
     renderAll();
   }
 
@@ -1155,6 +1219,11 @@
       if (e.target.type === 'checkbox') return;
       const row = e.target.closest('.lmc-mark');
       if (!row) return;
+      const star = e.target.closest('[data-wish]');
+      if (star) {
+        setWished(state.markById.get(Number(row.dataset.id)), star.dataset.wish === 'yes');
+        return;
+      }
       const button = e.target.closest('[data-ignore]');
       if (button) setIgnored(state.markById.get(Number(row.dataset.id)), button.dataset.ignore === 'yes');
       else showTip(row);
@@ -1167,7 +1236,8 @@
   async function init() {
     bindEvents();
     const store = readStore();
-    Object.assign(state.draft, store.plan, { manual: new Set((store.plan && store.plan.manual) || []) });
+    const plan = store.plan || {};
+    Object.assign(state.draft, plan, { manual: new Set(plan.manual || []), wishlist: new Set(plan.wishlist || []) });
     state.draft.classOverride = baseOf(state.draft.classOverride);
     state.ignored = new Set(store.ignored || []);
     renderRecent(store.recent);
