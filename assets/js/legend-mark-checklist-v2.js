@@ -40,6 +40,11 @@
     { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
     { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },
   ];
+  const VISIBILITY = [
+    { id: 'public', label: 'Public', test: mark => mark.isPublic },
+    { id: 'private', label: 'Private', test: mark => !mark.isPublic },
+    { id: 'all', label: 'Public + private', test: () => true },
+  ];
   /* An ignored mark is left out of every tab but Ignored */
   const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status);
   /* A mark can be on a legend more than once (e.g. with different dates), and each copy counts */
@@ -72,7 +77,7 @@
     subclassField: el('lmc-subclass-field'), subclassLabel: el('lmc-subclass-label'), warning: el('lmc-warning'),
     bar: el('lmc-bar'), nAcquired: el('lmc-n-acquired'), nRemaining: el('lmc-n-remaining'),
     nUnavailable: el('lmc-n-unavailable'), nPercent: el('lmc-n-percent'),
-    search: el('lmc-search'), tabs: el('lmc-tabs'), chips: el('lmc-chips'), list: el('lmc-list'), shown: el('lmc-shown'),
+    search: el('lmc-search'), tabs: el('lmc-tabs'), chips: el('lmc-chips'), visibility: el('lmc-visibility'), list: el('lmc-list'), shown: el('lmc-shown'),
     collapse: el('lmc-collapse'), copy: el('lmc-copy'), clear: el('lmc-clear'), tip: el('lmc-tip'),
     nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
@@ -89,7 +94,7 @@
     current: null,       // { name, key, api, manual:Set, classOverride, subclass }
     draft: { manual: new Set(), classOverride: '', subclass: '' }, // a planned character, with no name yet
     computed: null,      // result of analyze()
-    filters: { tab: 'relevant', category: '', phase: '', search: '' },
+    filters: { tab: 'relevant', category: '', visibility: 'public', phase: '', search: '' },
     collapsed: new Set(),
     loadToken: 0,
     ignored: new Set(),   // text of marks not wanted, shared by every Aisling
@@ -460,8 +465,9 @@
       info.ignored = info.status !== 'acquired' && state.ignored.has(mark.text);
     });
 
-    /* "Can still be acquired" counts one mark per untaken exclusive group, since getting one locks the rest */
-    state.marks.forEach(mark => {
+    /* "Can still be acquired" counts one mark per untaken exclusive group, since getting one locks the rest.
+       Public marks go first, so a group with one is represented in the public-only totals. */
+    [...state.marks].sort((a, b) => b.isPublic - a.isPublic).forEach(mark => {
       const info = infos.get(mark.id);
       if (info.status !== 'available' || info.ignored) return;
       if (!mark.uniqueGroup) { info.counted = true; return; }
@@ -474,17 +480,17 @@
     });
 
     const totals = { acquired: 0, remaining: 0, unavailable: 0, ignored: 0 };
-    const byCategory = new Map();
+    const byCategory = new Set();
     state.marks.forEach(mark => {
       const info = infos.get(mark.id);
-      if (!byCategory.has(mark.category)) byCategory.set(mark.category, { acquired: 0, remaining: 0, total: 0 });
-      const cat = byCategory.get(mark.category);
+      byCategory.add(mark.category);
+      /* the progress numbers only cover public marks */
+      if (!mark.isPublic) return;
       if (info.ignored) totals.ignored++;
-      else if (info.status === 'acquired') { totals.acquired += copies(info); cat.acquired += copies(info); }
-      else if (info.status === 'available') { if (info.counted) { totals.remaining++; cat.remaining++; } }
+      else if (info.status === 'acquired') { totals.acquired += copies(info); }
+      else if (info.status === 'available') { if (info.counted) totals.remaining++; }
       else totals.unavailable++;
     });
-    byCategory.forEach(cat => { cat.total = cat.acquired + cat.remaining; });
 
     return { infos, player, isMaster, plan, blocked, subbed, known, into, conflict, totals, byCategory, groupMembers, groupOccupants };
   }
@@ -516,12 +522,15 @@
       .some(v => v && v.toLowerCase().includes(term));
   }
 
+  const inVisibility = (mark, id = state.filters.visibility) => VISIBILITY.find(v => v.id === id).test(mark);
+
   function visibleMarks() {
     const { infos } = state.computed;
     const tab = TABS.find(t => t.id === state.filters.tab);
     const term = state.filters.search.trim().toLowerCase();
     return state.marks.filter(mark =>
       inTab(tab, infos.get(mark.id)) &&
+      inVisibility(mark) &&
       (!state.computed.plan || !state.filters.phase || infos.get(mark.id).phase === state.filters.phase) &&
       (!state.filters.category || mark.category === state.filters.category) &&
       matchesSearch(mark, term));
@@ -529,9 +538,9 @@
 
   function renderSummary() {
     const { infos, totals, player, isMaster } = state.computed;
-    /* every line on a legend takes a slot, recognized or not; private marks are only known if ticked */
+    /* every public line on a legend takes a slot, recognized or not */
     const onLegend = state.current && state.current.api ? state.current.api.legends.length : 0;
-    const ticked = state.marks.filter(m => infos.get(m.id).status === 'acquired' && infos.get(m.id).source === 'manual').length;
+    const ticked = state.marks.filter(m => m.isPublic && infos.get(m.id).status === 'acquired' && infos.get(m.id).source === 'manual').length;
     const used = onLegend ? Math.max(onLegend + ticked, totals.acquired) : totals.acquired;
     const free = Math.max(0, LEGEND_LIMIT - used);
     /* the most that can be acquired: what you have, plus whatever still fits */
@@ -654,9 +663,10 @@
 
   function renderFilters() {
     const { infos, byCategory } = state.computed;
+    const shownMarks = state.marks.filter(m => inVisibility(m));
     const counts = {};
     TABS.forEach(t => { counts[t.id] = 0; });
-    state.marks.forEach(m => {
+    shownMarks.forEach(m => {
       const info = infos.get(m.id);
       TABS.forEach(t => { if (inTab(t, info)) counts[t.id] += copies(info); });
     });
@@ -664,19 +674,37 @@
       `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" title="${esc(t.hint)}" aria-pressed="${state.filters.tab === t.id}">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
     ).join('');
 
-    const categories = [...byCategory.keys()].sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b));
+    const categories = [...byCategory].sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b));
+    const catCounts = new Map(categories.map(c => [c, { acquired: 0, total: 0 }]));
+    const countedGroups = new Set();
+    shownMarks.forEach(m => {
+      const info = infos.get(m.id);
+      const cat = catCounts.get(m.category);
+      if (info.ignored) return;
+      if (info.status === 'acquired') { cat.acquired += copies(info); cat.total += copies(info); }
+      else if (info.status === 'available' && !(m.uniqueGroup && countedGroups.has(m.uniqueGroup))) {
+        if (m.uniqueGroup) countedGroups.add(m.uniqueGroup);
+        cat.total++;
+      }
+    });
     const chip = (value, label, count) =>
       `<button type="button" class="lmc-chip ${state.filters.category === value ? 'active' : ''}" data-category="${esc(value)}" aria-pressed="${state.filters.category === value}">${esc(label)}<span class="n">${count}</span></button>`;
     dom.chips.innerHTML = chip('', 'All', '') +
       categories.map(c => {
-        const cat = byCategory.get(c);
+        const cat = catCounts.get(c);
         return chip(c, c, `${cat.acquired}/${cat.total}`);
       }).join('');
+
+    dom.visibility.innerHTML = VISIBILITY.map(v => {
+      const tab = TABS.find(t => t.id === state.filters.tab);
+      const count = state.marks.reduce((n, m) => n + (v.test(m) && inTab(tab, infos.get(m.id)) ? copies(infos.get(m.id)) : 0), 0);
+      return `<button type="button" class="lmc-chip ${state.filters.visibility === v.id ? 'active' : ''}" data-visibility="${v.id}" aria-pressed="${state.filters.visibility === v.id}">${v.label}<span class="n">${count}</span></button>`;
+    }).join('');
 
     const { plan } = state.computed;
     dom.phaseRow.hidden = !plan;
     if (!plan) return;
-    const phaseCount = phase => state.marks.filter(m => {
+    const phaseCount = phase => shownMarks.filter(m => {
       const info = infos.get(m.id);
       return !info.ignored && info.phase === phase && (info.status === 'available' || info.status === 'acquired');
     }).length;
@@ -713,7 +741,7 @@
     const ignoredTab = state.filters.tab === 'ignored';
     dom.ignoredBar.hidden = !ignoredTab || !state.ignored.size;
     if (!marks.length) {
-      dom.list.innerHTML = `<div class="lmc-empty">${ignoredTab && !state.computed.totals.ignored
+      dom.list.innerHTML = `<div class="lmc-empty">${ignoredTab && !state.ignored.size
         ? 'No ignored marks. Use the eye button on a mark you don\'t want.'
         : 'No legend marks match these filters'}</div>`;
       return;
@@ -996,6 +1024,13 @@
       const btn = e.target.closest('[data-tab]');
       if (!btn) return;
       state.filters.tab = btn.dataset.tab;
+      renderFilters();
+      renderList();
+    });
+    dom.visibility.addEventListener('click', e => {
+      const btn = e.target.closest('[data-visibility]');
+      if (!btn) return;
+      state.filters.visibility = btn.dataset.visibility;
       renderFilters();
       renderList();
     });

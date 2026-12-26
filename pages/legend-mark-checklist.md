@@ -61,7 +61,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
       <div class="lmc-stat" title="Locked out, for another class, or no longer obtainable"><b id="lmc-n-unavailable">0</b>unavailable</div>
       <div class="lmc-stat"><b id="lmc-n-percent">0%</b>complete</div>
       <div class="lmc-stat"><b id="lmc-n-slots">255</b><span id="lmc-slots-label">of 255 legend slots left</span>
-        <span class="lmc-info" tabindex="0" aria-label="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every mark you tick takes a slot, and % complete is measured against what fits." data-tip="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every mark you tick takes a slot, and % complete is measured against what fits."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        <span class="lmc-info" tabindex="0" aria-label="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every public mark you tick takes a slot, and % complete is measured against what fits. The progress numbers only count public marks." data-tip="The game shows at most 255 legend marks. Past that, other marks get hidden at random. Every legend on the Aisling and every public mark you tick takes a slot, and % complete is measured against what fits. The progress numbers only count public marks."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
       </div>
       <div class="lmc-stat" id="lmc-stat-ignored" title="Left out of the other numbers" hidden><b id="lmc-n-ignored">0</b>ignored</div>
     </div>
@@ -81,6 +81,13 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
         <span class="lmc-info" tabindex="0" aria-label="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the eye button on a mark to ignore it for every Aisling." data-tip="Show marks by whether you have them or can still get them. The number is how many marks each button covers. Use the eye button on a mark to ignore it for every Aisling."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
       </div>
       <div class="lmc-tabs" id="lmc-tabs"></div>
+    </div>
+    <div class="lmc-filter" role="group" aria-labelledby="lmc-f-visibility">
+      <div class="lmc-filter-head">
+        <span id="lmc-f-visibility">Visibility</span>
+        <span class="lmc-info" tabindex="0" aria-label="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks." data-tip="Private marks aren't on the public legend, so they can't be detected and need ticking by hand. The progress numbers above only count public marks."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+      </div>
+      <div class="lmc-chips" id="lmc-visibility"></div>
     </div>
     <div class="lmc-filter" role="group" aria-labelledby="lmc-f-phase" id="lmc-phase-row" hidden>
       <div class="lmc-filter-head">
