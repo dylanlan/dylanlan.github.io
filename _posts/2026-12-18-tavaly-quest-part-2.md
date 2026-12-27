@@ -27,6 +27,10 @@ Part 2 takes place in the Tavaly Ruins cave located at (86,19) in Tavaly Village
 
 ![entrance]({{ site.img_url }}/adventures/tav2/ruins-entrance.png)
 
+If it says "You hesitate at the edge of the cavern" when you try to enter the ruins, it means you still need the "Investigated the Sacred Ritual" legend mark.
+
+![missing part 1]({{ site.img_url }}/adventures/tav2/missing-part-1.png)
+
 The Ruins are 15 separate maps of 25x25 size. They only have a single entrance/exit in each room, either going right or down.
 
 ![ruins]({{ site.img_url }}/adventures/tav2/ruins-room.png)
