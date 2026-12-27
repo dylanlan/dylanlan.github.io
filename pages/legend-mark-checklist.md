@@ -111,6 +111,13 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
         </div>
         <div class="lmc-chips" id="lmc-chips"></div>
       </div>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-bulk">
+        <div class="lmc-filter-head">
+          <span id="lmc-f-bulk">Bulk ignore</span>
+          <span class="lmc-info" tabindex="0" aria-label="Ignore a whole group at once: every orange or brown mark you don't have, or every one in the category picked above. You can Undo straight after, or bring them back from the Ignored filter." data-tip="Ignore a whole group at once: every orange or brown mark you don't have, or every one in the category picked above. You can Undo straight after, or bring them back from the Ignored filter."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-chips" id="lmc-bulk"></div>
+      </div>
     </details>
   </div>
   <div class="lmc-panel lmc-row" id="lmc-ignored-bar" hidden>

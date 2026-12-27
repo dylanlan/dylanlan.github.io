@@ -16,7 +16,7 @@ The legacy checklist stays as it is.
 3. Backup (done): "Export" downloads the whole `legendChecklistV2` store as JSON, "Import"
    validates it and asks before merging or replacing. Plan sharing by link was tried and
    dropped: not wanted.
-4. One-click ignore for groups: ignore every unacquired mark of a color (orange, brown) or
+4. One-click ignore for groups (done): ignore every unacquired mark of a color (orange, brown) or
    of the selected category, with a confirm showing the count, and Undo.
 5. Link "acquired from" to site guides: where it matches a page here, link it in the hover
    card. Needs a mapping (a new CSV column, or `_data/urls.yml` keys). On touch screens
@@ -25,6 +25,7 @@ The legacy checklist stays as it is.
    after a load or Refresh list the newly earned marks. Nothing to show on a first load.
 7. Remember filters: keep status, visibility, category and collapsed categories across
    reloads (not the search text).
+8. Tests
 
 Later, needs data first: level / insight requirements per mark, as new CSV columns.
 

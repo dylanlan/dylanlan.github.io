@@ -84,7 +84,7 @@
     nSlots: el('lmc-n-slots'), slotsLabel: el('lmc-slots-label'),
     statIgnored: el('lmc-stat-ignored'), nIgnored: el('lmc-n-ignored'),
     ignoredBar: el('lmc-ignored-bar'), unignoreAll: el('lmc-unignore-all'),
-    filterSummary: el('lmc-filter-summary'),
+    filterSummary: el('lmc-filter-summary'), bulk: el('lmc-bulk'),
     wish: el('lmc-wish'), mode: el('lmc-mode'), modeName: el('lmc-mode-name'), modeText: el('lmc-mode-text'), backToPlan: el('lmc-back'),
     exportBtn: el('lmc-export'), importBtn: el('lmc-import'), importFile: el('lmc-import-file'),
     dialog: el('lmc-dialog'), dialogText: el('lmc-dialog-text'), dialogButtons: el('lmc-dialog-buttons'),
@@ -104,7 +104,7 @@
     collapsed: new Set(),
     loadToken: 0,
     ignored: new Set(),   // text of marks not wanted, shared by every Aisling
-    lastIgnored: '',      // what Undo brings back
+    lastIgnored: [],      // what Undo brings back
   };
 
   /* ---------- storage ---------- */
@@ -758,6 +758,38 @@
     return `${date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} (${ago})`;
   }
 
+  const BULK_COLORS = ['orange', 'brown']; // the colors bad marks come in
+
+  /* The marks a bulk ignore would cover: not had, not already ignored, and not wished for */
+  function bulkTargets(kind) {
+    const { infos } = state.computed;
+    const inGroup = BULK_COLORS.includes(kind) ? m => m.color === kind : m => m.category === state.filters.category;
+    return state.marks.filter(m => {
+      const info = infos.get(m.id);
+      return inGroup(m) && info.status !== 'acquired' && !info.ignored && !info.wished;
+    });
+  }
+
+  const describeGroup = kind => BULK_COLORS.includes(kind) ? `${kind} marks` : `${state.filters.category} marks`;
+
+  function renderBulk() {
+    const kinds = state.filters.category ? [...BULK_COLORS, 'category'] : BULK_COLORS;
+    dom.bulk.innerHTML = kinds.map(kind => {
+      const count = bulkTargets(kind).length;
+      return `<button type="button" class="lmc-chip" data-bulk="${kind}" ${count ? '' : 'disabled'}><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Ignore ${esc(describeGroup(kind))}<span class="n">${count}</span></button>`;
+    }).join('');
+  }
+
+  async function bulkIgnore(kind) {
+    const marks = bulkTargets(kind);
+    if (!marks.length) return;
+    const what = describeGroup(kind);
+    const choice = await ask(
+      `Ignore ${marks.length} unacquired ${marks.length === 1 ? what.replace(/s$/, '') : what}, public and private? They'll be hidden for every Aisling. Marks you have or have wishlisted aren't included.`,
+      [{ value: 'ignore', label: 'Ignore them', style: 'primary' }]);
+    if (choice === 'ignore') setIgnored(marks, true);
+  }
+
   function renderFilters() {
     const { infos, byCategory } = state.computed;
     const shownMarks = state.marks.filter(m => inVisibility(m));
@@ -797,6 +829,8 @@
       const count = state.marks.reduce((n, m) => n + (v.test(m) && inTab(tab, infos.get(m.id)) ? copies(infos.get(m.id)) : 0), 0);
       return `<button type="button" class="lmc-chip ${state.filters.visibility === v.id ? 'active' : ''}" data-visibility="${v.id}" aria-pressed="${state.filters.visibility === v.id}">${v.label}<span class="n">${count}</span></button>`;
     }).join('');
+
+    renderBulk();
 
     const { plan } = state.computed;
     /* says what's filtering the list while the filters are closed */
@@ -1118,18 +1152,20 @@
     dom.toast.hidden = true;
   }
 
-  function setIgnored(mark, ignore) {
-    if (ignore) state.ignored.add(mark.text);
-    else state.ignored.delete(mark.text);
+  function setIgnored(marks, ignore) {
+    marks.forEach(mark => {
+      if (ignore) state.ignored.add(mark.text);
+      else state.ignored.delete(mark.text);
+    });
     saveIgnored();
     hideTip();
     renderAll();
     closeToast();
     if (!ignore) return;
-    state.lastIgnored = mark.text;
-    dom.toastText.textContent = `Ignored "${mark.text.replace(/^- /, '')}"`;
+    state.lastIgnored = marks;
+    dom.toastText.textContent = marks.length === 1 ? `Ignored "${marks[0].text.replace(/^- /, '')}"` : `Ignored ${marks.length} marks`;
     dom.toast.hidden = false;
-    toastTimer = setTimeout(closeToast, 8000);
+    toastTimer = setTimeout(closeToast, marks.length === 1 ? 8000 : 15000);
   }
 
   /* ---------- backup ---------- */
@@ -1310,6 +1346,10 @@
       renderFilters();
       renderList();
     });
+    dom.bulk.addEventListener('click', e => {
+      const btn = e.target.closest('[data-bulk]');
+      if (btn) bulkIgnore(btn.dataset.bulk);
+    });
     dom.chips.addEventListener('click', e => {
       const btn = e.target.closest('[data-category]');
       if (!btn) return;
@@ -1335,8 +1375,7 @@
       if (file) importBackup(file);
     });
     dom.undo.addEventListener('click', () => {
-      const mark = state.markByText.get(state.lastIgnored);
-      if (mark) setIgnored(mark, false);
+      setIgnored(state.lastIgnored, false);
     });
     dom.unignoreAll.addEventListener('click', () => {
       if (!confirm(`Stop ignoring all ${state.ignored.size} marks?`)) return;
@@ -1389,7 +1428,7 @@
         return;
       }
       const button = e.target.closest('[data-ignore]');
-      if (button) setIgnored(state.markById.get(Number(row.dataset.id)), button.dataset.ignore === 'yes');
+      if (button) setIgnored([state.markById.get(Number(row.dataset.id))], button.dataset.ignore === 'yes');
       else showTip(row);
     });
     window.addEventListener('scroll', hideTip, { passive: true });
