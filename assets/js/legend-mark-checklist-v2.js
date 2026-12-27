@@ -5,6 +5,9 @@
   const CSV_URL = '/assets/csv/all-mark-data.csv';
   const STORAGE_KEY = 'legendChecklistV2';
   const MAX_RECENT = 10;
+  /* The legend last seen for each Aisling, to say what's new. It's only a cache of the API, so it isn't backed up. */
+  const SEEN_KEY = 'legendChecklistSeen';
+  const MAX_SEEN = 20;
   const LEGEND_LIMIT = 255; // past this, the game hides other marks at random
 
   const ADVANCED_TO_BASE = { Druid: 'Monk', Bard: 'Priest', Archer: 'Rogue', Gladiator: 'Warrior', Summoner: 'Wizard' };
@@ -88,6 +91,7 @@
     wish: el('lmc-wish'), mode: el('lmc-mode'), modeName: el('lmc-mode-name'), modeText: el('lmc-mode-text'), backToPlan: el('lmc-back'),
     exportBtn: el('lmc-export'), importBtn: el('lmc-import'), importFile: el('lmc-import-file'),
     dialog: el('lmc-dialog'), dialogText: el('lmc-dialog-text'), dialogButtons: el('lmc-dialog-buttons'),
+    news: el('lmc-news'), newsTitle: el('lmc-news-title'), newsList: el('lmc-news-list'), newsDone: el('lmc-news-done'),
     toast: el('lmc-toast'), toastText: el('lmc-toast-text'), undo: el('lmc-undo'),
     unmatched: el('lmc-unmatched'), unmatchedTitle: el('lmc-unmatched-title'), unmatchedList: el('lmc-unmatched-list'),
   };
@@ -141,6 +145,49 @@
 
   function renderRecent(recent) {
     dom.recent.innerHTML = recent.map(n => `<option value="${esc(n)}"></option>`).join('');
+  }
+
+  function readSeen() {
+    try {
+      const seen = JSON.parse(localStorage.getItem(SEEN_KEY));
+      if (seen && typeof seen === 'object') return seen;
+    } catch (e) { /* unavailable or corrupt: start fresh */ }
+    return {};
+  }
+
+  function saveSeen(key, legends) {
+    const seen = readSeen();
+    seen[key] = { at: new Date().toISOString(), legends };
+    Object.keys(seen).sort((a, b) => String(seen[b].at).localeCompare(String(seen[a].at))).slice(MAX_SEEN).forEach(old => delete seen[old]);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- what's new ---------- */
+
+  /* Compares two legends. A line with the same mark as one that's gone (a higher count, say) is an update
+     to it; any other line that wasn't there before is new. */
+  function legendChanges(before, after) {
+    const unchanged = [...before];
+    const fresh = after.filter(line => {
+      const i = unchanged.indexOf(line);
+      if (i === -1) return true;
+      unchanged.splice(i, 1);
+      return false;
+    });
+    return fresh.map(line => {
+      const i = unchanged.findIndex(old => LegendMatcher.legendKey(old) === LegendMatcher.legendKey(line));
+      return { line, was: i === -1 ? '' : unchanged.splice(i, 1)[0] };
+    }).sort((a, b) => !!a.was - !!b.was);
+  }
+
+  /* Changes are listed until dismissed, so reloading the page doesn't lose them */
+  function findChanges(key, legends) {
+    if (!legends.length) return null; // nothing to compare, and the old legend is worth keeping
+    const seen = readSeen()[key];
+    const changes = seen && Array.isArray(seen.legends) ? legendChanges(seen.legends, legends) : [];
+    if (changes.length) return { since: seen.at, items: changes };
+    saveSeen(key, legends);
+    return null;
   }
 
   /* ---------- mark data ---------- */
@@ -936,6 +983,21 @@
     }).join('');
   }
 
+  function renderNews() {
+    const news = state.current && state.current.news;
+    dom.news.hidden = !news;
+    if (!news) return;
+    const added = news.items.filter(c => !c.was).length;
+    const updated = news.items.length - added;
+    const counts = [added ? `${added} new` : '', updated ? `${updated} updated` : ''].filter(Boolean).join(', ');
+    dom.newsTitle.textContent = `${counts} since ${formatDate(news.since)}`;
+    dom.newsList.innerHTML = news.items.map(({ line, was }) => {
+      const marks = state.index.get(LegendMatcher.legendKey(line));
+      return `<li><span class="lmc-badge">${was ? 'Updated' : 'New'}</span> <span class="lmc-color-${esc(marks ? marks[0].color : 'white')}">${esc(line)}</span>` +
+        `${was ? ` <span class="lmc-muted">was: ${esc(was)}</span>` : ''}</li>`;
+    }).join('');
+  }
+
   /* Legends the mark database doesn't know, so they're not counted */
   function renderUnmatched() {
     const cur = state.current;
@@ -950,6 +1012,7 @@
   function renderAll() {
     state.computed = analyze();
     renderSummary();
+    renderNews();
     renderFilters();
     renderList();
     renderUnmatched();
@@ -1046,6 +1109,7 @@
       const canonical = (data.player && data.player.name) || name;
       state.current.name = canonical;
       state.current.api = { player: data.player || null, legends: data.legends || [] };
+      state.current.news = findChanges(key, state.current.api.legends.map(l => l.legend_text));
       dom.name.value = canonical;
       renderAll();
       const { matched, unmatched } = LegendMatcher.matchLegends(state.current.api.legends, state.index);
@@ -1373,6 +1437,12 @@
       const file = dom.importFile.files[0];
       dom.importFile.value = ''; // so the same file can be picked again
       if (file) importBackup(file);
+    });
+    dom.newsDone.addEventListener('click', () => {
+      const cur = state.current;
+      saveSeen(cur.key, cur.api.legends.map(l => l.legend_text));
+      cur.news = null;
+      renderNews();
     });
     dom.undo.addEventListener('click', () => {
       setIgnored(state.lastIgnored, false);

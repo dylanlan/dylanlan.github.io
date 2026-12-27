@@ -307,3 +307,9 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
 }
 
 .lmc-badge.risk { color: #1f1400; background: #e8a33d; border-color: #e8a33d; }
+
+/* Legends gained since last time, on the same dark background as the list so mark colors read */
+#lmc-news ul { margin: 10px 0 0; padding: 8px 12px; list-style: none; max-height: 240px; overflow-y: auto; font-size: 14px; border-radius: 4px; background: var(--lmc-list-bg); overflow-wrap: anywhere; }
+#lmc-news li { padding: 3px 0; }
+#lmc-news li .lmc-badge { background: #163d26; color: #6fe09c; margin-right: 6px; }
+#lmc-news li .lmc-muted { color: var(--lmc-list-dim); }

@@ -58,6 +58,13 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
       <div class="lmc-muted" id="lmc-class-note"></div>
     </div>
   </div>
+  <div class="lmc-panel" id="lmc-news" hidden>
+    <div class="lmc-row">
+      <span class="lmc-grow"><i class="fa-solid fa-gift" aria-hidden="true"></i> <b id="lmc-news-title"></b></span>
+      <button type="button" class="lmc-btn" id="lmc-news-done">Got it</button>
+    </div>
+    <ul id="lmc-news-list"></ul>
+  </div>
   <div class="lmc-panel">
     <div class="lmc-progress-bar"><span id="lmc-bar" style="width: 0%"></span></div>
     <div class="lmc-stats">
