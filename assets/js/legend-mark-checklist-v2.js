@@ -230,7 +230,6 @@
       medenianOnly: classExclusive && subcategories.includes('Medenian'),
       pureOnly: classExclusive && subcategories.includes('Pure'),
       isPublic: row.public === 'Yes',
-      countsUp: row.countsUp || 'No',
       obtainable,
       color: (row.color || 'White').toLowerCase(),
       icon: row.icon || '',
@@ -1016,7 +1015,7 @@
           const title = fromApi ? 'Found on the Aisling\'s legend' : 'Tick if you have this mark';
           return `<div class="lmc-mark ${info.status}" data-id="${mark.id}" tabindex="0">
             <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
-            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}${hasLink(mark.details) ? ' <i class="fa-solid fa-link lmc-has-link" title="Has a link: click for details" aria-label="Has a link"></i>' : ''}</span>
+            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}${hasLink(mark.details) || hasLink(mark.acquiredFrom) ? ' <i class="fa-solid fa-link lmc-has-link" title="Has a link: click for details" aria-label="Has a link"></i>' : ''}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
             ${wishButton(mark, info)}
             ${ignoreButton(mark, info)}
@@ -1083,7 +1082,6 @@
         (shown.length ? `<br>Others: ${shown.join(', ')}${members.length > shown.length ? `, +${members.length - shown.length} more` : ''}` : ''));
     }
     add('Before it\'s too late', info.risks.map(r => esc(r.text)).join('<br>'));
-    add('Counts up', mark.countsUp !== 'No' ? esc(mark.countsUp) : '');
     add('Visibility', mark.isPublic ? '' : 'Private. Not on the public legend, so tick it manually.');
     if (mark.obtainable === 'maybe') add('Obtainable', 'Unconfirmed');
     if (info.legends.length) add('Your legend', info.legends.slice(0, 3).map(esc).join('<br>'));
