@@ -9,6 +9,7 @@
   const SEEN_KEY = 'legendChecklistSeen';
   const MAX_SEEN = 20;
   const VIEW_KEY = 'legendChecklistView'; // filters and collapsed categories, not backed up
+  const INTRO_KEY = 'legendChecklistVisited'; // after a first visit, the introduction stays folded
   const LEGEND_LIMIT = 255; // past this, the game hides other marks at random
 
   const ADVANCED_TO_BASE = { Druid: 'Monk', Bard: 'Priest', Archer: 'Rogue', Gladiator: 'Warrior', Summoner: 'Wizard' };
@@ -42,14 +43,19 @@
     { id: 'available', label: 'Available', hint: 'Only marks you can still get', test: s => s === 'available' },
     { id: 'wishlist', label: 'Wishlist', hint: 'Marks you have starred as ones you\'re aiming for', test: (s, info) => info.wished },
     { id: 'missable', label: 'Before it\'s too late', hint: 'Marks you can still get, but would lose by mastering, subclassing or advancing', test: (s, info) => info.risks.length > 0 },
-    { id: 'unavailable', label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
-    { id: 'all', label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
+    { id: 'unavailable', more: true, label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
+    { id: 'all', more: true, label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
     { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },
   ];
   const VISIBILITY = [
     { id: 'public', label: 'Public', test: mark => mark.isPublic },
     { id: 'private', label: 'Private', test: mark => !mark.isPublic },
     { id: 'all', label: 'Public + private', test: () => true },
+  ];
+  const GUIDES = [
+    { id: '', label: 'All', test: () => true },
+    { id: 'with', label: 'Has a guide', test: mark => hasGuide(mark) },
+    { id: 'without', label: 'No guide', test: mark => !hasGuide(mark) },
   ];
   /* An ignored mark is left out of every tab but Ignored */
   const inTab = (tab, info) => info.ignored ? tab.id === 'ignored' : tab.test(info.status, info);
@@ -80,6 +86,7 @@
     classText: el('lmc-class'), classOverride: el('lmc-class-override'), classNote: el('lmc-class-note'),
     subclass: el('lmc-subclass'), planNote: el('lmc-plan-note'), newPlan: el('lmc-new'),
     phaseRow: el('lmc-phase-row'), phases: el('lmc-phases'),
+    guides: el('lmc-guides'), how: el('lmc-how'),
     subclassField: el('lmc-subclass-field'), subclassLabel: el('lmc-subclass-label'), warning: el('lmc-warning'),
     bar: el('lmc-bar'), nAcquired: el('lmc-n-acquired'), nRemaining: el('lmc-n-remaining'),
     nUnavailable: el('lmc-n-unavailable'), nPercent: el('lmc-n-percent'),
@@ -105,7 +112,8 @@
     current: null,       // { name, key, api, manual:Set, wishlist:Set, classOverride, subclass }
     draft: { manual: new Set(), wishlist: new Set(), classOverride: '', subclass: '' }, // a planned character, with no name yet
     computed: null,      // result of analyze()
-    filters: { tab: 'relevant', category: '', visibility: 'public', phase: '', search: '' },
+    filters: { tab: 'relevant', category: '', visibility: 'public', guide: '', phase: '', search: '' },
+    moreTabs: false,      // whether the less used status filters are showing
     collapsed: new Set(),
     loadToken: 0,
     ignored: new Set(),   // text of marks not wanted, shared by every Aisling
@@ -193,8 +201,8 @@
   }
 
   function saveView() {
-    const { tab, visibility, category } = state.filters;
-    try { localStorage.setItem(VIEW_KEY, JSON.stringify({ tab, visibility, category, collapsed: [...state.collapsed] })); } catch (e) { /* ignore */ }
+    const { tab, visibility, category, guide } = state.filters;
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify({ tab, visibility, category, guide, collapsed: [...state.collapsed] })); } catch (e) { /* ignore */ }
   }
 
   /* Needs the marks loaded, to drop a saved category that no longer exists */
@@ -206,6 +214,7 @@
     if (TABS.some(t => t.id === view.tab)) state.filters.tab = view.tab;
     if (VISIBILITY.some(v => v.id === view.visibility)) state.filters.visibility = view.visibility;
     if (categories.has(view.category)) state.filters.category = view.category;
+    if (GUIDES.some(g => g.id === view.guide)) state.filters.guide = view.guide;
     if (Array.isArray(view.collapsed)) state.collapsed = new Set(view.collapsed.filter(c => categories.has(c)));
   }
 
@@ -635,6 +644,8 @@
   }
 
   const hasLink = text => text.search(LINK_PATTERN) !== -1;
+  const hasGuide = mark => hasLink(mark.details) || hasLink(mark.acquiredFrom);
+  const inGuide = (mark, id = state.filters.guide) => GUIDES.find(g => g.id === id).test(mark);
 
   function categoryRank(category) {
     const i = CATEGORY_ORDER.indexOf(category);
@@ -662,6 +673,7 @@
     return state.marks.filter(mark =>
       inTab(tab, infos.get(mark.id)) &&
       inVisibility(mark) &&
+      inGuide(mark) &&
       (!state.computed.plan || !state.filters.phase || infos.get(mark.id).phase === state.filters.phase) &&
       (!state.filters.category || mark.category === state.filters.category) &&
       matchesSearch(mark, term));
@@ -886,9 +898,10 @@
       const info = infos.get(m.id);
       TABS.forEach(t => { if (inTab(t, info)) counts[t.id] += copies(info); });
     });
-    dom.tabs.innerHTML = TABS.map(t =>
+    /* a less used filter still shows while it's the one picked */
+    dom.tabs.innerHTML = TABS.filter(t => !t.more || state.moreTabs || state.filters.tab === t.id).map(t =>
       `<button type="button" class="lmc-tab ${state.filters.tab === t.id ? 'active' : ''}" data-tab="${t.id}" title="${esc(t.hint)}" aria-pressed="${state.filters.tab === t.id}">${esc(t.label)}<span class="n">${counts[t.id]}</span></button>`
-    ).join('');
+    ).join('') + `<button type="button" class="lmc-tab lmc-more" data-more aria-expanded="${state.moreTabs}">${state.moreTabs ? 'Less' : 'More'}</button>`;
 
     const categories = [...byCategory].sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b));
     const catCounts = new Map(categories.map(c => [c, { acquired: 0, total: 0 }]));
@@ -917,6 +930,13 @@
       return `<button type="button" class="lmc-chip ${state.filters.visibility === v.id ? 'active' : ''}" data-visibility="${v.id}" aria-pressed="${state.filters.visibility === v.id}">${v.label}<span class="n">${count}</span></button>`;
     }).join('');
 
+    const tab = TABS.find(t => t.id === state.filters.tab);
+    const inOthers = shownMarks.filter(m => inTab(tab, infos.get(m.id)));
+    dom.guides.innerHTML = GUIDES.map(g => {
+      const count = inOthers.reduce((n, m) => n + (inGuide(m, g.id) ? copies(infos.get(m.id)) : 0), 0);
+      return `<button type="button" class="lmc-chip ${state.filters.guide === g.id ? 'active' : ''}" data-guide="${g.id}" aria-pressed="${state.filters.guide === g.id}">${g.label}<span class="n">${count}</span></button>`;
+    }).join('');
+
     renderBulk();
 
     const { plan } = state.computed;
@@ -926,6 +946,7 @@
       VISIBILITY.find(v => v.id === state.filters.visibility).label,
       plan ? PHASES[state.filters.phase] : '',
       state.filters.category,
+      state.filters.guide ? GUIDES.find(g => g.id === state.filters.guide).label : '',
     ].filter(Boolean).join(' · ');
     dom.phaseRow.hidden = !plan;
     if (!plan) return;
@@ -1015,7 +1036,7 @@
           const title = fromApi ? 'Found on the Aisling\'s legend' : 'Tick if you have this mark';
           return `<div class="lmc-mark ${info.status}" data-id="${mark.id}" tabindex="0">
             <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
-            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}${hasLink(mark.details) || hasLink(mark.acquiredFrom) ? ' <i class="fa-solid fa-link lmc-has-link" title="Has a link: click for details" aria-label="Has a link"></i>' : ''}</span>
+            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}${hasGuide(mark) ? ' <i class="fa-solid fa-link lmc-has-link" title="Has a link: click for details" aria-label="Has a link"></i>' : ''}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
             ${wishButton(mark, info)}
             ${ignoreButton(mark, info)}
@@ -1478,9 +1499,23 @@
       renderList();
     });
     dom.tabs.addEventListener('click', e => {
+      if (e.target.closest('[data-more]')) {
+        state.moreTabs = !state.moreTabs;
+        renderFilters();
+        dom.tabs.querySelector('[data-more]').focus();
+        return;
+      }
       const btn = e.target.closest('[data-tab]');
       if (!btn) return;
       state.filters.tab = btn.dataset.tab;
+      saveView();
+      renderFilters();
+      renderList();
+    });
+    dom.guides.addEventListener('click', e => {
+      const btn = e.target.closest('[data-guide]');
+      if (!btn) return;
+      state.filters.guide = btn.dataset.guide;
       saveView();
       renderFilters();
       renderList();
@@ -1627,6 +1662,10 @@
 
   async function init() {
     bindEvents();
+    try {
+      if (localStorage.getItem(INTRO_KEY)) dom.how.open = false;
+      localStorage.setItem(INTRO_KEY, '1');
+    } catch (e) { /* no storage: leave it open */ }
     const store = readStore();
     const plan = store.plan || {};
     Object.assign(state.draft, plan, { manual: new Set(plan.manual || []), wishlist: new Set(plan.wishlist || []) });

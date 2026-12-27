@@ -222,6 +222,12 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
 #lmc-filters > summary { cursor: pointer; font-weight: bold; font-size: 14px; color: var(--main-text-color); padding: 6px 0; }
 #lmc-filters > summary .lmc-muted { font-weight: normal; margin-left: 8px; }
 #lmc-filters[open] > summary .lmc-muted { display: none; }
+#lmc-how > summary, #lmc-data > summary { cursor: pointer; font-weight: bold; font-size: 14px; color: var(--main-text-color); }
+#lmc-how { margin-bottom: 16px; }
+#lmc-how > summary { margin-bottom: 8px; }
+#lmc-data > summary { padding: 0; }
+#lmc-data[open] > summary { margin-bottom: 10px; }
+.lmc-tab.lmc-more { border-style: dashed; }
 
 #lmc-bulk .lmc-chip:disabled { opacity: 0.45; cursor: default; }
 

@@ -8,9 +8,14 @@ permalink: /legend-mark-checklist/
 
 # Legend Mark Checklist
 
+<details id="lmc-how" markdown="1" open>
+<summary>How this works</summary>
+
 Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from Aisling Exchange, so private marks and recently acquired marks won't show up automatically. Click a mark for more details.
 
 Planning a new character? Skip the name, and pick a class and optional subclass to see which marks you can get.
+
+</details>
 
 </div>
 
@@ -118,6 +123,13 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
         </div>
         <div class="lmc-chips" id="lmc-chips"></div>
       </div>
+      <div class="lmc-filter" role="group" aria-labelledby="lmc-f-guide">
+        <div class="lmc-filter-head">
+          <span id="lmc-f-guide">Guide</span>
+          <span class="lmc-info" tabindex="0" aria-label="Show only marks with a guide link, or only those still without one." data-tip="Show only marks with a guide link, or only those still without one."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+        </div>
+        <div class="lmc-chips" id="lmc-guides"></div>
+      </div>
       <div class="lmc-filter" role="group" aria-labelledby="lmc-f-bulk">
         <div class="lmc-filter-head">
           <span id="lmc-f-bulk">Bulk ignore</span>
@@ -133,13 +145,16 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   </div>
   <div id="lmc-list" aria-live="polite"><div class="lmc-empty">Loading legend marks...</div></div>
   <div class="lmc-muted" style="text-align: center; padding: 10px;">Showing <b id="lmc-shown">0</b> marks</div>
-  <div class="lmc-panel lmc-row" id="lmc-footer">
-    <span class="lmc-muted lmc-grow">Ticked marks, wishlists, ignored marks and class plans are saved in this browser only.</span>
-    <button type="button" class="lmc-btn" id="lmc-export" title="Download everything saved here as a file">Export backup</button>
-    <button type="button" class="lmc-btn" id="lmc-import" title="Load a backup file">Import backup</button>
-    <input type="file" id="lmc-import-file" accept=".json,application/json" hidden>
-    <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
-  </div>
+  <details class="lmc-panel" id="lmc-data">
+    <summary>Saved data</summary>
+    <div class="lmc-row">
+      <span class="lmc-muted lmc-grow">Ticked marks, wishlists, ignored marks and class plans are saved in this browser only.</span>
+      <button type="button" class="lmc-btn" id="lmc-export" title="Download everything saved here as a file">Export backup</button>
+      <button type="button" class="lmc-btn" id="lmc-import" title="Load a backup file">Import backup</button>
+      <input type="file" id="lmc-import-file" accept=".json,application/json" hidden>
+      <button type="button" class="lmc-btn danger" id="lmc-clear" disabled>Clear my ticked marks</button>
+    </div>
+  </details>
   <div id="lmc-unmatched" hidden>
     <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <b id="lmc-unmatched-title"></b>
     <ul id="lmc-unmatched-list"></ul>

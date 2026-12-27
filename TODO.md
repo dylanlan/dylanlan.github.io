@@ -7,14 +7,14 @@ Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
 The legacy checklist stays as it is unless item 10 is picked.
 
-1. "Has a guide" filter: show only marks with a link in `acquiredFrom` or `details` (`hasLink` in
+1. "Has a guide" filter (done): show only marks with a link in `acquiredFrom` or `details` (`hasLink` in
    the script), and ideally the ones without, to see which still need a guide.
 2. Level and insight requirements per mark: needs new CSV columns first. Would allow an
    "available to me now" view using the Aisling's level and insight.
-3. Fold the buttons away: move "Export backup", "Import backup" and "Clear my ticked marks" into
+3. Fold the buttons away (done): move "Export backup", "Import backup" and "Clear my ticked marks" into
    one collapsed "Saved data" section.
-4. Trim the Status filter: it has eight buttons. Put "Everything" and "Unavailable" behind "More".
-5. Shorten the intro: after a first visit, collapse the two paragraphs into "How this works".
+4. Trim the Status filter (done): it has eight buttons. Put "Everything" and "Unavailable" behind "More".
+5. Shorten the intro (done): after a first visit, collapse the two paragraphs into "How this works".
 6. Split the script: separate files for rules, rendering and saved data. It must still work as
    plain script tags, since GitHub Pages does no bundling.
 7. Add tests: Node tests for class detection, subclass rules and legend matching
