@@ -649,7 +649,7 @@
 
   function matchesSearch(mark, term) {
     if (!term) return true;
-    return [mark.text, mark.category, mark.subcategories.join(' '), mark.uniqueGroup, mark.details, mark.classes.join(' ')]
+    return [mark.text, mark.category, mark.subcategories.join(' '), mark.uniqueGroup, mark.acquiredFrom, mark.details, mark.classes.join(' ')]
       .some(v => v && v.toLowerCase().includes(term));
   }
 

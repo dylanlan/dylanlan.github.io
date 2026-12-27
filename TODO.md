@@ -5,29 +5,26 @@ Legend Mark Checklist ideas. The page is `pages/legend-mark-checklist.md`, with
 `assets/css/legend-mark-checklist-v2.css` and data in `assets/csv/all-mark-data.csv`.
 Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
-The legacy checklist stays as it is.
+The legacy checklist stays as it is unless item 10 is picked.
 
-1. "Before it's too late" view (done): marks still available that would be lost by mastering,
-   subclassing or advancing to Medenian, with a count and the reason on each mark.
-2. Wishlist (done): a star button on unacquired marks (beside the ignore button), saved per
-   Aisling and per plan (unlike `ignored`, which is global). Add a "Wishlist" status tab,
-   and show whether the wishlisted public marks fit in the free legend slots (255 limit,
-   public marks only; one per exclusive group, and warn if two starred marks share a group).
-3. Backup (done): "Export" downloads the whole `legendChecklistV2` store as JSON, "Import"
-   validates it and asks before merging or replacing. Plan sharing by link was tried and
-   dropped: not wanted.
-4. One-click ignore for groups (done): ignore every unacquired mark of a color (orange, brown) or
-   of the selected category, with a confirm showing the count, and Undo.
-5. Link "acquired from" to site guides (done): clicking a mark keeps its card open, and links in
-   the CSV `details` (or `acquiredFrom`) column are clickable, written as `[name](/path)` or a bare
-   https address. Adding the links themselves is up to the owner.
-6. What changed since last time (done): keep the last legend lines seen for each Aisling, and
-   after a load or Refresh list the newly earned marks. Nothing to show on a first load.
-7. Remember filters (done): keep status, visibility, category and collapsed categories across
-   reloads (not the search text).
-8. Tests
-
-Later, needs data first: level / insight requirements per mark, as new CSV columns.
+1. "Has a guide" filter: show only marks with a link in `acquiredFrom` or `details` (`hasLink` in
+   the script), and ideally the ones without, to see which still need a guide.
+2. Level and insight requirements per mark: needs new CSV columns first. Would allow an
+   "available to me now" view using the Aisling's level and insight.
+3. Fold the buttons away: move "Export backup", "Import backup" and "Clear my ticked marks" into
+   one collapsed "Saved data" section.
+4. Trim the Status filter: it has eight buttons. Put "Everything" and "Unavailable" behind "More".
+5. Shorten the intro: after a first visit, collapse the two paragraphs into "How this works".
+6. Split the script: separate files for rules, rendering and saved data. It must still work as
+   plain script tags, since GitHub Pages does no bundling.
+7. Add tests: Node tests for class detection, subclass rules and legend matching
+   (`legend-mark-matcher.js` already exports for Node), run in `.github/workflows/check-site.yml`.
+8. Check the CSV automatically in that workflow: duplicate marks, unknown classes, broken links,
+   and script rules that name marks missing from the CSV.
+9. Move rules into the CSV: level-locked marks are listed by name in the script, so renaming one
+   in the CSV silently breaks its rule.
+10. Retire the legacy checklist (`assets/js/legend-mark-checklist.js` and its page), if it's no
+    longer needed.
 
 Old TODO:
 

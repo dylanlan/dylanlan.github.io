@@ -8,7 +8,7 @@ permalink: /legend-mark-checklist/
 
 # Legend Mark Checklist
 
-Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from Aisling Exchange, so private marks and recently acquired marks won't show up automatically. Hover a mark for more details.
+Enter an Aisling name to see which legend marks they have, and which ones they can still get. Marks are loaded from Aisling Exchange, so private marks and recently acquired marks won't show up automatically. Click a mark for more details.
 
 Planning a new character? Skip the name, and pick a class and optional subclass to see which marks you can get.
 
