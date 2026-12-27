@@ -18,9 +18,9 @@ The legacy checklist stays as it is.
    dropped: not wanted.
 4. One-click ignore for groups (done): ignore every unacquired mark of a color (orange, brown) or
    of the selected category, with a confirm showing the count, and Undo.
-5. Link "acquired from" to site guides: where it matches a page here, link it in the hover
-   card. Needs a mapping (a new CSV column, or `_data/urls.yml` keys). On touch screens
-   the card has to stay open long enough to tap the link.
+5. Link "acquired from" to site guides (done): clicking a mark keeps its card open, and links in
+   the CSV `details` (or `acquiredFrom`) column are clickable, written as `[name](/path)` or a bare
+   https address. Adding the links themselves is up to the owner.
 6. What changed since last time (done): keep the last legend lines seen for each Aisling, and
    after a load or Refresh list the newly earned marks. Nothing to show on a first load.
 7. Remember filters (done): keep status, visibility, category and collapsed categories across

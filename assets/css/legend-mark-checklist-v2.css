@@ -281,6 +281,15 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
   display: none;
 }
 #lmc-tip.show { display: block; }
+/* a clicked card stays open, and can be used */
+#lmc-tip.pinned { pointer-events: auto; max-height: calc(100vh - 20px); overflow-y: auto; border-color: var(--lmc-available, #4a90e2); }
+#lmc-tip.pinned h4 { padding-right: 28px; }
+#lmc-tip a { color: #8fbfff; text-decoration: underline; }
+#lmc-tip .hint { margin-top: 8px; color: #8a8a94; font-size: 12px; }
+.lmc-tip-close { float: right; margin: -4px -6px 0 0; padding: 4px 8px; background: none; border: 0; color: #c0c0c8; cursor: pointer; }
+.lmc-mark { cursor: pointer; }
+.lmc-mark.pinned { background: #2a2a31; }
+.lmc-has-link { font-size: 11px; color: var(--lmc-available); margin-left: 4px; }
 #lmc-tip h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
 #lmc-tip .details { margin-top: 8px; padding-top: 8px; border-top: 1px solid #33333b; color: #d0d0d6; overflow-wrap: anywhere; }
 #lmc-tip dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }

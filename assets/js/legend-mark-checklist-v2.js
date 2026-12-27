@@ -110,6 +110,7 @@
     loadToken: 0,
     ignored: new Set(),   // text of marks not wanted, shared by every Aisling
     lastIgnored: [],      // what Undo brings back
+    pinned: null,         // { id, offset } of the mark whose card is kept open
   };
 
   /* ---------- storage ---------- */
@@ -614,6 +615,28 @@
     return esc(mark.text).replace(/&lt;([^&]+?)&gt;/g, '<span class="ph">&lt;$1&gt;</span>');
   }
 
+  /* Markdown style [name](address) links, and bare web addresses */
+  const LINK_PATTERN = /\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))(?:[^\s()]|\([^\s()]*\))+)\)|https?:\/\/[^\s<>"]*[^\s<>"'.,;:!?)\]]/g;
+
+  function linkHtml(url, label) {
+    const external = !url.startsWith('/') && !/^https?:\/\/(www\.)?dylanlan\.ninja(\/|$)/.test(url);
+    return `<a href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>`;
+  }
+
+  /* Escapes the text, turning any links in it into real ones */
+  function richText(text) {
+    let html = '';
+    let end = 0;
+    for (const match of text.matchAll(LINK_PATTERN)) {
+      const [whole, label, url] = match;
+      html += esc(text.slice(end, match.index)) + linkHtml(url || whole, label || whole);
+      end = match.index + whole.length;
+    }
+    return html + esc(text.slice(end));
+  }
+
+  const hasLink = text => text.search(LINK_PATTERN) !== -1;
+
   function categoryRank(category) {
     const i = CATEGORY_ORDER.indexOf(category);
     return i === -1 ? CATEGORY_ORDER.length : i;
@@ -970,6 +993,7 @@
     dom.ignoredBar.hidden = !ignoredTab || !state.ignored.size;
     if (!marks.length) {
       dom.list.innerHTML = `<div class="lmc-empty">${emptyMessage()}</div>`;
+      refreshPin();
       return;
     }
     const byCategory = new Map();
@@ -992,7 +1016,7 @@
           const title = fromApi ? 'Found on the Aisling\'s legend' : 'Tick if you have this mark';
           return `<div class="lmc-mark ${info.status}" data-id="${mark.id}" tabindex="0">
             <input type="checkbox" ${checked ? 'checked' : ''} ${fromApi ? 'disabled' : ''} title="${esc(title)}" aria-label="Have: ${esc(mark.text)}">
-            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</span>
+            <span class="lmc-mark-name lmc-color-${esc(mark.color)}">${markNameHtml(mark)}${hasLink(mark.details) ? ' <i class="fa-solid fa-link lmc-has-link" title="Has a link: click for details" aria-label="Has a link"></i>' : ''}</span>
             <span class="lmc-badges">${badgesFor(mark, info)}</span>
             ${wishButton(mark, info)}
             ${ignoreButton(mark, info)}
@@ -1000,6 +1024,7 @@
         }).join('')}
       </details>`;
     }).join('');
+    refreshPin();
   }
 
   function renderNews() {
@@ -1046,7 +1071,7 @@
     const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
 
     add('Category', esc([mark.category, ...(mark.classes.length ? [] : mark.subcategories)].join(' › ')));
-    add('Acquired from', esc(mark.acquiredFrom));
+    add('Acquired from', richText(mark.acquiredFrom));
     if (mark.classExclusive) {
       add('Class', esc(mark.classes.join(' / ') || 'Medenian classes') + (mark.pureOnly ? ' (pure only)' : ''));
     }
@@ -1072,7 +1097,7 @@
     return `<h4 class="lmc-color-${esc(mark.color)}">${markNameHtml(mark)}</h4>
       <div class="status ${info.status}">${statusLine}</div>
       <dl>${rows.join('')}</dl>
-      ${mark.details ? `<div class="details">${esc(mark.details)}</div>` : ''}`;
+      ${mark.details ? `<div class="details">${richText(mark.details)}</div>` : ''}`;
   }
 
   function positionTip(row) {
@@ -1088,16 +1113,55 @@
     tip.style.top = `${Math.max(margin, top)}px`;
   }
 
-  function showTip(row) {
+  function drawTip(row, pinned) {
     const mark = state.markById.get(Number(row.dataset.id));
-    if (!mark || !state.computed) return;
-    dom.tip.innerHTML = tooltipHtml(mark);
+    if (!mark || !state.computed) return false;
+    dom.tip.innerHTML = (pinned ? '<button type="button" class="lmc-tip-close" aria-label="Close" title="Close (Esc)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' : '') +
+      tooltipHtml(mark) + (pinned ? '' : '<div class="hint">Click to keep open</div>');
+    dom.tip.classList.toggle('pinned', pinned);
     dom.tip.classList.add('show');
     positionTip(row);
+    return true;
+  }
+
+  /* The hover preview. A pinned card stays until it's closed. */
+  function showTip(row) {
+    if (!state.pinned) drawTip(row, false);
   }
 
   function hideTip() {
-    dom.tip.classList.remove('show');
+    if (!state.pinned) dom.tip.classList.remove('show');
+  }
+
+  const rowFor = id => dom.list.querySelector(`.lmc-mark[data-id="${id}"]`);
+
+  function pinTip(row) {
+    if (!drawTip(row, true)) return;
+    dom.list.querySelectorAll('.lmc-mark.pinned').forEach(r => r.classList.remove('pinned'));
+    row.classList.add('pinned');
+    /* remembered so the card can move with its row */
+    state.pinned = { id: row.dataset.id, offset: parseFloat(dom.tip.style.top) - row.getBoundingClientRect().top };
+  }
+
+  function unpinTip() {
+    if (!state.pinned) return;
+    state.pinned = null;
+    dom.list.querySelectorAll('.lmc-mark.pinned').forEach(r => r.classList.remove('pinned'));
+    hideTip();
+  }
+
+  function followPin() {
+    if (!state.pinned) return;
+    const row = rowFor(state.pinned.id);
+    if (row) dom.tip.style.top = `${row.getBoundingClientRect().top + state.pinned.offset}px`;
+  }
+
+  /* After the list changes: keep the card open if its row is still there */
+  function refreshPin() {
+    if (!state.pinned) return hideTip();
+    const row = rowFor(state.pinned.id);
+    if (row && row.closest('details').open) pinTip(row);
+    else unpinTip();
   }
 
   /* ---------- actions ---------- */
@@ -1498,6 +1562,11 @@
       dom.collapse.textContent = all.every(d => !d.open) ? 'Expand all' : 'Collapse all';
       saveView();
     }, true);
+    /* a card pinned to a row in a category that's now closed has nothing to sit beside */
+    dom.list.addEventListener('toggle', () => {
+      const row = state.pinned && rowFor(state.pinned.id);
+      if (row && !row.closest('details').open) unpinTip();
+    }, true);
 
     dom.list.addEventListener('change', e => {
       if (e.target.type !== 'checkbox') return;
@@ -1527,9 +1596,33 @@
       }
       const button = e.target.closest('[data-ignore]');
       if (button) setIgnored([state.markById.get(Number(row.dataset.id))], button.dataset.ignore === 'yes');
-      else showTip(row);
+      else if (state.pinned && state.pinned.id === row.dataset.id) unpinTip();
+      else pinTip(row);
     });
-    window.addEventListener('scroll', hideTip, { passive: true });
+    dom.list.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !e.target.classList.contains('lmc-mark')) return;
+      pinTip(e.target);
+      const link = dom.tip.querySelector('a');
+      if (link) link.focus();
+    });
+    dom.tip.addEventListener('click', e => {
+      if (e.target.closest('.lmc-tip-close')) unpinTip();
+    });
+    /* clicking anywhere else closes a pinned card */
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#lmc-tip, .lmc-mark')) unpinTip();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !state.pinned) return;
+      const row = rowFor(state.pinned.id);
+      const inCard = dom.tip.contains(document.activeElement);
+      unpinTip();
+      if (inCard && row) row.focus();
+      hideTip();
+    });
+    window.addEventListener('scroll', () => { hideTip(); followPin(); }, { passive: true });
+    window.addEventListener('resize', followPin);
+    if (window.ResizeObserver) new ResizeObserver(followPin).observe(el('lmc'));
   }
 
   /* ---------- startup ---------- */
