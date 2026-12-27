@@ -18,7 +18,12 @@ The first part of the Tavaly questline was released on May 16, 2025, with an est
 
 The release got a bit delayed from the [Bindo viral video](https://www.youtube.com/watch?v=FIFty-O4rOE) and influx of new and returning players, but 83 weeks later and Part 2 is finally here!
 
-After completing Part 1 of the questline ([guide](https://vorlof.com/quests/tavalymystery.html)), and acquiring the "Investigated the Sacred Ritual" legend mark, you can now finally enter the Tavaly Ruins cave located at (86,19) in Tavaly Village!
+After completing Part 1 of the questline ([guide](https://vorlof.com/quests/tavalymystery.html)), and acquiring the "Investigated the Sacred Ritual" legend mark, you are ready to start Part 2!
+
+<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> **Warning:** Do NOT try talking to Quinn again after finishing Part 1 of the quest. There are some reports of this breaking your quest progress and being unable to start Part 2. Hopefully Kru will fix this!
+{: .alert .alert-warning role="alert"}
+
+Part 2 takes place in the Tavaly Ruins cave located at (86,19) in Tavaly Village.
 
 ![entrance]({{ site.img_url }}/adventures/tav2/ruins-entrance.png)
 
@@ -105,7 +110,9 @@ Three of the bosses have Dark Defense, so you'll want to be prepared with Light 
 
 It's recommended to use your strongest curse and fas on each boss, such as Demon Seal and Ard Fas, and also use Frost Arrow on them to slow down their movement and health regeneration. You can use Aite, Fas, and a Dark Belt on yourself.
 
-WARNING: After killing a boss, the next one will spawn DIRECTLY TO THE RIGHT of the previous boss. Make sure you don't kill a boss while it's standing next to a wall, or the next boss might NOT SPAWN and you'll need to exit and restart from the first boss again.
+
+<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> **Warning:**: After killing a boss, the next one will spawn DIRECTLY TO THE RIGHT of the previous boss. Make sure you don't kill a boss while it's standing next to a wall, or the next boss might NOT SPAWN and you'll need to exit and restart from the first boss again.
+{: .alert .alert-warning role="alert"}
 
 ### Forest Grand Warrior
 
