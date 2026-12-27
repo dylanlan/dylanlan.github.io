@@ -8,6 +8,7 @@
   /* The legend last seen for each Aisling, to say what's new. It's only a cache of the API, so it isn't backed up. */
   const SEEN_KEY = 'legendChecklistSeen';
   const MAX_SEEN = 20;
+  const VIEW_KEY = 'legendChecklistView'; // filters and collapsed categories, not backed up
   const LEGEND_LIMIT = 255; // past this, the game hides other marks at random
 
   const ADVANCED_TO_BASE = { Druid: 'Monk', Bard: 'Priest', Archer: 'Rogue', Gladiator: 'Warrior', Summoner: 'Wizard' };
@@ -188,6 +189,23 @@
     if (changes.length) return { since: seen.at, items: changes };
     saveSeen(key, legends);
     return null;
+  }
+
+  function saveView() {
+    const { tab, visibility, category } = state.filters;
+    try { localStorage.setItem(VIEW_KEY, JSON.stringify({ tab, visibility, category, collapsed: [...state.collapsed] })); } catch (e) { /* ignore */ }
+  }
+
+  /* Needs the marks loaded, to drop a saved category that no longer exists */
+  function restoreView() {
+    let view = null;
+    try { view = JSON.parse(localStorage.getItem(VIEW_KEY)); } catch (e) { /* unavailable or corrupt: use the defaults */ }
+    if (!view) return;
+    const categories = new Set(state.marks.map(m => m.category));
+    if (TABS.some(t => t.id === view.tab)) state.filters.tab = view.tab;
+    if (VISIBILITY.some(v => v.id === view.visibility)) state.filters.visibility = view.visibility;
+    if (categories.has(view.category)) state.filters.category = view.category;
+    if (Array.isArray(view.collapsed)) state.collapsed = new Set(view.collapsed.filter(c => categories.has(c)));
   }
 
   /* ---------- mark data ---------- */
@@ -945,6 +963,7 @@
   function renderList() {
     const marks = visibleMarks();
     const { infos } = state.computed;
+    dom.collapse.textContent = marks.length && marks.every(m => state.collapsed.has(m.category)) ? 'Expand all' : 'Collapse all';
     const sum = rows => rows.reduce((n, m) => n + copies(infos.get(m.id)), 0);
     dom.shown.textContent = sum(marks);
     const ignoredTab = state.filters.tab === 'ignored';
@@ -1400,6 +1419,7 @@
       const btn = e.target.closest('[data-tab]');
       if (!btn) return;
       state.filters.tab = btn.dataset.tab;
+      saveView();
       renderFilters();
       renderList();
     });
@@ -1407,6 +1427,7 @@
       const btn = e.target.closest('[data-visibility]');
       if (!btn) return;
       state.filters.visibility = btn.dataset.visibility;
+      saveView();
       renderFilters();
       renderList();
     });
@@ -1418,6 +1439,7 @@
       const btn = e.target.closest('[data-category]');
       if (!btn) return;
       state.filters.category = btn.dataset.category;
+      saveView();
       renderFilters();
       renderList();
     });
@@ -1429,6 +1451,7 @@
         if (allCollapsed) state.collapsed.delete(d.dataset.category); else state.collapsed.add(d.dataset.category);
       });
       dom.collapse.textContent = allCollapsed ? 'Collapse all' : 'Expand all';
+      saveView();
     });
     dom.copy.addEventListener('click', copyVisible);
     dom.exportBtn.addEventListener('click', exportBackup);
@@ -1468,7 +1491,12 @@
     dom.list.addEventListener('toggle', e => {
       const cat = e.target.dataset && e.target.dataset.category;
       if (!cat) return;
+      /* drawing the list fires this too, so only save a real change */
+      if (e.target.open !== state.collapsed.has(cat)) return;
       if (e.target.open) state.collapsed.delete(cat); else state.collapsed.add(cat);
+      const all = [...dom.list.querySelectorAll('.lmc-cat')];
+      dom.collapse.textContent = all.every(d => !d.open) ? 'Expand all' : 'Collapse all';
+      saveView();
     }, true);
 
     dom.list.addEventListener('change', e => {
@@ -1522,6 +1550,7 @@
       return;
     }
     state.current = null;
+    restoreView();
     renderAll();
 
     let initial = '';

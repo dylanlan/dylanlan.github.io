@@ -23,7 +23,7 @@ The legacy checklist stays as it is.
    the card has to stay open long enough to tap the link.
 6. What changed since last time (done): keep the last legend lines seen for each Aisling, and
    after a load or Refresh list the newly earned marks. Nothing to show on a first load.
-7. Remember filters: keep status, visibility, category and collapsed categories across
+7. Remember filters (done): keep status, visibility, category and collapsed categories across
    reloads (not the search text).
 8. Tests
 
