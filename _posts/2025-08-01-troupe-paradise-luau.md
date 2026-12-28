@@ -7,8 +7,8 @@ permalink: /events/2025/08/01/troupe-paradise-luau/
 redirect_from:
   - /adventures/2025/08/01/troupe-paradise-luau/
   - /adventure/2025/08/01/troupe-paradise-luau/
-thumbnail: thumbnails/paradise-luau-thumbnail.png
-header: thumbnails/paradise-luau-header.png
+thumbnail: thumbnails/paradise-luau-thumbnail.webp
+header: thumbnails/paradise-luau-header.webp
 ---
 
 

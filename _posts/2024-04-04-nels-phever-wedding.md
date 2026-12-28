@@ -7,8 +7,8 @@ permalink: /events/2024/04/04/nels-phever-wedding/
 redirect_from:
   - /adventures/2024/04/04/nels-phever-wedding/
   - /adventure/2024/04/04/nels-phever-wedding/
-thumbnail: thumbnails/nels-phever-wedding-thumbnail.png
-header: thumbnails/nels-phever-wedding-header.png
+thumbnail: thumbnails/nels-phever-wedding-thumbnail.webp
+header: thumbnails/nels-phever-wedding-header.webp
 ---
 
 Nels and Phever had an epic and elegant wedding in Blackstar!

@@ -1,18 +1,18 @@
 picture_path: canals
 preview:
   filename: solo-mass
-  original: solo-mass-aug-20-2008.png
+  original: solo-mass-aug-20-2008.webp
   sizes:
-  - solo-mass-aug-20-2008.png
-  thumbnail: solo-mass-thumbnail.png
+  - solo-mass-aug-20-2008.webp
+  thumbnail: solo-mass-thumbnail.webp
 pictures:
 - filename: solo-mass
-  original: solo-mass-aug-20-2008.png
+  original: solo-mass-aug-20-2008.webp
   sizes:
-  - solo-mass-aug-20-2008.png
-  thumbnail: solo-mass-thumbnail.png
+  - solo-mass-aug-20-2008.webp
+  thumbnail: solo-mass-thumbnail.webp
 - filename: two-man-mass
-  original: 2-man-mass-aug-10-2008.png
+  original: 2-man-mass-aug-10-2008.webp
   sizes:
-  - 2-man-mass-aug-10-2008.png
-  thumbnail: 2-man-mass-thumbnail.png
+  - 2-man-mass-aug-10-2008.webp
+  thumbnail: 2-man-mass-thumbnail.webp

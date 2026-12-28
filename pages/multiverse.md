@@ -28,7 +28,7 @@ The official game from 1999
 
 Player Count: ~260
 
-![Player Count]({{ site.img_url }}/multiverse/retail-online-260-jan-8-2026.png){: width="50%" }
+![Player Count]({{ site.img_url }}/multiverse/retail-online-260-jan-8-2026.webp){: width="50%" }
 
 - [Download](http://darkages.com)
 - [Discord](https://discord.gg/6EtMS7UkVT)
@@ -36,7 +36,7 @@ Player Count: ~260
 
 ## Unora
 
-![Unora Icon]({{ site.img_url }}/unora/logo.png){: width="100" }
+![Unora Icon]({{ site.img_url }}/unora/logo.webp){: width="100" }
 
 Welcome to Unora, a realm where the echoes of the Great Divine War still resonate through the land, sky, and seas. In this mystical world, players embark on a journey through a landscape shaped by the cataclysmic Battle of Elemental Harmony, where gods clashed in a display of unimaginable power. The legacies of Ignatar, Geolith, Zephyra, and Aquaedon are woven into the very fabric of Unora, offering a rich tapestry of lore and adventure. As players explore this diverse and dynamic environment, they will encounter remnants of the fallen deities, each area reflecting the essence and turmoil of the gods who once presided over them. The aftermath of the war has left a world filled with mystery, conflict, and a delicate balance maintained by the remaining goddesses – Theselene, Serendael, Skandara, and Miraelis.
 
@@ -46,14 +46,14 @@ Current state: Open Beta (planned server wipe before Release)
 
 Player Count: ~76
 
-![Player Count]({{ site.img_url }}/multiverse/unora-online-76-jan-8-2026.png){: width="50%" }
+![Player Count]({{ site.img_url }}/multiverse/unora-online-76-jan-8-2026.webp){: width="50%" }
 
 - [Download](https://playunora.com/download)
 - [Discord](https://discord.gg/WkqbMVvDJq)
 
 ## Legends
 
-![Legends Icon]({{ site.img_url }}/legends-of-chaos/logo.png){: width="100" }
+![Legends Icon]({{ site.img_url }}/legends-of-chaos/logo.webp){: width="100" }
 
 Legends: Age of Chaos is a love letter to the olden days of Temuair. Heavily focused on balanced gameplay, a rich and engaging story, as well as scheduled community & GM hosted events.
 
@@ -61,7 +61,7 @@ Current state: Released
 
 Player count: ~11
 
-![Player Count]({{ site.img_url }}/multiverse/legends-online-11-jan-8-2026.png){: width="50%" }
+![Player Count]({{ site.img_url }}/multiverse/legends-online-11-jan-8-2026.webp){: width="50%" }
 
 - [Download](https://drive.google.com/file/d/1GYmI7VT5ZRpuCQBxDr8gYifkDXHzOSTM/)
 - [Discord](https://discord.gg/YekJdzKzQR)
@@ -77,7 +77,7 @@ Current state: Released
 
 Player count: ~1
 
-![Player Count]({{ site.img_url }}/multiverse/fragments-online-1-jan-8-2026.png){: width="50%" }
+![Player Count]({{ site.img_url }}/multiverse/fragments-online-1-jan-8-2026.webp){: width="50%" }
 
 - [Client Fix](https://drive.google.com/file/d/1lqhoEeBkJ89eOVNpBpI9SiR-DgtdlGCo/view?usp=drive_link)
 - [Discord](https://discord.gg/FC7msfwDue)
@@ -86,7 +86,7 @@ Player count: ~1
 
 ## Hybrasyl
 
-![Legends Icon]({{ site.img_url }}/hybrasyl/hybrasyl-512x512.png){: width="100" }
+![Legends Icon]({{ site.img_url }}/hybrasyl/hybrasyl-512x512.webp){: width="100" }
 
 
 Hybrasyl is a well-documented and exceptionally accurate private server for Dark Ages.
@@ -95,7 +95,7 @@ Current state: Alpha
 
 Player count: ~1
 
-![Player Count]({{ site.img_url }}/multiverse/hybrasyl-online-1-jan-8-2026.png){: width="50%" }
+![Player Count]({{ site.img_url }}/multiverse/hybrasyl-online-1-jan-8-2026.webp){: width="50%" }
 
 - [Website](https://www.hybrasyl.com/)
 - [Discord](https://discord.gg/6xhf6Ck2ra)

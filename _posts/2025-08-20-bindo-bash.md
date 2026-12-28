@@ -7,8 +7,8 @@ permalink: /events/2025/08/20/bindo-bash/
 redirect_from:
   - /adventures/2025/08/20/bindo-bash/
   - /adventure/2025/08/20/bindo-bash/
-thumbnail: thumbnails/bindo-bash-thumbnail.png
-header: thumbnails/bindo-bash-header.png
+thumbnail: thumbnails/bindo-bash-thumbnail.webp
+header: thumbnails/bindo-bash-header.webp
 ---
 
 
@@ -22,13 +22,13 @@ Bindo returned to Temuair for a fun evening of games and prizes, organized by So
 
 Aislings were tasked with finding the location of a blue or purple potion hidden underneath 5 red potions.
 
-![fioring fiddles]({{ site.img_url }}/adventures/bindo-bash/fioring-fiddles.png){: width="100%" }
+![fioring fiddles]({{ site.img_url }}/adventures/bindo-bash/fioring-fiddles.webp){: width="100%" }
 
 # Slot Machines
 
 Three event hosts quickly swapped the color of the balloons they were holding, to mimic the randomness of a slot machine. Participants would then say when to Stop, and if the balloon colors matched up in certain ways, they'd win a prize!
 
-![slot machines]({{ site.img_url }}/adventures/bindo-bash/slot-machine.png){: width="100%" }
+![slot machines]({{ site.img_url }}/adventures/bindo-bash/slot-machine.webp){: width="100%" }
 
 # Who's that Aisling
 
@@ -40,7 +40,7 @@ Three volunteers each whispered a secret about themselves to the event host Phev
 
 Lyrically inclined Aislings battled each other in a tournament of 4-verse raps.
 
-![rap battles]({{ site.img_url }}/adventures/bindo-bash/rap-battle.png){: width="100%" }
+![rap battles]({{ site.img_url }}/adventures/bindo-bash/rap-battle.webp){: width="100%" }
 
 <details><summary>Winners:</summary>
 1. Woodlyn
@@ -64,21 +64,21 @@ Bindo shouted a bunch of commands which participants had to follow, but ONLY if 
 
 Aislings were judged on their outfits throughout the Bash, and the swaggiest Aislings won some prizes!
 
-![swag competition]({{ site.img_url }}/adventures/bindo-bash/swag-off.png){: width="100%" }
+![swag competition]({{ site.img_url }}/adventures/bindo-bash/swag-off.webp){: width="100%" }
 
 
 <details><summary>Winners:</summary>
 1. Tizarah:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/tizarah.png" alt="Tizarah's outfit" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/tizarah.webp" alt="Tizarah's outfit" />
 <br />
 2. Aphoxia:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/aphoxia.png" alt="Aphoxia's outfit" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/aphoxia.webp" alt="Aphoxia's outfit" />
 <br />
 3. Armada:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/armada.png" alt="Armada's outfit" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/armada.webp" alt="Armada's outfit" />
 </details>
 
 

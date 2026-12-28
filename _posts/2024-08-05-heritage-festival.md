@@ -7,8 +7,8 @@ permalink: /events/2024/08/05/heritage-festival/
 redirect_from:
   - /adventures/2024/08/05/heritage-festival/
   - /adventure/2024/08/05/heritage-festival/
-thumbnail: thumbnails/heritage-festival-thumbnail.png
-header: thumbnails/heritage-festival-header.png
+thumbnail: thumbnails/heritage-festival-thumbnail.webp
+header: thumbnails/heritage-festival-header.webp
 ---
 
 The Suomi Troupe hosted a week of fun Heritage Festival events to celebrate the 25th anniversary of Darkages!

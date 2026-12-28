@@ -34,6 +34,6 @@ Now, before, and then tonight.
 
 ## Original Poems In-Game
 
-![Protein Poem]({{ site.img_url }}/poetry/protein-hope-and-might.png)
+![Protein Poem]({{ site.img_url }}/poetry/protein-hope-and-might.webp)
 
 (Coming soon, more??)

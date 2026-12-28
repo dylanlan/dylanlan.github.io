@@ -7,8 +7,8 @@ permalink: /events/2025/07/12/chocolate-guild-ball/
 redirect_from:
   - /adventures/2025/07/12/chocolate-guild-ball/
   - /adventure/2025/07/12/chocolate-guild-ball/
-thumbnail: thumbnails/chocolate-guild-ball-thumbnail.png
-header: thumbnails/chocolate-guild-ball-header.png
+thumbnail: thumbnails/chocolate-guild-ball-thumbnail.webp
+header: thumbnails/chocolate-guild-ball-header.webp
 ---
 
 
@@ -20,7 +20,7 @@ The Chocolate Guild hosted an epic Ball event, lead by Solei. The Ball included 
 ## Carpet Entrances
 All attendants got to walk down a decorated carpet entrance in pairs!
 
-![carpet entrances]({{ site.img_url }}/adventures/chocolate-guild-ball/carpet-entrances.png){: width="100%" }
+![carpet entrances]({{ site.img_url }}/adventures/chocolate-guild-ball/carpet-entrances.webp){: width="100%" }
 
 ## Best Fashion
 Chocolate council voted for their picks of best fashion from those attending!
@@ -31,15 +31,15 @@ Best Dressed Men were:
 
 Ector:
 
-![ector]({{ site.img_url }}/adventures/chocolate-guild-ball/ector.png)
+![ector]({{ site.img_url }}/adventures/chocolate-guild-ball/ector.webp)
 
 faster:
 
-![faster]({{ site.img_url }}/adventures/chocolate-guild-ball/faster.png)
+![faster]({{ site.img_url }}/adventures/chocolate-guild-ball/faster.webp)
 
 Dashe:
 
-![Dashe]({{ site.img_url }}/adventures/chocolate-guild-ball/dashe.png)
+![Dashe]({{ site.img_url }}/adventures/chocolate-guild-ball/dashe.webp)
 
 
 ![best dressed women]({{ site.img_url }}/adventures/chocolate-guild-ball/best-dressed-women.webp){: width="100%" }
@@ -48,11 +48,11 @@ Best Dressed Women:
 
 Zephie:
 
-![zephie]({{ site.img_url }}/adventures/chocolate-guild-ball/zephie.png)
+![zephie]({{ site.img_url }}/adventures/chocolate-guild-ball/zephie.webp)
 
 Pann:
 
-![pann]({{ site.img_url }}/adventures/chocolate-guild-ball/pann.png)
+![pann]({{ site.img_url }}/adventures/chocolate-guild-ball/pann.webp)
 
 Saeris (missing a screenshot):
 
@@ -61,12 +61,12 @@ Saeris (missing a screenshot):
 ## Tic Tac Toe
 There was a tic tac toe board setup for attendants to play on, with different colored rings as the pieces
 
-![tic tac toe]({{ site.img_url }}/adventures/chocolate-guild-ball/tic-tac-toe.png){: width="100%" }
+![tic tac toe]({{ site.img_url }}/adventures/chocolate-guild-ball/tic-tac-toe.webp){: width="100%" }
 
 ## Fior Fiddler Game
 Dezy hosted a fun game of chance for attendants, where they had to guess which pile a fior sal item was hiding underneath
 
-![fior fiddler]({{ site.img_url }}/adventures/chocolate-guild-ball/fior-fiddling.png){: width="100%" }
+![fior fiddler]({{ site.img_url }}/adventures/chocolate-guild-ball/fior-fiddling.webp){: width="100%" }
 
 ## Comedy Contest
 Attendants could sign up to tell jokes, and the funniest joke would win a prize!
@@ -89,17 +89,17 @@ All attendants got to vote for the King and Queen of the Ball
 
 Amorgane:
 
-![amorgane]({{ site.img_url }}/adventures/chocolate-guild-ball/amorgane.png)
+![amorgane]({{ site.img_url }}/adventures/chocolate-guild-ball/amorgane.webp)
 
 ![queen]({{ site.img_url }}/adventures/chocolate-guild-ball/queen.webp){: width="100%" }
 
 MarieFinch:
 
-![mariefinch]({{ site.img_url }}/adventures/chocolate-guild-ball/mariefinch.png)
+![mariefinch]({{ site.img_url }}/adventures/chocolate-guild-ball/mariefinch.webp)
 
 ## Trivia
 Solei hosted some fun trivia near the end of the Ball, to hand out more prizes
 
-![trivia]({{ site.img_url }}/adventures/chocolate-guild-ball/trivia.png){: width="100%" }
+![trivia]({{ site.img_url }}/adventures/chocolate-guild-ball/trivia.webp){: width="100%" }
 
 Truly an epic night of fun for the Chocolate Guild! Thanks Solei and everyone who helped host it! `<3`

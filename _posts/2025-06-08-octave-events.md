@@ -7,8 +7,8 @@ permalink: /events/2025/06/08/octave-events/
 redirect_from:
   - /adventures/2025/06/08/octave-events/
   - /adventure/2025/06/08/octave-events/
-thumbnail: thumbnails/octave-events-thumbnail.png
-header: thumbnails/octave-events-header.png
+thumbnail: thumbnails/octave-events-thumbnail.webp
+header: thumbnails/octave-events-header.webp
 ---
 
 The Suomi Troupe hosted some epic events for all the new players and veterans alike!

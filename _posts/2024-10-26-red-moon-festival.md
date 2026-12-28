@@ -7,8 +7,8 @@ permalink: /events/2024/10/26/red-moon-festival/
 redirect_from:
   - /adventures/2024/10/26/red-moon-festival/
   - /adventure/2024/10/26/red-moon-festival/
-thumbnail: thumbnails/red-moon-festival-thumbnail.png
-header: thumbnails/red-moon-festival-header.png
+thumbnail: thumbnails/red-moon-festival-thumbnail.webp
+header: thumbnails/red-moon-festival-header.webp
 ---
 
 The Suomi Troupe hosted spooky weekend events to celebrate the Red Moon!

@@ -23,7 +23,7 @@ urls:
 
 # Edit Author details (For multi authors check _data/authors.yml)
 
-author_logo: dylanlan.png
+author_logo: dylanlan.webp
 author: Dylanlan
 author_bio: |
   Hi, my name is Dylanlan, and I am an archer / ninja.
@@ -40,7 +40,7 @@ author_email: "dylanlan.darkages@gmail.com"
 author_location: Canada
 author_website_url: "https://www.dylanlan.ninja"
 typewrite-text: Hello, fellow Aisling. Thanks for stopping by!
-hero_cover_img: da-login-screen.png # replace this for changing homepage cover (eg. try cover.jpeg). Path is relative to img_url
+hero_cover_img: da-login-screen.webp # replace this for changing homepage cover (eg. try cover.jpeg). Path is relative to img_url
 
 github_username:  dylanlan
 

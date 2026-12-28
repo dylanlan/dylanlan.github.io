@@ -7,8 +7,8 @@ permalink: /events/2026/02/07/festival-of-hearts-2026/
 redirect_from:
   - /adventures/2026/02/07/festival-of-hearts-2026/
   - /adventure/2026/02/07/festival-of-hearts-2026/
-thumbnail: thumbnails/foh-2026-thumbnail.png
-header: thumbnails/foh-2026-header.png
+thumbnail: thumbnails/foh-2026-thumbnail.webp
+header: thumbnails/foh-2026-header.webp
 ---
 
 The Suomi Troupe hosted some more epic Festival of Hearts events!

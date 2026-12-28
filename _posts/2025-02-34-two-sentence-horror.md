@@ -7,8 +7,8 @@ permalink: /college/2025/02/23/two-sentence-horror/
 redirect_from:
   - /adventures/2025/02/23/two-sentence-horror/
   - /adventure/2025/02/23/two-sentence-horror/
-thumbnail: thumbnails/two-sentence-horror-thumbnail.png
-header: thumbnails/two-sentence-horror-header.png
+thumbnail: thumbnails/two-sentence-horror-thumbnail.webp
+header: thumbnails/two-sentence-horror-header.webp
 ---
 
 

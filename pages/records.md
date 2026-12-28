@@ -22,43 +22,43 @@ These records are simply for Aislings who have banked the most of a certain item
 <div class="record-section banked-item">
 <h3>Anklets</h3>
 <p>Challenge currently has this record, at 491 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/anklets-491-challenge.png" alt="Anklets record" />
+<img src="{{ site.img_url }}/records/items-banked/anklets-491-challenge.webp" alt="Anklets record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Double Bonus Exp-Ap</h3>
 <p>Technology currently has this record, at 1,462 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/double-bonus-exp-ap-1462-technology.png" alt="Double Bonus Exp-Ap record" />
+<img src="{{ site.img_url }}/records/items-banked/double-bonus-exp-ap-1462-technology.webp" alt="Double Bonus Exp-Ap record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Dwarvish Helmets</h3>
 <p>bluenokkad currently has this record, at 454 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/dwarvish-helmet-454-bluenokkad.png" alt="Dwarvish Helmets record" />
+<img src="{{ site.img_url }}/records/items-banked/dwarvish-helmet-454-bluenokkad.webp" alt="Dwarvish Helmets record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Fomorian Rags</h3>
 <p>Warp currently has this record, at 30 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/fomorian-rag-30-warp.png" alt="Fomorian Rags record" />
+<img src="{{ site.img_url }}/records/items-banked/fomorian-rag-30-warp.webp" alt="Fomorian Rags record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Hy-brasyl Boots</h3>
 <p>NeoxBahamut currently has this record, at 1,085 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/hy-brasyl-boots-1085-neoxbahamut.png" alt="Hy-brasyl Boots record" />
+<img src="{{ site.img_url }}/records/items-banked/hy-brasyl-boots-1085-neoxbahamut.webp" alt="Hy-brasyl Boots record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Hy-brasyl Fragments</h3>
 <p>Warp currently has this record, at 1,153 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/hy-brasyl-fragments-1153-warp.png" alt="Hy-brasyl Fragments record" />
+<img src="{{ site.img_url }}/records/items-banked/hy-brasyl-fragments-1153-warp.webp" alt="Hy-brasyl Fragments record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Light Belts</h3>
 <p>LightBelts currently has this record, at 8,039 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/light-belts-8039-lightbelts.png" alt="Light Belts record" />
+<img src="{{ site.img_url }}/records/items-banked/light-belts-8039-lightbelts.webp" alt="Light Belts record" />
 </div>
 
 <div class="record-section banked-item">
@@ -70,25 +70,25 @@ These records are simply for Aislings who have banked the most of a certain item
 <div class="record-section banked-item">
 <h3>Spider's Legs</h3>
 <p>Attack currently has this record, at 666 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/spiders-legs-666-attack.png" alt="Spider's Legs record" />
+<img src="{{ site.img_url }}/records/items-banked/spiders-legs-666-attack.webp" alt="Spider's Legs record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Staff of Deliverance</h3>
 <p>Giggles currently has this record, at 13,207 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/staff-of-deliverance-13207-giggles.png" alt="Staff of Deliverance record" />
+<img src="{{ site.img_url }}/records/items-banked/staff-of-deliverance-13207-giggles.webp" alt="Staff of Deliverance record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>Wasp's Wings</h3>
 <p>Attack currently has this record, at 660 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/wasps-wings-660-attack.png" alt="Wasp's Wings record" />
+<img src="{{ site.img_url }}/records/items-banked/wasps-wings-660-attack.webp" alt="Wasp's Wings record" />
 </div>
 
 <div class="record-section banked-item">
 <h3>World Shout Bundles</h3>
 <p>Ailred currently has this record, at 313 of them banked!</p>
-<img src="{{ site.img_url }}/records/items-banked/world-shout-bundles-313-ailred.png" alt="World Shout Bundles record" />
+<img src="{{ site.img_url }}/records/items-banked/world-shout-bundles-313-ailred.webp" alt="World Shout Bundles record" />
 </div>
 
 # Complex Legend Marks
@@ -98,7 +98,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Active Cycles</h3>
 <p>This record is for the Aislings whose legend marks happened in the highest number of 8-deoch chunks, known as Cycles. It's a rough estimate at how many total years they've actively played.</p>
-<p><a href="{{ site.img_url }}/aisling-legends/twinkle-2025.png">Twinkle</a> currently has this record, at 24</p>
+<p><a href="{{ site.img_url }}/aisling-legends/twinkle-2025.webp">Twinkle</a> currently has this record, at 24</p>
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BioMagus at 23
 <br/>
@@ -109,7 +109,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Arena Loss Rate %</h3>
 <p>boars currently has this record, at 2% (2/113). I only considered Aislings who had at least 50 total battles.</p>
-<img src="{{ site.img_url }}/records/arena-loss-rate/arena-win-rate-2-boars.png" alt="Arena Loss Rate % record" />
+<img src="{{ site.img_url }}/records/arena-loss-rate/arena-win-rate-2-boars.webp" alt="Arena Loss Rate % record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Willco at 29
 <br/>
@@ -120,7 +120,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Arena Win Rate %</h3>
 <p>final currently has this record, at 86% (176/204). I only considered Aislings who had at least 50 total battles.</p>
-<img src="{{ site.img_url }}/records/arena-win-rate/arena-win-rate-86-final.png" alt="Arena Win Rate % record" />
+<img src="{{ site.img_url }}/records/arena-win-rate/arena-win-rate-86-final.webp" alt="Arena Win Rate % record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Aerian at 82
 <br/>
@@ -131,7 +131,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>College Award Count</h3>
 <p>A sum of all Mileth College awards, from Clave rank to Aisling rank. Kedian currently has this record at 9, consisting of 4 Aisling, 2 Village, and 2 Clave</p>
-<img src="{{ site.img_url }}/records/college-awards/college-awards-9-kedian.png" alt="College Award Count record" />
+<img src="{{ site.img_url }}/records/college-awards/college-awards-9-kedian.webp" alt="College Award Count record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Brittany at 7, consisting of 5 Aisling and 2 Kingdom
 <br/>
@@ -142,7 +142,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Longest Blue Mark Streak</h3>
 <p>This record is for the Aislings who have the highest number of blue legend marks in a row. Xephion currently has this record, at 15.</p>
-<img src="{{ site.img_url }}/records/blue-mark-streak/blue-mark-streak-15-xephion.png" alt="Longest Blue Mark Streak record" />
+<img src="{{ site.img_url }}/records/blue-mark-streak/blue-mark-streak-15-xephion.webp" alt="Longest Blue Mark Streak record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Perspective at 14
 <br/>
@@ -153,12 +153,12 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Longest College Award Claiming</h3>
 <p>Tleilandrek currently has this record, at 137 deoches between receiving a tentative noble mark and converting it to an official noble mark</p>
-<img src="{{ site.img_url }}/records/longest-college-award/longest-college-award-tleilandrek-137.png" alt="Longest College Award Claiming record" />
+<img src="{{ site.img_url }}/records/longest-college-award/longest-college-award-tleilandrek-137.webp" alt="Longest College Award Claiming record" />
 </div>
 
 <div class="record-section">
 <h3>Longest Legend</h3>
-<p><a href="{{ site.img_url }}/aisling-legends/biomagus-2025.png">BioMagus</a> currently has this record, at 255 legend marks</p>
+<p><a href="{{ site.img_url }}/aisling-legends/biomagus-2025.webp">BioMagus</a> currently has this record, at 255 legend marks</p>
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: NaLyd at 255
 <br/>
@@ -169,7 +169,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Longest Mastering</h3>
 <p>DoomHealer currently has this record, at 192</p>
-<img src="{{ site.img_url }}/records/longest-mastering/longest-mastering-doomhealer-192.png" alt="Longest Mastering record" />
+<img src="{{ site.img_url }}/records/longest-mastering/longest-mastering-doomhealer-192.webp" alt="Longest Mastering record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Trazarion at 188
 <br/>
@@ -179,7 +179,7 @@ These records involve multiple types of legend marks
 
 <div class="record-section">
 <h3>Most Blue Marks</h3>
-<p><a href="{{ site.img_url }}/aisling-legends/brittany-2025.png">Brittany</a> currently has this record, at 36 total blue marks.</p>
+<p><a href="{{ site.img_url }}/aisling-legends/brittany-2025.webp">Brittany</a> currently has this record, at 36 total blue marks.</p>
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: huhuman at 31
 <br/>
@@ -199,7 +199,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Admitted Citizen</h3>
 <p>Malache currently has this record, at 217</p>
-<img src="{{ site.img_url }}/records/admitted-citizen/admitted-citizen-217-malache-deoch-61.png" alt="Admitted Citizen record" />
+<img src="{{ site.img_url }}/records/admitted-citizen/admitted-citizen-217-malache-deoch-61.webp" alt="Admitted Citizen record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Venezia at 212
 <br/>
@@ -210,7 +210,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Adoration of Danaan</h3>
 <p>BioMagus currently has this record, at 26</p>
-<img src="{{ site.img_url }}/records/adoration-of-danaan/adoration-of-danaan-26-biomagus-deoch-20.png" alt="Adoration of Danaan record" />
+<img src="{{ site.img_url }}/records/adoration-of-danaan/adoration-of-danaan-26-biomagus-deoch-20.webp" alt="Adoration of Danaan record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarFlame at 24
 <br/>
@@ -221,7 +221,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Adranuch's Redemption at Pravat</h3>
 <p>StarShine currently has this record, at 23</p>
-<img src="{{ site.img_url }}/records/adranuchs-redemption-at-pravat/adranuchs-redemption-at-pravat-23-starshine-deoch-19.png" alt="Adranuch's Redemption at Pravat record" />
+<img src="{{ site.img_url }}/records/adranuchs-redemption-at-pravat/adranuchs-redemption-at-pravat-23-starshine-deoch-19.webp" alt="Adranuch's Redemption at Pravat record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Syka at 21
 <br/>
@@ -232,7 +232,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Aided Captain Spack Jarrow retrieve coins</h3>
 <p>chantie currently has this record, at 17</p>
-<img src="{{ site.img_url }}/records/aided-captain-spack-jarrow-retrieve-coins/aided-captain-spack-jarrow-retrieve-coins-17-chantie-deoch-190.png" alt="Aided Captain Spack Jarrow retrieve coins record" />
+<img src="{{ site.img_url }}/records/aided-captain-spack-jarrow-retrieve-coins/aided-captain-spack-jarrow-retrieve-coins-17-chantie-deoch-190.webp" alt="Aided Captain Spack Jarrow retrieve coins record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Duergar at 14
 <br/>
@@ -243,13 +243,13 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Aisling Lore Keeper</h3>
 <p>Duplico currently has this record, at 3</p>
-<img src="{{ site.img_url }}/records/aisling-lore-keeper/aisling-lore-keeper-3-duplico-deoch-20.png" alt="Aisling Lore Keeper record" />
+<img src="{{ site.img_url }}/records/aisling-lore-keeper/aisling-lore-keeper-3-duplico-deoch-20.webp" alt="Aisling Lore Keeper record" />
 </div>
 
 <div class="record-section">
 <h3>Arena Battles</h3>
 <p>Ambitioon currently has this record, at 2327</p>
-<img src="{{ site.img_url }}/records/arena-battles/arena-battles-2327-ambitioon-deoch-.png" alt="Arena Battles record" />
+<img src="{{ site.img_url }}/records/arena-battles/arena-battles-2327-ambitioon-deoch-.webp" alt="Arena Battles record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: acesin at 2097
 <br/>
@@ -260,7 +260,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Arena Victories</h3>
 <p>acesin currently has this record, at 1187</p>
-<img src="{{ site.img_url }}/records/arena-victories/arena-victories-1187-acesin-deoch-.png" alt="Arena Victories record" />
+<img src="{{ site.img_url }}/records/arena-victories/arena-victories-1187-acesin-deoch-.webp" alt="Arena Victories record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Ambitioon at 1178
 <br/>
@@ -271,7 +271,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Arpina's Redemption at Astrid</h3>
 <p>Twinkle currently has this record, at 23</p>
-<img src="{{ site.img_url }}/records/arpinas-redemption-at-astrid/arpinas-redemption-at-astrid-23-twinkle-deoch-19.png" alt="Arpina's Redemption at Astrid record" />
+<img src="{{ site.img_url }}/records/arpinas-redemption-at-astrid/arpinas-redemption-at-astrid-23-twinkle-deoch-19.webp" alt="Arpina's Redemption at Astrid record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarFlame at 21
 <br/>
@@ -282,7 +282,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Arrested by</h3>
 <p>eXonyte currently has this record, at 5</p>
-<img src="{{ site.img_url }}/records/arrested-by/arrested-by-5-exonyte-deoch-.png" alt="Arrested by record" />
+<img src="{{ site.img_url }}/records/arrested-by/arrested-by-5-exonyte-deoch-.webp" alt="Arrested by record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Enuff at 4
 <br/>
@@ -293,7 +293,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Attended a Class at Mileth College</h3>
 <p>Giggles currently has this record, at 138</p>
-<img src="{{ site.img_url }}/records/attended-a-class-at-mileth-college/attended-a-class-at-mileth-college-138-giggles-deoch-175.png" alt="Attended a Class at Mileth College record" />
+<img src="{{ site.img_url }}/records/attended-a-class-at-mileth-college/attended-a-class-at-mileth-college-138-giggles-deoch-175.webp" alt="Attended a Class at Mileth College record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Laurier at 117
 <br/>
@@ -304,7 +304,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Avid Temuairian Daydreamer</h3>
 <p>StarMyth currently has this record, at 43</p>
-<img src="{{ site.img_url }}/records/avid-temuairian-daydreamer/avid-temuairian-daydreamer-43-starmyth-deoch-180.png" alt="Avid Temuairian Daydreamer record" />
+<img src="{{ site.img_url }}/records/avid-temuairian-daydreamer/avid-temuairian-daydreamer-43-starmyth-deoch-180.webp" alt="Avid Temuairian Daydreamer record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarNite at 43
 <br/>
@@ -315,7 +315,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Banished the Imperial Shade of Blackstar</h3>
 <p>bosmon currently has this record, at 1167</p>
-<img src="{{ site.img_url }}/records/banished-the-imperial-shade-of-blackstar/banished-the-imperial-shade-of-blackstar-1167-bosmon-deoch-175.png" alt="Banished the Imperial Shade of Blackstar record" />
+<img src="{{ site.img_url }}/records/banished-the-imperial-shade-of-blackstar/banished-the-imperial-shade-of-blackstar-1167-bosmon-deoch-175.webp" alt="Banished the Imperial Shade of Blackstar record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Botakhead at 501
 <br/>
@@ -326,7 +326,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Broke up love</h3>
 <p>jaylinn currently has this record, at 84</p>
-<img src="{{ site.img_url }}/records/broke-up-love/broke-up-love-84-jaylinn-deoch-110.png" alt="Broke up love record" />
+<img src="{{ site.img_url }}/records/broke-up-love/broke-up-love-84-jaylinn-deoch-110.webp" alt="Broke up love record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Naena at 58
 <br/>
@@ -337,7 +337,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Burgess by</h3>
 <p>Zurf currently has this record, at 39</p>
-<img src="{{ site.img_url }}/records/burgess-by/burgess-by-39-zurf-deoch-186.png" alt="Burgess by record" />
+<img src="{{ site.img_url }}/records/burgess-by/burgess-by-39-zurf-deoch-186.webp" alt="Burgess by record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Dominaria at 37
 <br/>
@@ -348,7 +348,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Andor Daily Quest</h3>
 <p>blueskye currently has this record, at 400</p>
-<img src="{{ site.img_url }}/records/completed-andor-daily-quest/completed-andor-daily-quest-400-blueskye-deoch-209.png" alt="Completed Andor Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-andor-daily-quest/completed-andor-daily-quest-400-blueskye-deoch-209.webp" alt="Completed Andor Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: chantie at 315
 <br/>
@@ -359,7 +359,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Capture the Fowl Event</h3>
 <p>rainbowdemon currently has this record, at 12</p>
-<img src="{{ site.img_url }}/records/completed-capture-the-fowl-event/completed-capture-the-fowl-event-12-rainbowdemon-deoch-.png" alt="Completed Capture the Fowl Event record" />
+<img src="{{ site.img_url }}/records/completed-capture-the-fowl-event/completed-capture-the-fowl-event-12-rainbowdemon-deoch-.webp" alt="Completed Capture the Fowl Event record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarsAngel at 11
 <br/>
@@ -370,7 +370,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Daily Quest</h3>
 <p>Giller currently has this record, at 665</p>
-<img src="{{ site.img_url }}/records/completed-daily-quest/completed-daily-quest-665-giller-deoch-215.png" alt="Completed Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-daily-quest/completed-daily-quest-665-giller-deoch-215.webp" alt="Completed Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarShine at 570
 <br/>
@@ -381,7 +381,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Lost Ruins Daily Quest</h3>
 <p>Vater currently has this record, at 282</p>
-<img src="{{ site.img_url }}/records/completed-lost-ruins-daily-quest/completed-lost-ruins-daily-quest-282-vater-deoch-215.png" alt="Completed Lost Ruins Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-lost-ruins-daily-quest/completed-lost-ruins-daily-quest-282-vater-deoch-215.webp" alt="Completed Lost Ruins Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Arohanui at 278
 <br/>
@@ -392,7 +392,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Mt Giragan Daily Quest</h3>
 <p>StarShine currently has this record, at 1132</p>
-<img src="{{ site.img_url }}/records/completed-mt-giragan-daily-quest/completed-mt-giragan-daily-quest-1132-starshine-deoch-211.png" alt="Completed Mt Giragan Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-mt-giragan-daily-quest/completed-mt-giragan-daily-quest-1132-starshine-deoch-211.webp" alt="Completed Mt Giragan Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: JewelStar at 749
 <br/>
@@ -403,7 +403,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Muisir Training</h3>
 <p>oTil currently has this record, at 78</p>
-<img src="{{ site.img_url }}/records/completed-muisir-training/completed-muisir-training-78-otil-deoch-.png" alt="Completed Muisir Training record" />
+<img src="{{ site.img_url }}/records/completed-muisir-training/completed-muisir-training-78-otil-deoch-.webp" alt="Completed Muisir Training record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Chibiusa at 53
 <br/>
@@ -414,7 +414,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Nobis Daily Quest</h3>
 <p>StarShine currently has this record, at 1043</p>
-<img src="{{ site.img_url }}/records/completed-nobis-daily-quest/completed-nobis-daily-quest-1043-starshine-deoch-211.png" alt="Completed Nobis Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-nobis-daily-quest/completed-nobis-daily-quest-1043-starshine-deoch-211.webp" alt="Completed Nobis Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: JewelStar at 648
 <br/>
@@ -425,7 +425,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Oren Daily Quest</h3>
 <p>StarShine currently has this record, at 845</p>
-<img src="{{ site.img_url }}/records/completed-oren-daily-quest/completed-oren-daily-quest-845-starshine-deoch-211.png" alt="Completed Oren Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-oren-daily-quest/completed-oren-daily-quest-845-starshine-deoch-211.webp" alt="Completed Oren Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: JewelStar at 583
 <br/>
@@ -436,7 +436,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Quarterly Insect Event</h3>
 <p>NeoxBahamut currently has this record, at 59</p>
-<img src="{{ site.img_url }}/records/completed-quarterly-insect-event/completed-quarterly-insect-event-59-neoxbahamut-deoch-.png" alt="Completed Quarterly Insect Event record" />
+<img src="{{ site.img_url }}/records/completed-quarterly-insect-event/completed-quarterly-insect-event-59-neoxbahamut-deoch-.webp" alt="Completed Quarterly Insect Event record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: pirdie at 56
 <br/>
@@ -447,7 +447,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Sacred Forest Daily Quest</h3>
 <p>aRiesyEo currently has this record, at 724</p>
-<img src="{{ site.img_url }}/records/completed-sacred-forest-daily-quest/completed-sacred-forest-daily-quest-724-ariesyeo-deoch-216.png" alt="Completed Sacred Forest Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-sacred-forest-daily-quest/completed-sacred-forest-daily-quest-724-ariesyeo-deoch-216.webp" alt="Completed Sacred Forest Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: bosmon at 706
 <br/>
@@ -458,7 +458,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Completed Shinewood Daily Quest</h3>
 <p>StarShine currently has this record, at 888</p>
-<img src="{{ site.img_url }}/records/completed-shinewood-daily-quest/completed-shinewood-daily-quest-888-starshine-deoch-211.png" alt="Completed Shinewood Daily Quest record" />
+<img src="{{ site.img_url }}/records/completed-shinewood-daily-quest/completed-shinewood-daily-quest-888-starshine-deoch-211.webp" alt="Completed Shinewood Daily Quest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarsAngel at 540
 <br/>
@@ -469,7 +469,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Crafted Yule Logs for the Inns</h3>
 <p>StarMyth currently has this record, at 69</p>
-<img src="{{ site.img_url }}/records/crafted-yule-logs-for-the-inns/crafted-yule-logs-for-the-inns-69-starmyth-deoch-216.png" alt="Crafted Yule Logs for the Inns record" />
+<img src="{{ site.img_url }}/records/crafted-yule-logs-for-the-inns/crafted-yule-logs-for-the-inns-69-starmyth-deoch-216.webp" alt="Crafted Yule Logs for the Inns record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarShine at 69
 <br/>
@@ -480,7 +480,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Defeated Giant Floppy</h3>
 <p>LovenPretty currently has this record, at 3911</p>
-<img src="{{ site.img_url }}/records/defeated-giant-floppy/defeated-giant-floppy-3911-lovenpretty-deoch-.png" alt="Defeated Giant Floppy record" />
+<img src="{{ site.img_url }}/records/defeated-giant-floppy/defeated-giant-floppy-3911-lovenpretty-deoch-.webp" alt="Defeated Giant Floppy record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Eidon at 3381
 <br/>
@@ -491,7 +491,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Defeated Law & Discovered Lost Ruins</h3>
 <p>cookiencream currently has this record, at 88</p>
-<img src="{{ site.img_url }}/records/defeated-law-discovered-lost-ruins/defeated-law-discovered-lost-ruins-88-cookiencream-deoch-.png" alt="Defeated Law & Discovered Lost Ruins record" />
+<img src="{{ site.img_url }}/records/defeated-law-discovered-lost-ruins/defeated-law-discovered-lost-ruins-88-cookiencream-deoch-.webp" alt="Defeated Law & Discovered Lost Ruins record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Firewind at 87
 <br/>
@@ -502,7 +502,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Defeated Muisir Villian</h3>
 <p>oTil currently has this record, at 91</p>
-<img src="{{ site.img_url }}/records/defeated-muisir-villian/defeated-muisir-villian-91-otil-deoch-149.png" alt="Defeated Muisir Villian record" />
+<img src="{{ site.img_url }}/records/defeated-muisir-villian/defeated-muisir-villian-91-otil-deoch-149.webp" alt="Defeated Muisir Villian record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: justalyne at 67
 <br/>
@@ -513,7 +513,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Defended Mt. Merry and Defeated the Yeti</h3>
 <p>Wizadrian currently has this record, at 1485</p>
-<img src="{{ site.img_url }}/records/defended-mt-merry-and-defeated-the-yeti/defended-mt-merry-and-defeated-the-yeti-1485-wizadrian-deoch-209.png" alt="Defended Mt. Merry and Defeated the Yeti record" />
+<img src="{{ site.img_url }}/records/defended-mt-merry-and-defeated-the-yeti/defended-mt-merry-and-defeated-the-yeti-1485-wizadrian-deoch-209.webp" alt="Defended Mt. Merry and Defeated the Yeti record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: PopaEggs at 1182
 <br/>
@@ -524,7 +524,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Defended Temuair from Chadul Army Invasion</h3>
 <p>Wizadrian currently has this record, at 179</p>
-<img src="{{ site.img_url }}/records/defended-temuair-from-chadul-army-invasion/defended-temuair-from-chadul-army-invasion-179-wizadrian-deoch-179.png" alt="Defended Temuair from Chadul Army Invasion record" />
+<img src="{{ site.img_url }}/records/defended-temuair-from-chadul-army-invasion/defended-temuair-from-chadul-army-invasion-179-wizadrian-deoch-179.webp" alt="Defended Temuair from Chadul Army Invasion record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: bosmon at 133
 <br/>
@@ -535,7 +535,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Demagogue by</h3>
 <p>Verran currently has this record, at 35</p>
-<img src="{{ site.img_url }}/records/demagogue-by/demagogue-by-35-verran-deoch-133.png" alt="Demagogue by record" />
+<img src="{{ site.img_url }}/records/demagogue-by/demagogue-by-35-verran-deoch-133.webp" alt="Demagogue by record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Chamiel at 29
 <br/>
@@ -546,7 +546,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Divorced</h3>
 <p>AkuIya currently has this record, at 216</p>
-<img src="{{ site.img_url }}/records/divorced/divorced-216-akuiya-deoch-221.png" alt="Divorced record" />
+<img src="{{ site.img_url }}/records/divorced/divorced-216-akuiya-deoch-221.webp" alt="Divorced record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Connecter at 214
 <br/>
@@ -557,7 +557,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Educated</h3>
 <p>Laurier currently has this record, at 96</p>
-<img src="{{ site.img_url }}/records/educated/educated-96-laurier-deoch-.png" alt="Educated record" />
+<img src="{{ site.img_url }}/records/educated/educated-96-laurier-deoch-.webp" alt="Educated record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Giggles at 94
 <br/>
@@ -568,7 +568,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Elementalist</h3>
 <p>NaLyd currently has this record, at 7</p>
-<img src="{{ site.img_url }}/records/elementalist/elementalist-7-nalyd-deoch-.png" alt="Elementalist record" />
+<img src="{{ site.img_url }}/records/elementalist/elementalist-7-nalyd-deoch-.webp" alt="Elementalist record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BioMagus at 6
 <br/>
@@ -579,7 +579,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Eulogy to Adranuch at Pravat</h3>
 <p>StarShine currently has this record, at 24</p>
-<img src="{{ site.img_url }}/records/eulogy-to-adranuch-at-pravat/eulogy-to-adranuch-at-pravat-24-starshine-deoch-24.png" alt="Eulogy to Adranuch at Pravat record" />
+<img src="{{ site.img_url }}/records/eulogy-to-adranuch-at-pravat/eulogy-to-adranuch-at-pravat-24-starshine-deoch-24.webp" alt="Eulogy to Adranuch at Pravat record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Syka at 22
 <br/>
@@ -590,7 +590,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Eulogy to Arpina at Astrid</h3>
 <p>Twinkle currently has this record, at 24</p>
-<img src="{{ site.img_url }}/records/eulogy-to-arpina-at-astrid/eulogy-to-arpina-at-astrid-24-twinkle-deoch-24.png" alt="Eulogy to Arpina at Astrid record" />
+<img src="{{ site.img_url }}/records/eulogy-to-arpina-at-astrid/eulogy-to-arpina-at-astrid-24-twinkle-deoch-24.webp" alt="Eulogy to Arpina at Astrid record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarFlame at 23
 <br/>
@@ -601,7 +601,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Eulogy to Matrika at Mehadi</h3>
 <p>BioMagus currently has this record, at 24</p>
-<img src="{{ site.img_url }}/records/eulogy-to-matrika-at-mehadi/eulogy-to-matrika-at-mehadi-24-biomagus-deoch-32.png" alt="Eulogy to Matrika at Mehadi record" />
+<img src="{{ site.img_url }}/records/eulogy-to-matrika-at-mehadi/eulogy-to-matrika-at-mehadi-24-biomagus-deoch-32.webp" alt="Eulogy to Matrika at Mehadi record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarMyth at 24
 <br/>
@@ -612,7 +612,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Excommunicated</h3>
 <p>Angelique currently has this record, at 8</p>
-<img src="{{ site.img_url }}/records/excommunicated/excommunicated-8-angelique-deoch-28.png" alt="Excommunicated record" />
+<img src="{{ site.img_url }}/records/excommunicated/excommunicated-8-angelique-deoch-28.webp" alt="Excommunicated record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Malache at 3
 <br/>
@@ -623,13 +623,13 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Excommunicated by</h3>
 <p>Ramanayan currently has this record, at 4</p>
-<img src="{{ site.img_url }}/records/excommunicated-by/excommunicated-by-4-ramanayan-deoch-23.png" alt="Excommunicated by record" />
+<img src="{{ site.img_url }}/records/excommunicated-by/excommunicated-by-4-ramanayan-deoch-23.webp" alt="Excommunicated by record" />
 </div>
 
 <div class="record-section">
 <h3>Exiled</h3>
 <p>Verran currently has this record, at 451</p>
-<img src="{{ site.img_url }}/records/exiled/exiled-451-verran-deoch-131.png" alt="Exiled record" />
+<img src="{{ site.img_url }}/records/exiled/exiled-451-verran-deoch-131.webp" alt="Exiled record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Xeros at 423
 <br/>
@@ -640,7 +640,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Fair Marshal</h3>
 <p>Dram currently has this record, at 16</p>
-<img src="{{ site.img_url }}/records/fair-marshal/fair-marshal-16-dram-deoch-.png" alt="Fair Marshal record" />
+<img src="{{ site.img_url }}/records/fair-marshal/fair-marshal-16-dram-deoch-.webp" alt="Fair Marshal record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: MariJayne at 14
 <br/>
@@ -651,7 +651,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Found Lucky Clovers</h3>
 <p>Muhamor currently has this record, at 266</p>
-<img src="{{ site.img_url }}/records/found-lucky-clovers/found-lucky-clovers-266-muhamor-deoch-.png" alt="Found Lucky Clovers record" />
+<img src="{{ site.img_url }}/records/found-lucky-clovers/found-lucky-clovers-266-muhamor-deoch-.webp" alt="Found Lucky Clovers record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Komachu at 256
 <br/>
@@ -662,7 +662,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Freed cursed mundanes in Abel</h3>
 <p>Wizadrian currently has this record, at 343</p>
-<img src="{{ site.img_url }}/records/freed-cursed-mundanes-in-abel/freed-cursed-mundanes-in-abel-343-wizadrian-deoch-181.png" alt="Freed cursed mundanes in Abel record" />
+<img src="{{ site.img_url }}/records/freed-cursed-mundanes-in-abel/freed-cursed-mundanes-in-abel-343-wizadrian-deoch-181.webp" alt="Freed cursed mundanes in Abel record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Raybone at 194
 <br/>
@@ -673,7 +673,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Gathered Materials for Jowella's House</h3>
 <p>NaLyd currently has this record, at 34</p>
-<img src="{{ site.img_url }}/records/gathered-materials-for-jowellas-house/gathered-materials-for-jowellas-house-34-nalyd-deoch-222.png" alt="Gathered Materials for Jowella's House record" />
+<img src="{{ site.img_url }}/records/gathered-materials-for-jowellas-house/gathered-materials-for-jowellas-house-34-nalyd-deoch-222.webp" alt="Gathered Materials for Jowella's House record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Vamistle at 6
 <br/>
@@ -684,7 +684,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Gem Smith</h3>
 <p>Billy currently has this record, at 69</p>
-<img src="{{ site.img_url }}/records/gem-smith/gem-smith-69-billy-deoch-.png" alt="Gem Smith record" />
+<img src="{{ site.img_url }}/records/gem-smith/gem-smith-69-billy-deoch-.webp" alt="Gem Smith record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Adamo at 16
 <br/>
@@ -695,7 +695,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guard</h3>
 <p>bluenokkad currently has this record, at 15</p>
-<img src="{{ site.img_url }}/records/guard/guard-15-bluenokkad-deoch-54.png" alt="Guard record" />
+<img src="{{ site.img_url }}/records/guard/guard-15-bluenokkad-deoch-54.webp" alt="Guard record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: ZerioAgain at 11
 <br/>
@@ -706,7 +706,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guard Captain</h3>
 <p>Zeix currently has this record, at 22</p>
-<img src="{{ site.img_url }}/records/guard-captain/guard-captain-22-zeix-deoch-89.png" alt="Guard Captain record" />
+<img src="{{ site.img_url }}/records/guard-captain/guard-captain-22-zeix-deoch-89.webp" alt="Guard Captain record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: anunnaki at 12
 <br/>
@@ -717,7 +717,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guided Monk</h3>
 <p>Pandsala currently has this record, at 70</p>
-<img src="{{ site.img_url }}/records/guided-monk/guided-monk-70-pandsala-deoch-59.png" alt="Guided Monk record" />
+<img src="{{ site.img_url }}/records/guided-monk/guided-monk-70-pandsala-deoch-59.webp" alt="Guided Monk record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: newtali at 64
 <br/>
@@ -728,7 +728,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guided Priest</h3>
 <p>omner currently has this record, at 59</p>
-<img src="{{ site.img_url }}/records/guided-priest/guided-priest-59-omner-deoch-68.png" alt="Guided Priest record" />
+<img src="{{ site.img_url }}/records/guided-priest/guided-priest-59-omner-deoch-68.webp" alt="Guided Priest record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: jaylinn at 46
 <br/>
@@ -739,7 +739,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guided Rogue</h3>
 <p>Repertoire currently has this record, at 59</p>
-<img src="{{ site.img_url }}/records/guided-rogue/guided-rogue-59-repertoire-deoch-207.png" alt="Guided Rogue record" />
+<img src="{{ site.img_url }}/records/guided-rogue/guided-rogue-59-repertoire-deoch-207.webp" alt="Guided Rogue record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Brittany at 44
 <br/>
@@ -750,7 +750,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guided Warrior</h3>
 <p>bentic currently has this record, at 30</p>
-<img src="{{ site.img_url }}/records/guided-warrior/guided-warrior-30-bentic-deoch-37.png" alt="Guided Warrior record" />
+<img src="{{ site.img_url }}/records/guided-warrior/guided-warrior-30-bentic-deoch-37.webp" alt="Guided Warrior record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: NeoxBahamut at 28
 <br/>
@@ -761,7 +761,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Guided Wizard</h3>
 <p>Gaia currently has this record, at 201</p>
-<img src="{{ site.img_url }}/records/guided-wizard/guided-wizard-201-gaia-deoch-65.png" alt="Guided Wizard record" />
+<img src="{{ site.img_url }}/records/guided-wizard/guided-wizard-201-gaia-deoch-65.webp" alt="Guided Wizard record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BioMagus at 34
 <br/>
@@ -772,7 +772,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Has Defeated Oren's Pirates</h3>
 <p>Vesuvia currently has this record, at 1098</p>
-<img src="{{ site.img_url }}/records/has-defeated-orens-pirates/has-defeated-orens-pirates-1098-vesuvia-deoch-.png" alt="Has Defeated Oren's Pirates record" />
+<img src="{{ site.img_url }}/records/has-defeated-orens-pirates/has-defeated-orens-pirates-1098-vesuvia-deoch-.webp" alt="Has Defeated Oren's Pirates record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: CaptainBilly at 666
 <br/>
@@ -783,13 +783,13 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Helped Egan's Father Return Home</h3>
 <p>blueskye currently has this record, at 3</p>
-<img src="{{ site.img_url }}/records/helped-egans-father-return-home/helped-egans-father-return-home-3-blueskye-deoch-166.png" alt="Helped Egan's Father Return Home record" />
+<img src="{{ site.img_url }}/records/helped-egans-father-return-home/helped-egans-father-return-home-3-blueskye-deoch-166.webp" alt="Helped Egan's Father Return Home record" />
 </div>
 
 <div class="record-section">
 <h3>Herbalist</h3>
 <p>Angelic currently has this record, at 14</p>
-<img src="{{ site.img_url }}/records/herbalist/herbalist-14-angelic-deoch-.png" alt="Herbalist record" />
+<img src="{{ site.img_url }}/records/herbalist/herbalist-14-angelic-deoch-.webp" alt="Herbalist record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Quipper at 13
 <br/>
@@ -800,13 +800,13 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Hwarone Arrest</h3>
 <p>disarray currently has this record, at 3</p>
-<img src="{{ site.img_url }}/records/hwarone-arrest/hwarone-arrest-3-disarray-deoch-.png" alt="Hwarone Arrest record" />
+<img src="{{ site.img_url }}/records/hwarone-arrest/hwarone-arrest-3-disarray-deoch-.webp" alt="Hwarone Arrest record" />
 </div>
 
 <div class="record-section">
 <h3>Hwarone War kills</h3>
 <p>Eidon currently has this record, at 95000</p>
-<img src="{{ site.img_url }}/records/hwarone-war-kills/hwarone-war-kills-95000-eidon-deoch-.png" alt="Hwarone War kills record" />
+<img src="{{ site.img_url }}/records/hwarone-war-kills/hwarone-war-kills-95000-eidon-deoch-.webp" alt="Hwarone War kills record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Glasken at 41587
 <br/>
@@ -817,7 +817,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Initiated Worshipper</h3>
 <p>impuneToo currently has this record, at 916</p>
-<img src="{{ site.img_url }}/records/initiated-worshipper/initiated-worshipper-916-impunetoo-deoch-39.png" alt="Initiated Worshipper record" />
+<img src="{{ site.img_url }}/records/initiated-worshipper/initiated-worshipper-916-impunetoo-deoch-39.webp" alt="Initiated Worshipper record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Duplico at 640
 <br/>
@@ -828,13 +828,13 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Instigated heresy against</h3>
 <p>Duplicot currently has this record, at 4</p>
-<img src="{{ site.img_url }}/records/instigated-heresy-against/instigated-heresy-against-4-duplicot-deoch-42.png" alt="Instigated heresy against record" />
+<img src="{{ site.img_url }}/records/instigated-heresy-against/instigated-heresy-against-4-duplicot-deoch-42.webp" alt="Instigated heresy against record" />
 </div>
 
 <div class="record-section">
 <h3>Jailed</h3>
 <p>Booya currently has this record, at 15</p>
-<img src="{{ site.img_url }}/records/jailed/jailed-15-booya-deoch-.png" alt="Jailed record" />
+<img src="{{ site.img_url }}/records/jailed/jailed-15-booya-deoch-.webp" alt="Jailed record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Frikin at 9
 <br/>
@@ -845,7 +845,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Joined to a lover</h3>
 <p>Nioreh currently has this record, at 185</p>
-<img src="{{ site.img_url }}/records/joined-to-a-lover/joined-to-a-lover-185-nioreh-deoch-70.png" alt="Joined to a lover record" />
+<img src="{{ site.img_url }}/records/joined-to-a-lover/joined-to-a-lover-185-nioreh-deoch-70.webp" alt="Joined to a lover record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: jaylinn at 103
 <br/>
@@ -856,7 +856,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Judge</h3>
 <p>Yukii currently has this record, at 62</p>
-<img src="{{ site.img_url }}/records/judge/judge-62-yukii-deoch-203.png" alt="Judge record" />
+<img src="{{ site.img_url }}/records/judge/judge-62-yukii-deoch-203.webp" alt="Judge record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Eternalty at 48
 <br/>
@@ -878,7 +878,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Loved by Mileth Mundanes</h3>
 <p>Ant currently has this record, at 15</p>
-<img src="{{ site.img_url }}/records/loved-by-mileth-mundanes/loved-by-mileth-mundanes-15-ant-deoch-216.png" alt="Loved by Mileth Mundanes record" />
+<img src="{{ site.img_url }}/records/loved-by-mileth-mundanes/loved-by-mileth-mundanes-15-ant-deoch-216.webp" alt="Loved by Mileth Mundanes record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: San at 9
 <br/>
@@ -889,7 +889,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Loved by Suomi Mundanes</h3>
 <p>Glasken currently has this record, at 18</p>
-<img src="{{ site.img_url }}/records/loved-by-suomi-mundanes/loved-by-suomi-mundanes-18-glasken-deoch-215.png" alt="Loved by Suomi Mundanes record" />
+<img src="{{ site.img_url }}/records/loved-by-suomi-mundanes/loved-by-suomi-mundanes-18-glasken-deoch-215.webp" alt="Loved by Suomi Mundanes record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: ReyaKeely at 12
 <br/>
@@ -900,7 +900,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Lured Fire Serpent Out</h3>
 <p>NaLyd currently has this record, at 27</p>
-<img src="{{ site.img_url }}/records/lured-fire-serpent-out/lured-fire-serpent-out-27-nalyd-deoch-.png" alt="Lured Fire Serpent Out record" />
+<img src="{{ site.img_url }}/records/lured-fire-serpent-out/lured-fire-serpent-out-27-nalyd-deoch-.webp" alt="Lured Fire Serpent Out record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Darkrai at 3
 <br/>
@@ -911,7 +911,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Matrika's Redemption at Mehadi</h3>
 <p>BioMagus currently has this record, at 24</p>
-<img src="{{ site.img_url }}/records/matrikas-redemption-at-mehadi/matrikas-redemption-at-mehadi-24-biomagus-deoch-19.png" alt="Matrika's Redemption at Mehadi record" />
+<img src="{{ site.img_url }}/records/matrikas-redemption-at-mehadi/matrikas-redemption-at-mehadi-24-biomagus-deoch-19.webp" alt="Matrika's Redemption at Mehadi record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarNite at 22
 <br/>
@@ -922,7 +922,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Mentored</h3>
 <p>Jerry currently has this record, at 2045</p>
-<img src="{{ site.img_url }}/records/mentored/mentored-2045-jerry-deoch-218.png" alt="Mentored record" />
+<img src="{{ site.img_url }}/records/mentored/mentored-2045-jerry-deoch-218.webp" alt="Mentored record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Xoody at 1000
 <br/>
@@ -933,7 +933,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Mileth Altar Worshipper</h3>
 <p>slaphealz currently has this record, at 150</p>
-<img src="{{ site.img_url }}/records/mileth-altar-worshipper/mileth-altar-worshipper-150-slaphealz-deoch-216.png" alt="Mileth Altar Worshipper record" />
+<img src="{{ site.img_url }}/records/mileth-altar-worshipper/mileth-altar-worshipper-150-slaphealz-deoch-216.webp" alt="Mileth Altar Worshipper record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Ignite at 144
 <br/>
@@ -944,7 +944,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Murdered Tagor citizens</h3>
 <p>Jerry currently has this record, at 1000</p>
-<img src="{{ site.img_url }}/records/murdered-tagor-citizens/murdered-tagor-citizens-1000-jerry-deoch-.png" alt="Murdered Tagor citizens record" />
+<img src="{{ site.img_url }}/records/murdered-tagor-citizens/murdered-tagor-citizens-1000-jerry-deoch-.webp" alt="Murdered Tagor citizens record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Viveena at 188
 <br/>
@@ -955,7 +955,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Pardoned exiled of</h3>
 <p>Verran currently has this record, at 143</p>
-<img src="{{ site.img_url }}/records/pardoned-exiled-of/pardoned-exiled-of-143-verran-deoch-103.png" alt="Pardoned exiled of record" />
+<img src="{{ site.img_url }}/records/pardoned-exiled-of/pardoned-exiled-of-143-verran-deoch-103.webp" alt="Pardoned exiled of record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Xeros at 127
 <br/>
@@ -966,7 +966,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Performed divorce of</h3>
 <p>Connecter currently has this record, at 214</p>
-<img src="{{ site.img_url }}/records/performed-divorce-of/performed-divorce-of-214-connecter-deoch-215.png" alt="Performed divorce of record" />
+<img src="{{ site.img_url }}/records/performed-divorce-of/performed-divorce-of-214-connecter-deoch-215.webp" alt="Performed divorce of record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Nioreh at 165
 <br/>
@@ -977,7 +977,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Plans heresy on</h3>
 <p>BadArch currently has this record, at 20</p>
-<img src="{{ site.img_url }}/records/plans-heresy-on/plans-heresy-on-20-badarch-deoch-222.png" alt="Plans heresy on record" />
+<img src="{{ site.img_url }}/records/plans-heresy-on/plans-heresy-on-20-badarch-deoch-222.webp" alt="Plans heresy on record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BadNun at 3
 </details>
@@ -986,7 +986,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Received a Gift from Arcella</h3>
 <p>Baconator currently has this record, at 139</p>
-<img src="{{ site.img_url }}/records/received-a-gift-from-arcella/received-a-gift-from-arcella-139-baconator-deoch-.png" alt="Received a Gift from Arcella record" />
+<img src="{{ site.img_url }}/records/received-a-gift-from-arcella/received-a-gift-from-arcella-139-baconator-deoch-.webp" alt="Received a Gift from Arcella record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BudBud at 121
 <br/>
@@ -997,7 +997,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Respected Citizen by</h3>
 <p>Audry currently has this record, at 31</p>
-<img src="{{ site.img_url }}/records/respected-citizen-by/respected-citizen-by-31-audry-deoch-179.png" alt="Respected Citizen by record" />
+<img src="{{ site.img_url }}/records/respected-citizen-by/respected-citizen-by-31-audry-deoch-179.webp" alt="Respected Citizen by record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Ayleen at 28
 <br/>
@@ -1008,7 +1008,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Sabonim of Dugon</h3>
 <p>huhuman currently has this record, at 732</p>
-<img src="{{ site.img_url }}/records/sabonim-of-dugon/sabonim-of-dugon-732-huhuman-deoch-38.png" alt="Sabonim of Dugon record" />
+<img src="{{ site.img_url }}/records/sabonim-of-dugon/sabonim-of-dugon-732-huhuman-deoch-38.webp" alt="Sabonim of Dugon record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: StarShine at 404
 <br/>
@@ -1019,7 +1019,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Sentenced Criminals</h3>
 <p>Ishikawa currently has this record, at 3154</p>
-<img src="{{ site.img_url }}/records/sentenced-criminals/sentenced-criminals-3154-ishikawa-deoch-.png" alt="Sentenced Criminals record" />
+<img src="{{ site.img_url }}/records/sentenced-criminals/sentenced-criminals-3154-ishikawa-deoch-.webp" alt="Sentenced Criminals record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Ukkyo at 1145
 <br/>
@@ -1030,7 +1030,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Sgath summoning on</h3>
 <p>Zeix currently has this record, at 19</p>
-<img src="{{ site.img_url }}/records/sgath-summoning-on/sgath-summoning-on-19-zeix-deoch-89.png" alt="Sgath summoning on record" />
+<img src="{{ site.img_url }}/records/sgath-summoning-on/sgath-summoning-on-19-zeix-deoch-89.webp" alt="Sgath summoning on record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: ReyaKeely at 18
 <br/>
@@ -1041,7 +1041,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Sgrios's scar</h3>
 <p>Fraulynn currently has this record, at 485</p>
-<img src="{{ site.img_url }}/records/sgrioss-scar/sgrioss-scar-485-fraulynn-deoch-215.png" alt="Sgrios's scar record" />
+<img src="{{ site.img_url }}/records/sgrioss-scar/sgrioss-scar-485-fraulynn-deoch-215.webp" alt="Sgrios's scar record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: zwuji at 314
 <br/>
@@ -1052,7 +1052,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Slew Terror of the Alley</h3>
 <p>San currently has this record, at 30</p>
-<img src="{{ site.img_url }}/records/slew-terror-of-the-alley/slew-terror-of-the-alley-30-san-deoch-162.png" alt="Slew Terror of the Alley record" />
+<img src="{{ site.img_url }}/records/slew-terror-of-the-alley/slew-terror-of-the-alley-30-san-deoch-162.webp" alt="Slew Terror of the Alley record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Imioraye at 8
 <br/>
@@ -1063,7 +1063,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Slew Terror of the Crypt</h3>
 <p>Ignite currently has this record, at 210</p>
-<img src="{{ site.img_url }}/records/slew-terror-of-the-crypt/slew-terror-of-the-crypt-210-ignite-deoch-218.png" alt="Slew Terror of the Crypt record" />
+<img src="{{ site.img_url }}/records/slew-terror-of-the-crypt/slew-terror-of-the-crypt-210-ignite-deoch-218.webp" alt="Slew Terror of the Crypt record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Artur at 130
 <br/>
@@ -1074,7 +1074,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Slew Terror of the Garden</h3>
 <p>konata currently has this record, at 18</p>
-<img src="{{ site.img_url }}/records/slew-terror-of-the-garden/slew-terror-of-the-garden-18-konata-deoch-74.png" alt="Slew Terror of the Garden record" />
+<img src="{{ site.img_url }}/records/slew-terror-of-the-garden/slew-terror-of-the-garden-18-konata-deoch-74.webp" alt="Slew Terror of the Garden record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: doels at 9
 <br/>
@@ -1085,7 +1085,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Tailor</h3>
 <p>Warginald currently has this record, at 19</p>
-<img src="{{ site.img_url }}/records/tailor/tailor-19-warginald-deoch-.png" alt="Tailor record" />
+<img src="{{ site.img_url }}/records/tailor/tailor-19-warginald-deoch-.webp" alt="Tailor record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Dylanlan at 14
 <br/>
@@ -1096,7 +1096,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Taught a Class at Mileth College</h3>
 <p>Moogle currently has this record, at 74</p>
-<img src="{{ site.img_url }}/records/taught-a-class-at-mileth-college/taught-a-class-at-mileth-college-74-moogle-deoch-189.png" alt="Taught a Class at Mileth College record" />
+<img src="{{ site.img_url }}/records/taught-a-class-at-mileth-college/taught-a-class-at-mileth-college-74-moogle-deoch-189.webp" alt="Taught a Class at Mileth College record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Laurier at 71
 <br/>
@@ -1107,7 +1107,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Wizardry Researcher</h3>
 <p>Giggles currently has this record, at 10</p>
-<img src="{{ site.img_url }}/records/wizardry-researcher/wizardry-researcher-10-giggles-deoch-.png" alt="Wizardry Researcher record" />
+<img src="{{ site.img_url }}/records/wizardry-researcher/wizardry-researcher-10-giggles-deoch-.webp" alt="Wizardry Researcher record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Kallina at 9
 <br/>
@@ -1118,7 +1118,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Won Pit Fights</h3>
 <p>Eternalty currently has this record, at 40</p>
-<img src="{{ site.img_url }}/records/won-pit-fights/won-pit-fights-40-eternalty-deoch-.png" alt="Won Pit Fights record" />
+<img src="{{ site.img_url }}/records/won-pit-fights/won-pit-fights-40-eternalty-deoch-.webp" alt="Won Pit Fights record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: SaintAsher at 23
 <br/>
@@ -1129,7 +1129,7 @@ These records are for various types of legend marks that have been repeated the 
 <div class="record-section">
 <h3>Zombie Slayer Record</h3>
 <p>Dylanlan currently has this record, at 3081</p>
-<img src="{{ site.img_url }}/records/zombie-slayer-record/zombie-slayer-record-3081-dylanlan-deoch-.png" alt="Zombie Slayer Record record" />
+<img src="{{ site.img_url }}/records/zombie-slayer-record/zombie-slayer-record-3081-dylanlan-deoch-.webp" alt="Zombie Slayer Record record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: MariJayne at 2361
 <br/>
@@ -1144,7 +1144,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Admitted Guild member</h3>
 <p>Angelique currently has this record, at 36</p>
-<img src="{{ site.img_url }}/records/admitted-guild-member/admitted-guild-member-36-angelique-deoch-29.png" alt="Admitted Guild member record" />
+<img src="{{ site.img_url }}/records/admitted-guild-member/admitted-guild-member-36-angelique-deoch-29.webp" alt="Admitted Guild member record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Pandsala at 36
 <br/>
@@ -1155,7 +1155,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Balanced Arena Tester</h3>
 <p>NoirGato currently has this record, at 360</p>
-<img src="{{ site.img_url }}/records/balanced-arena-tester/balanced-arena-tester-360-noirgato-deoch-.png" alt="Balanced Arena Tester record" />
+<img src="{{ site.img_url }}/records/balanced-arena-tester/balanced-arena-tester-360-noirgato-deoch-.webp" alt="Balanced Arena Tester record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Zethrian at 327
 <br/>
@@ -1166,7 +1166,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Exiled Guild member</h3>
 <p>Ramanayan currently has this record, at 15</p>
-<img src="{{ site.img_url }}/records/exiled-guild-member/exiled-guild-member-15-ramanayan-deoch-44.png" alt="Exiled Guild member record" />
+<img src="{{ site.img_url }}/records/exiled-guild-member/exiled-guild-member-15-ramanayan-deoch-44.webp" alt="Exiled Guild member record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: bLuEjR at 14
 <br/>
@@ -1177,7 +1177,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Initiated into a Motley</h3>
 <p>Annslea currently has this record, at 12</p>
-<img src="{{ site.img_url }}/records/initiated-into-a-motley/initiated-into-a-motley-12-annslea-deoch-34.png" alt="Initiated into a Motley record" />
+<img src="{{ site.img_url }}/records/initiated-into-a-motley/initiated-into-a-motley-12-annslea-deoch-34.webp" alt="Initiated into a Motley record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: bentic at 12
 <br/>
@@ -1188,7 +1188,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Killed Dark Aislings</h3>
 <p>JadeAkaino currently has this record, at 47</p>
-<img src="{{ site.img_url }}/records/killed-dark-aislings/killed-dark-aislings-47-jadeakaino-deoch-.png" alt="Killed Dark Aislings record" />
+<img src="{{ site.img_url }}/records/killed-dark-aislings/killed-dark-aislings-47-jadeakaino-deoch-.webp" alt="Killed Dark Aislings record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: BioMagus at 31
 <br/>
@@ -1199,13 +1199,13 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>May appoint Guild Council</h3>
 <p>Duplico currently has this record, at 3</p>
-<img src="{{ site.img_url }}/records/may-appoint-guild-council/may-appoint-guild-council-3-duplico-deoch-28.png" alt="May appoint Guild Council record" />
+<img src="{{ site.img_url }}/records/may-appoint-guild-council/may-appoint-guild-council-3-duplico-deoch-28.webp" alt="May appoint Guild Council record" />
 </div>
 
 <div class="record-section">
 <h3>Survived Mech Invasion</h3>
 <p>Fraulynn currently has this record, at 1759</p>
-<img src="{{ site.img_url }}/records/survived-mech-invasion/survived-mech-invasion-1759-fraulynn-deoch-.png" alt="Survived Mech Invasion record" />
+<img src="{{ site.img_url }}/records/survived-mech-invasion/survived-mech-invasion-1759-fraulynn-deoch-.webp" alt="Survived Mech Invasion record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: dancingwind at 1395
 <br/>
@@ -1216,7 +1216,7 @@ These are records for legend marks that are no longer obtainable
 <div class="record-section">
 <h3>Team Arena Wins</h3>
 <p>IShallHeal currently has this record, at 139</p>
-<img src="{{ site.img_url }}/records/team-arena-wins/team-arena-wins-139-ishallheal-deoch-.png" alt="Team Arena Wins record" />
+<img src="{{ site.img_url }}/records/team-arena-wins/team-arena-wins-139-ishallheal-deoch-.webp" alt="Team Arena Wins record" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: FatalRevenge at 57
 <br/>

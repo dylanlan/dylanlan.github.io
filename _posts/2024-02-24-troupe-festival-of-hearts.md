@@ -7,8 +7,8 @@ permalink: /events/2024/02/24/troupe-festival-of-hearts/
 redirect_from:
   - /adventures/2024/02/24/troupe-festival-of-hearts/
   - /adventure/2024/02/24/troupe-festival-of-hearts/
-thumbnail: thumbnails/troupe-foh-lovers-garden.png
-header: thumbnails/troupe-foh-2024-header.png
+thumbnail: thumbnails/troupe-foh-lovers-garden.webp
+header: thumbnails/troupe-foh-2024-header.webp
 ---
 
 The Suomi Troupe hosted some amazing events in February, for their annual Festival of Hearts!

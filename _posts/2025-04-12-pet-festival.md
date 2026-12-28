@@ -7,8 +7,8 @@ permalink: /events/2025/04/12/pet-festival/
 redirect_from:
   - /adventures/2025/04/12/pet-festival/
   - /adventure/2025/04/12/pet-festival/
-thumbnail: thumbnails/pet-festival-thumbnail.png
-header: thumbnails/pet-festival-header.png
+thumbnail: thumbnails/pet-festival-thumbnail.webp
+header: thumbnails/pet-festival-header.webp
 ---
 
 

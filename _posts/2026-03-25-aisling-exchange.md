@@ -7,8 +7,8 @@ permalink: /news/2026/03/25/aisling-exchange/
 redirect_from:
   - /adventures/2026/03/25/aisling-exchange/
   - /adventure/2026/03/25/aisling-exchange/
-thumbnail: thumbnails/aisling-exchange.png
-header: thumbnails/aisling-exchange-header.png
+thumbnail: thumbnails/aisling-exchange.webp
+header: thumbnails/aisling-exchange-header.webp
 ---
 
 Lancelot has been releasing a ton of amazing features on his new site: [https://aislingexchange.com](https://aislingexchange.com)

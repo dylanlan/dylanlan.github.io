@@ -7,8 +7,8 @@ permalink: /news/2024/04/26/unora-beta-release/
 redirect_from:
   - /adventures/2024/04/26/unora-beta-release/
   - /adventure/2024/04/26/unora-beta-release/
-thumbnail: unora/logo.png
-header: unora/header.png
+thumbnail: unora/logo.webp
+header: unora/header.webp
 ---
 
 Unora has launched its open Beta! It's a private server of Darkages with various tweaked / added mechanics and Quality of Life improvements!
@@ -56,7 +56,7 @@ Here are some screenshots of my initial adventures in Unora!
 
 There were a bunch of Mileth Crypt hunting parties happening!
 
-![Crypt Parties]({{ site.img_url }}/adventures/unora/release/crypt-party.png){: width="100%" }
+![Crypt Parties]({{ site.img_url }}/adventures/unora/release/crypt-party.webp){: width="100%" }
 
 We managed to vanquish a terror of the crypt!
 
@@ -64,7 +64,7 @@ We managed to vanquish a terror of the crypt!
 
 You get a horse mount early on, which helps you travel faster!
 
-![Mount]({{ site.img_url }}/adventures/unora/release/mount.png){: width="100%" }
+![Mount]({{ site.img_url }}/adventures/unora/release/mount.webp){: width="100%" }
 
 Deaths get announced to everyone online! RIP Viv, the first death of the open beta ;.;
 
@@ -72,19 +72,19 @@ Deaths get announced to everyone online! RIP Viv, the first death of the open be
 
 We played a custom arena mode called "Hidden Havoc", which involved trying to dodge both hidden Aislings and the spreading lava
 
-![Hidden Havoc]({{ site.img_url }}/adventures/unora/release/hidden-havoc.png){: width="100%" }
+![Hidden Havoc]({{ site.img_url }}/adventures/unora/release/hidden-havoc.webp){: width="100%" }
 
 There are expansive "Wilderness" areas which allow you to walk directly between towns. They're often littered with various enemies, such as this giant Cow!
 
-![Cow]({{ site.img_url }}/adventures/unora/release/cow.png){: width="100%" }
+![Cow]({{ site.img_url }}/adventures/unora/release/cow.webp){: width="100%" }
 
 Or this giant Ram!
 
-![Ram]({{ site.img_url }}/adventures/unora/release/ram.png){: width="100%" }
+![Ram]({{ site.img_url }}/adventures/unora/release/ram.webp){: width="100%" }
 
 One of the many amazing Quality of Life improvements is that fishing is no longer a painful manual activity! Simple equip a fishing pole, have some bait in your inventory, and your Aisling will slowly fish over time, even if you're away from your keyboard! Fishing can help gain experience, as well as an ever-increasing legend mark!
 
-![Fishing]({{ site.img_url }}/adventures/unora/release/fishing.png){: width="100%" }
+![Fishing]({{ site.img_url }}/adventures/unora/release/fishing.webp){: width="100%" }
 
 These screenshots only scratch the surface of the game! Many more adventures await!
 

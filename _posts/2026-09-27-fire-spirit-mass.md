@@ -7,8 +7,8 @@ permalink: /religion/2026/09/27/fire-spirit-mass/
 redirect_from:
   - /adventures/2026/09/27/fire-spirit-mass/
   - /adventure/2026/09/27/fire-spirit-mass/
-thumbnail: thumbnails/fire-spirit-mass-thumbnail.png
-header: thumbnails/fire-spirit-mass-header.png
+thumbnail: thumbnails/fire-spirit-mass-thumbnail.webp
+header: thumbnails/fire-spirit-mass-header.webp
 ---
 
 A group of eleven fiery Aislings gathered just outside Hwarone to complete a rare Fire Reverence 5 Mass ceremony - something that hasn't been accomplished in many years!

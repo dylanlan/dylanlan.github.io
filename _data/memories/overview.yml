@@ -3,37 +3,37 @@
   directory: gallery/2025
   url: '2025'
   preview:
-    thumbnail: 2025-thumbnail.png
+    thumbnail: 2025-thumbnail.webp
 
 -
   title: Best of 2024
   directory: gallery/2024
   url: '2024'
   preview:
-    thumbnail: 2024-thumbnail.png
+    thumbnail: 2024-thumbnail.webp
 
 -
   title: NaLyd Skulling
   directory: gallery/nalyd-skulling
   url: nalyd-skulling
   preview:
-    thumbnail: 1.png
+    thumbnail: 1.webp
 -
   title: Stone Client
   directory: gallery/stone-client
   url: stone-client
   preview:
-    thumbnail: 1.png
+    thumbnail: 1.webp
 -
   title: Old Temuair Events
   directory: gallery/temuair-events
   url: temuair-events
   preview:
-    thumbnail: 1.png
+    thumbnail: 1.webp
 
 -
   title: Canals
   directory: gallery/canals
   url: canals
   preview:
-    thumbnail: solo-mass-thumbnail.png
+    thumbnail: solo-mass-thumbnail.webp

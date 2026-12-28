@@ -81,8 +81,8 @@ title: Example Festival
 date: 2027-01-15
 categories: [events, adventures]
 permalink: /events/2027/01/15/example-festival/
-thumbnail: thumbnails/example-festival-thumbnail.png
-header: thumbnails/example-festival-header.png
+thumbnail: thumbnails/example-festival-thumbnail.webp
+header: thumbnails/example-festival-header.webp
 ---
 ```
 

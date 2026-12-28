@@ -39,7 +39,7 @@ KNOWN_BROKEN = {
 }
 # not uploaded to the bucket yet; take a name out once it is
 KNOWN_MISSING = {
-    "dylanlan-projects/ninja-site/legend-marks/%s.png" % name
+    "dylanlan-projects/ninja-site/legend-marks/%s.webp" % name
     for name in (
         # "-disreputable",
     )

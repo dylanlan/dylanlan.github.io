@@ -7,8 +7,8 @@ permalink: /events/2024/06/07/fire-festival/
 redirect_from:
   - /adventures/2024/06/07/fire-festival/
   - /adventure/2024/06/07/fire-festival/
-thumbnail: thumbnails/fire-festival-thumbnail.png
-header: thumbnails/fire-festival-header.png
+thumbnail: thumbnails/fire-festival-thumbnail.webp
+header: thumbnails/fire-festival-header.webp
 ---
 
 The Fire Nation guild hosted a weekend of fun Fire Festival events!
@@ -18,13 +18,13 @@ The Fire Nation guild hosted a weekend of fun Fire Festival events!
 
 A 3-part story related to the Fire Festival celebration.
 
-![Flames of Renewal]({{ site.img_url }}/adventures/fire-festival/flames-of-renewal-1.png){: width="100%" }
+![Flames of Renewal]({{ site.img_url }}/adventures/fire-festival/flames-of-renewal-1.webp){: width="100%" }
 
 # Fire Fashion
 
 A fashion contest where participants wore their hottest outfits for a panel of judges.
 
-![Fire Fashion]({{ site.img_url }}/adventures/fire-festival/fire-fashion.png){: width="100%" }
+![Fire Fashion]({{ site.img_url }}/adventures/fire-festival/fire-fashion.webp){: width="100%" }
 
 Winners:
 1. Phoenyx

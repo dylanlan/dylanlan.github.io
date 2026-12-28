@@ -3,8 +3,8 @@ layout: post
 title: Tavaly Quest Part 2
 date: 2026-12-18
 categories: [guides, news]
-thumbnail: thumbnails/tavaly-quest-part-2-thumbnail.png
-header: thumbnails/tavaly-quest-part-2-header.png
+thumbnail: thumbnails/tavaly-quest-part-2-thumbnail.webp
+header: thumbnails/tavaly-quest-part-2-header.webp
 permalink: /tav2
 ---
 
@@ -14,7 +14,7 @@ A highly anticipated continuation of the Tavaly Quest was finally released on De
 
 The first part of the Tavaly questline was released on May 16, 2025, with an estimated timeline of Part 2 being released "in approximately 3 weeks".
 
-![part 2 teaser]({{ site.img_url }}/adventures/tav2/part2-teaser.png)
+![part 2 teaser]({{ site.img_url }}/adventures/tav2/part2-teaser.webp)
 
 The release got a bit delayed from the [Bindo viral video](https://www.youtube.com/watch?v=FIFty-O4rOE) and influx of new and returning players, but 83 weeks later and Part 2 is finally here!
 
@@ -25,15 +25,15 @@ After completing Part 1 of the questline ([guide](https://vorlof.com/quests/tava
 
 Part 2 takes place in the Tavaly Ruins cave located at (86,19) in Tavaly Village.
 
-![entrance]({{ site.img_url }}/adventures/tav2/ruins-entrance.png)
+![entrance]({{ site.img_url }}/adventures/tav2/ruins-entrance.webp)
 
 If it says "You hesitate at the edge of the cavern" when you try to enter the ruins, it means you still need the "Investigated the Sacred Ritual" legend mark.
 
-![missing part 1]({{ site.img_url }}/adventures/tav2/missing-part-1.png)
+![missing part 1]({{ site.img_url }}/adventures/tav2/missing-part-1.webp)
 
 The Ruins are 15 separate maps of 25x25 size. They only have a single entrance/exit in each room, either going right or down.
 
-![ruins]({{ site.img_url }}/adventures/tav2/ruins-room.png)
+![ruins]({{ site.img_url }}/adventures/tav2/ruins-room.webp)
 
 # Tavaly Part 2
 
@@ -49,24 +49,24 @@ All monsters have Wind defense, so it's recommended to use Fire/Metal/Dark attac
 
 #### Forest Guardian
 
-![guardian]({{ site.img_url }}/adventures/tav2/forest-guardian.png)
+![guardian]({{ site.img_url }}/adventures/tav2/forest-guardian.webp)
 
 #### Forest Barbarian
 
-![barbarian]({{ site.img_url }}/adventures/tav2/forest-barbarian.png)
+![barbarian]({{ site.img_url }}/adventures/tav2/forest-barbarian.webp)
 
 #### Forest Warrior
 
-![warrior]({{ site.img_url }}/adventures/tav2/forest-warrior.png)
+![warrior]({{ site.img_url }}/adventures/tav2/forest-warrior.webp)
 
 
 #### Tavaly Bat
 
-![bat]({{ site.img_url }}/adventures/tav2/tavaly-bat.png)
+![bat]({{ site.img_url }}/adventures/tav2/tavaly-bat.webp)
 
 #### Tavaly Wolf
 
-![wolf]({{ site.img_url }}/adventures/tav2/tavaly-wolf.png)
+![wolf]({{ site.img_url }}/adventures/tav2/tavaly-wolf.webp)
 
 The wolves are likely to be the bottleneck for the kill counts, since they despawn when no Aislings are within their vision. You can just camp out in one room and then 1 to 3 wolves will spawn every few minutes.
 
@@ -78,17 +78,17 @@ Return to Theodora in Tavaly Main Hall and say "Sacred Ritual" after you've kill
 
 If Theodora says "This is unbelievable!" then click through the prompts and she'll say "please lead your group to stop the Dark Ritual and save Tavaly!", and you'll be ready to fight the bosses!
 
-![kill success]({{ site.img_url }}/adventures/tav2/kill-counts-done.png)
+![kill success]({{ site.img_url }}/adventures/tav2/kill-counts-done.webp)
 
 
 ### Not Enough Kills
 If instead you see a message like:
 
-![kills missing]({{ site.img_url }}/adventures/tav2/not-enough-kills-1.png)
+![kills missing]({{ site.img_url }}/adventures/tav2/not-enough-kills-1.webp)
 
 or
 
-![kills missing]({{ site.img_url }}/adventures/tav2/not-enough-kills-2.png)
+![kills missing]({{ site.img_url }}/adventures/tav2/not-enough-kills-2.webp)
 
 then you still need to kill more monsters.
 
@@ -106,7 +106,7 @@ Walk to Tavaly Ruins 14 by going:
 
 Enter the portal at the middle of Ruins 14 to teleport to Ruins 15. Note that the first boss is NOT hostile upon sight, so you can still prepare for battle after entering.
 
-![portal]({{ site.img_url }}/adventures/tav2/boss-portal.png)
+![portal]({{ site.img_url }}/adventures/tav2/boss-portal.webp)
 
 You'll need to kill 4 different bosses in sequence. The final boss will give you a Tavaly Chest which can contain one of a few items.
 
@@ -122,25 +122,25 @@ It's recommended to use your strongest curse and fas on each boss, such as Demon
 
 This boss looks just like a regular Tavaly Warrior. It has Dark Defense though, so you'll want to use light based attacks.
 
-![warrior]({{ site.img_url }}/adventures/tav2/forest-warrior.png)
+![warrior]({{ site.img_url }}/adventures/tav2/forest-warrior.webp)
 
 ### Forest Barbarian Commander
 
 This boss looks just like a regular Tavaly Rogue. It has Dark Defense, so use Light based attacks
 
-![barbarian]({{ site.img_url }}/adventures/tav2/forest-barbarian.png)
+![barbarian]({{ site.img_url }}/adventures/tav2/forest-barbarian.webp)
 
 ### Forest Great Guardian
 
 This boss looks just like a regular Tavaly Wizard. It has Wind Defense, so Fire attacks like Torch will deal significant damage. This boss tends to run away from you if you get too close, so try to avoid running it next to a wall since that can prevent the final boss from spawning.
 
-![guardian]({{ site.img_url }}/adventures/tav2/forest-guardian.png)
+![guardian]({{ site.img_url }}/adventures/tav2/forest-guardian.webp)
 
 ### Tavaly Beast
 
 This boss looks very similar in appearance to the Muisir Beast. It has Dark Defense, so Demon Seal + Ard Fas + Star Arrow will deal decent damage to it. Or a high MP MSPG while wearing a light necklace, or bashers wearing light necklaces.
 
-![beast]({{ site.img_url }}/adventures/tav2/tavaly-beast.png)
+![beast]({{ site.img_url }}/adventures/tav2/tavaly-beast.webp)
 
 After defeating the Tavaly Beast, your group will be ported outside the entrance of Tavaly Ruins.
 
@@ -150,11 +150,11 @@ The Tavaly Beast has a 100% chance to drop a Tavaly Chest, which can contain one
 
 Make sure to select "New Tavaly Item", and NOT Exp/Ap or Gold.
 
-![chest]({{ site.img_url }}/adventures/tav2/tavaly-chest.png)
+![chest]({{ site.img_url }}/adventures/tav2/tavaly-chest.webp)
 
 ### Sacred Gauntlet
 
-![gauntlet]({{ site.img_url }}/adventures/tav2/sacred-gauntlets.png)
+![gauntlet]({{ site.img_url }}/adventures/tav2/sacred-gauntlets.webp)
 
 Stats: -11 AC, +4.25k hp/mp, +6str/int, +7wis/con/dex, +10% MR, 40 Hit, 40 Dam
 
@@ -164,13 +164,13 @@ The Sacred Gauntlet is currently the best gauntlet for either AC or Int, with -1
 
 
 
-![wind]({{ site.img_url }}/adventures/tav2/sacred-wind-elemental-belt.png)
+![wind]({{ site.img_url }}/adventures/tav2/sacred-wind-elemental-belt.webp)
 
-![fire]({{ site.img_url }}/adventures/tav2/sacred-fire-elemental-belt.png)
+![fire]({{ site.img_url }}/adventures/tav2/sacred-fire-elemental-belt.webp)
 
-![water]({{ site.img_url }}/adventures/tav2/sacred-water-elemental-belt.png)
+![water]({{ site.img_url }}/adventures/tav2/sacred-water-elemental-belt.webp)
 
-![earth]({{ site.img_url }}/adventures/tav2/sacred-earth-elemental-belt.png)
+![earth]({{ site.img_url }}/adventures/tav2/sacred-earth-elemental-belt.webp)
 
 Stats: -7 AC, +2k hp, +1.5k mp, +4str/int, +2 con, +20% MR, 0 Hit, 15 Dam
 
@@ -184,13 +184,13 @@ The Tavaly Chest can also drop a Tavaly Belt Upgrade Plan.
 
 It's currently unknown how to use it, but there is speculation that it might be used to upgrade the Elemental Belts into a new Dark Belt.
 
-![upgrade plan]({{ site.img_url }}/adventures/tav2/tavaly-belt-upgrade-plan.png)
+![upgrade plan]({{ site.img_url }}/adventures/tav2/tavaly-belt-upgrade-plan.webp)
 
 ### Legend Marks
 
 Return to Theodora and say "Sacred Ritual"
 
-![legend marks]({{ site.img_url }}/adventures/tav2/legend-marks.png)
+![legend marks]({{ site.img_url }}/adventures/tav2/legend-marks.webp)
 
 ### Repeating
 
@@ -198,15 +198,15 @@ Repeating the boss fights currently seems bugged, unfortunately. Even after kill
 
 Saying "Sacred Ritual" to Theodora:
 
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-1.png)
+![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-1.webp)
 
 Saying "Tavaly Hero" to Theodora:
 
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-2.png)
+![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-2.webp)
 
 Trying to re-enter boss portal:
 
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-3.png)
+![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-3.webp)
 
 Hopefully Kru will fix this soon!
 

@@ -7,8 +7,8 @@ permalink: /religion/2025/07/04/sradgar-deoch-mass/
 redirect_from:
   - /adventures/2025/07/04/sradgar-deoch-mass/
   - /adventure/2025/07/04/sradgar-deoch-mass/
-thumbnail: thumbnails/sradgar-mass-thumbnail.png
-header: thumbnails/sradgar-mass-header.png
+thumbnail: thumbnails/sradgar-mass-thumbnail.webp
+header: thumbnails/sradgar-mass-header.webp
 ---
 
 Fiery Deoch Priest SradGar hosted his first Mass sermon about the influx of New Sparks we've seen, and about Deoch's alliance with Glioca.

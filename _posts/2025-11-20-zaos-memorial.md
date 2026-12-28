@@ -7,8 +7,8 @@ permalink: /events/2025/11/20/zaos-memorial/
 redirect_from:
   - /adventures/2025/11/20/zaos-memorial/
   - /adventure/2025/11/20/zaos-memorial/
-thumbnail: thumbnails/zaos-memorial-thumbnail.png
-header: thumbnails/zaos-memorial-header.png
+thumbnail: thumbnails/zaos-memorial-thumbnail.webp
+header: thumbnails/zaos-memorial-header.webp
 ---
 
 Temuair was shocked and saddened to hear about the sudden passing of Zaos. We'll sorely miss his hilarious antics, comments, and desire to stab all bots. Phever and Brinx organized a memorial at Loures Castle, and Zaos's brother Domou was able to attend.
@@ -17,7 +17,7 @@ His family has set up a gofundme if you're wishing to donate: <a href="https://g
 
 Rest in peace, Zaos <3
 
-![zaos]({{ site.img_url }}/misc/zaos.png)
+![zaos]({{ site.img_url }}/misc/zaos.webp)
 
 Here's a recording of the memorial:
 

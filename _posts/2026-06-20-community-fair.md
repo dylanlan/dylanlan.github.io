@@ -7,8 +7,8 @@ permalink: /events/2026/06/20/community-fair/
 redirect_from:
   - /adventures/2026/06/20/community-fair/
   - /adventure/2026/06/20/community-fair/
-thumbnail: thumbnails/community-fair-thumbnail.png
-header: thumbnails/community-fair-header.png
+thumbnail: thumbnails/community-fair-thumbnail.webp
+header: thumbnails/community-fair-header.webp
 ---
 
 Solei, Dram, and an army of volunteers hosted an epic Community Fair day!

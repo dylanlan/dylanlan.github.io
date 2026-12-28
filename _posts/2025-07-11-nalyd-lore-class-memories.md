@@ -7,8 +7,8 @@ permalink: /college/2025/07/11/nalyd-lore-class-memories/
 redirect_from:
   - /adventures/2025/07/11/nalyd-lore-class-memories/
   - /adventure/2025/07/11/nalyd-lore-class-memories/
-thumbnail: thumbnails/nalyd-first-class-thumbnail.png
-header: thumbnails/nalyd-first-class-header.png
+thumbnail: thumbnails/nalyd-first-class-thumbnail.webp
+header: thumbnails/nalyd-first-class-header.webp
 ---
 
 New teacher NaLyd hosts his first Mileth College Class as an introduction to in-game screenshots.

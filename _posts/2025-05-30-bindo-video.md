@@ -7,8 +7,8 @@ permalink: /news/2025/05/30/bindo-video/
 redirect_from:
   - /adventures/2025/05/30/bindo-video/
   - /adventure/2025/05/30/bindo-video/
-thumbnail: thumbnails/bindo-video-thumbnail.png
-header: thumbnails/bindo-video-header.png
+thumbnail: thumbnails/bindo-video-thumbnail.webp
+header: thumbnails/bindo-video-header.webp
 ---
 
 A curious Aisling named Bindo adventured across Temuair for awhile, and recorded his experiences! The story that this single Aisling told has reached over a million people worldwide on Youtube within a week, and has single-handedly revitalized interested in the game of Dark Ages. We were seeing ~60 players online in the weeks before Bindo's video, and within just a single week the online player count has reached over 500.

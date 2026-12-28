@@ -6,7 +6,7 @@ async function loadAislingLegends() {
         const li = document.createElement('li');
         const link = document.createElement('a');
         const lowercase = name.toLowerCase();
-        link.href = `${document.getElementById('name-list').dataset.images}/${lowercase}-${year}.png`;
+        link.href = `${document.getElementById('name-list').dataset.images}/${lowercase}-${year}.webp`;
         link.textContent = name;
         link.title = `${name} - ${year}`;
         li.appendChild(link);
