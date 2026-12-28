@@ -27,4 +27,3 @@ Old TODO:
 - More item bank records (silk boots)
 - Fill out memories pictures more, and descriptions?
 - Fill out descriptions of old adventure posts
-- Link blog posts together more?

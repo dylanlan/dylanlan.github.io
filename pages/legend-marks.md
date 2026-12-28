@@ -27,6 +27,31 @@ Here is a fun collection of most types of legend marks in-game!
 
   /* phones: smaller, tighter names leave more room for the marks */
   @media (max-width: 600px) {
+    /* and so does less space around the card holding the table */
+    .main-container .container,
+    .main-container .col-10 {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+
+    .main-container .row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .main-container .card {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding: 8px !important;
+    }
+
+    .main-container .card-body {
+      padding: 0;
+    }
+
     #legendMarkTable tr > :first-child {
       padding-left: 2px;
       padding-right: 4px;
