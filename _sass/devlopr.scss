@@ -380,6 +380,44 @@ header {
     }
 }
 
+// phones: the nested cards' margins and padding leave the pictures tiny
+@media (max-width: 600px) {
+    .memories-container {
+        padding: 0 !important;
+
+        // rows pull outwards by the padding removed above
+        .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .col-10 {
+            width: 100%;
+            margin: 10px 0 !important;
+            padding: 0 4px;
+        }
+
+        .card {
+            margin: 0 0 8px !important;
+            padding: 8px !important;
+        }
+
+        .memories-overview,
+        [id^="memoriesAlbum"] {
+            width: 100%;
+            padding: 0;
+        }
+
+        .col-lg-12 {
+            padding: 0;
+        }
+
+        .img-thumbnail {
+            margin: 0 !important;
+        }
+    }
+}
+
 #lg-zoom-in, #lg-zoom-out, #lg-share, #lg-actual-size {
     display: none !important;
 }
@@ -581,6 +619,27 @@ header {
     width: 45%;
     height: auto;
     margin: 20px auto !important;
+}
+
+// phones: the list's indent and the card's margins and padding leave the text narrow
+@media (max-width: 600px) {
+    .blog-post-list {
+        margin-left: 0;
+        padding: 0;
+
+        .blog-post {
+            margin: 10px 0 !important;
+            padding: 12px !important;
+        }
+
+        .card-body {
+            padding: 12px 4px 4px;
+        }
+    }
+
+    .blog-post-column {
+        padding: 0 12px;
+    }
 }
 
 .blog-post-thumbnail {
