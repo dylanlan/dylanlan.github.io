@@ -47,7 +47,7 @@ bundle install
 
 | Path | Contents |
 |---|---|
-| `_posts/` | Blog posts ("Adventure Log") |
+| `_posts/` | Blog posts |
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
 | `_layouts/`, `_includes/` | Templates |

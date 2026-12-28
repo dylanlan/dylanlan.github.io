@@ -12,7 +12,7 @@ img_url: "https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanla
 urls:
     - text: About
       url: /about
-    - text: Adventures
+    - text: Posts
       url: /blog
     - text: Links
       url: /links

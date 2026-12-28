@@ -571,6 +571,14 @@ header {
     margin: 20px auto !important;
 }
 
+.blog-post-thumbnail {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 20px auto 0;
+}
+
 .blog-post:hover {
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 }
