@@ -16,7 +16,7 @@ permalink: /aisling-legends/
 Here's a collection of various Aisling profiles and legend marks over the years!
 
 <div class="year-scroll">
-    <ul id="name-list"></ul>
+    <ul id="name-list" data-images="{{ site.img_url }}/aisling-legends"></ul>
 </div>
 
 <script src="/assets/js/aisling-legends.js" ></script>

@@ -153,6 +153,7 @@ jekyll_admin:
 exclude:
   # Project files that should not be published
   - AGENTS.md
+  - scripts
   - README.md
   - TODO.md
   - CONTRIBUTING.md

@@ -47,6 +47,7 @@ bundle install
 
 | Path | Contents |
 |---|---|
+| `scripts/upload_images.py` | Owner's tool: makes WebP copies of images and uploads them to S3. It writes to the live bucket, so test with `--dry-run` or `--no-upload` |
 | `_posts/` | Blog posts |
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
