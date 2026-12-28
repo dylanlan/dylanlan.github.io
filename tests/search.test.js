@@ -32,7 +32,9 @@ async function openSearch(t, { pages = PAGES, status = 200 } = {}) {
   };
   window.HTMLElement.prototype.scrollIntoView = () => {};
   window.eval(SCRIPT);
-  if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve));
+  /* the script sets the box up on DOMContentLoaded, which has not fired yet even once
+     readyState is 'interactive', so wait for the load event that follows it */
+  if (document.readyState !== 'complete') await new Promise(resolve => window.addEventListener('load', resolve));
   t.after(() => window.close());
 
   page.input = document.querySelector('#site-search input');
