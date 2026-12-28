@@ -14,6 +14,27 @@ Here is a fun collection of most types of legend marks in-game!
 <link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 
 
+<style>
+  /* the names' column is only as wide as they need, leaving the rest to the marks */
+  #legendMarkTable tr > :first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .legend-marks-scroll {
+    overflow-x: auto;
+  }
+
+  /* phones: smaller, tighter names leave more room for the marks */
+  @media (max-width: 600px) {
+    #legendMarkTable tr > :first-child {
+      padding-left: 2px;
+      padding-right: 4px;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
 <table id="legendMarkTable" class="display" style="width:100%">
   <thead>
     <tr>
@@ -39,7 +60,8 @@ Here is a fun collection of most types of legend marks in-game!
 <script>
   new DataTable('#legendMarkTable', {
     pageLength: 50,
-    scrollX: true,
+    /* leave the column widths to the style above */
+    autoWidth: false,
     language: { lengthMenu: 'Show _MENU_ entries' },
     /* no starting sort: show the marks in the order of the data file */
     order: [],
@@ -50,4 +72,11 @@ Here is a fun collection of most types of legend marks in-game!
       { targets: 1, visible: false },
     ],
   });
+
+  /* let the table scroll sideways by itself, without the search box and page buttons */
+  const table = document.getElementById('legendMarkTable');
+  const scroller = document.createElement('div');
+  scroller.className = 'legend-marks-scroll';
+  table.replaceWith(scroller);
+  scroller.append(table);
 </script>
