@@ -210,10 +210,10 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
 #lmc-dialog-buttons { justify-content: flex-end; }
 
 /* Planning mode or Aisling mode */
-#lmc-mode { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; padding: 8px 12px; border: 1px solid; border-left-width: 6px; border-radius: 4px; color: var(--main-text-color); }
+#lmc-mode { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; padding: 8px 12px; border: 1px solid; border-left-width: 6px; border-radius: 4px; color: var(--main-text-color); }
 #lmc-mode.planning { border-color: var(--lmc-other); background: rgba(160, 106, 216, 0.14); }
 #lmc-mode.aisling { border-color: var(--lmc-acquired); background: rgba(63, 181, 107, 0.14); }
-#lmc-mode .lmc-grow { flex-basis: 0; overflow-wrap: anywhere; }
+#lmc-mode .lmc-grow { flex-basis: 6em; min-width: 0; overflow-wrap: anywhere; }
 #lmc-mode .lmc-btn { flex: none; }
 #lmc-back[hidden] { display: none; }
 

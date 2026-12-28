@@ -3,7 +3,8 @@
     flex: 0 1 auto;
     flex-wrap: nowrap !important;
     align-items: center;
-    margin-left: auto;
+    // !important as the theme indents every list that way
+    margin-left: auto !important;
     min-width: 0;
 
     .site-search-nav__search {
@@ -35,7 +36,7 @@
     width: 420px;
     max-height: 70vh;
     overflow-y: auto;
-    margin: 0;
+    margin: 0 !important;
     padding: 0;
     list-style: none;
     text-align: left;
@@ -121,8 +122,14 @@
         padding-left: 8px;
         padding-right: 8px;
 
+        // takes whatever room is left, so it never pushes anything onto a second row
         .navbar-brand {
-            margin-right: 4px;
+            flex: 1 1 0;
+            min-width: 0;
+            margin: 0 4px;
+            overflow: hidden;
+            text-align: center;
+            text-overflow: ellipsis;
         }
     }
 
@@ -155,6 +162,24 @@
             &::placeholder {
                 color: var(--light-text-color);
             }
+        }
+    }
+}
+
+/* very narrow phones: smaller controls, so that the site's name still fits */
+@media (max-width: 359.98px) {
+    #topNav {
+        .navbar-toggler {
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .navbar-brand {
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle {
+            zoom: 0.85;
         }
     }
 }
