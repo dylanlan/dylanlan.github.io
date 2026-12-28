@@ -1,8 +1,15 @@
 New TODO:
 
 Legend Mark Checklist ideas. The page is `pages/legend-mark-checklist.md`, with
-`assets/js/legend-mark-checklist-v2.js`, `assets/js/legend-mark-matcher.js`,
-`assets/css/legend-mark-checklist-v2.css` and data in `assets/csv/all-mark-data.csv`.
+`assets/css/legend-mark-checklist-v2.css`, data in `assets/csv/all-mark-data.csv` and,
+in `assets/js/`, loaded in this order:
+
+- `legend-mark-matcher.js`: matches the API's legend text to CSV marks.
+- `legend-mark-rules.js`: class detection, subclassing and which marks can still be got.
+- `legend-mark-storage.js`: `localStorage` and the backup format.
+- `legend-mark-view.js`: draws the summary, filters, list and mark cards.
+- `legend-mark-checklist-v2.js`: page state, loading Aislings and what the controls do.
+
 Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
 The legacy checklist stays as it is unless item 10 is picked.
@@ -15,13 +22,14 @@ The legacy checklist stays as it is unless item 10 is picked.
    one collapsed "Saved data" section.
 4. Trim the Status filter (done): it has eight buttons. Put "Everything" and "Unavailable" behind "More".
 5. Shorten the intro (done): after a first visit, collapse the two paragraphs into "How this works".
-6. Split the script: separate files for rules, rendering and saved data. It must still work as
+6. Split the script (done): separate files for rules, rendering and saved data. It must still work as
    plain script tags, since GitHub Pages does no bundling.
-7. Add tests: Node tests for class detection, subclass rules and legend matching
-   (`legend-mark-matcher.js` already exports for Node), run in `.github/workflows/check-site.yml`.
+7. Add tests: Node tests for class detection, subclass rules and legend matching, run in
+   `.github/workflows/check-site.yml`. The matcher, rules and storage files already export for
+   Node; `indexMarks(rows)` and `analyze(data)` in the rules file need no page.
 8. Check the CSV automatically in that workflow: duplicate marks, unknown classes, broken links,
    and script rules that name marks missing from the CSV.
-9. Move rules into the CSV: level-locked marks are listed by name in the script, so renaming one
+9. Move rules into the CSV: level-locked marks are listed by name in `legend-mark-rules.js`, so renaming one
    in the CSV silently breaks its rule.
 10. Retire the legacy checklist (`assets/js/legend-mark-checklist.js` and its page), if it's no
     longer needed.

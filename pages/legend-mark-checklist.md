@@ -172,4 +172,7 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   <div id="lmc-tip" role="tooltip"></div>
 </div>
 <script src="/assets/js/legend-mark-matcher.js"></script>
+<script src="/assets/js/legend-mark-rules.js"></script>
+<script src="/assets/js/legend-mark-storage.js"></script>
+<script src="/assets/js/legend-mark-view.js"></script>
 <script src="/assets/js/legend-mark-checklist-v2.js"></script>
