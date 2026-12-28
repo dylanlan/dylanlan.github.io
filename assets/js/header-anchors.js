@@ -5,7 +5,7 @@
 (function () {
     // Headers that aren't sections of a page: blog listing cards, the profile
     // card, post subtitles and headers that are already inside a link.
-    var SKIP = '.blog-post, #profile-card, .post-meta, .visually-hidden, a';
+    var SKIP = '.blog-post, .category-post, #profile-card, .post-meta, .visually-hidden, a';
 
     function headerText(header) {
         var copy = header.cloneNode(true);

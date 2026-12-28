@@ -4,11 +4,23 @@ layout: page
 
 <h1 class="h5">Posts by Category : {{ page.title }}</h1>
 
-<ul>
+<ul class="category-list">
   {% for post in site.categories[page.category] %}
-  <li class="category-posts">
-    <span>{{ post.date | date_to_string }}</span> &nbsp;
-    <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+  <li class="category-post">
+    {% if post.thumbnail %}
+    <img class="category-post-thumbnail" src="{{ site.img_url }}/{{ post.thumbnail }}" alt="">
+    {% endif %}
+    <div class="category-post-text">
+      {% comment %} stretched-link makes the whole card open the post {% endcomment %}
+      <h2 class="category-post-title"><a href="{{ site.baseurl }}{{ post.url }}" class="stretched-link">{{ post.title }}</a></h2>
+      <div class="article-date">{{ post.date | date: "%b %-d, %Y" }}</div>
+      {% comment %} The post's summary, else the start of it {% endcomment %}
+      {% assign preview = post.summary %}
+      {% unless preview %}
+        {% assign preview = post.excerpt | strip_html | normalize_whitespace | strip | truncatewords: 30 %}
+      {% endunless %}
+      <p class="category-post-preview text-break">{{ preview }}</p>
+    </div>
   </li>
   {% endfor %}
 </ul>
@@ -17,14 +29,14 @@ layout: page
 
 <ul>
   <li class="tag-head">
-    <a href="{{ site.baseurl }}/posts/categories/">all</a>
+    <a href="{{ site.baseurl }}/posts/categories/">all</a> ({{ site.posts | size }})
   </li>
   {% assign sorted_categories = site.categories | sort %}
   {% for item in sorted_categories %}
   {% assign name = item | first %}
   {% if name != page.category %}
   <li class="tag-head">
-    <a href="{{ site.baseurl }}/posts/categories/{{ name | slugify }}/">{{ name }}</a>
+    <a href="{{ site.baseurl }}/posts/categories/{{ name | slugify }}/">{{ name }}</a> ({{ item[1] | size }})
   </li>
   {% endif %}
   {% endfor %}
