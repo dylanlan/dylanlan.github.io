@@ -53,6 +53,55 @@
         }, 1500);
     }
 
+    var stopHolding = function () {};
+
+    /*
+     * Scrolls to part of the page and keeps it there while the pictures above load.
+     * They have no height until then, so each one pushes everything below it down.
+     */
+    function jumpTo(target) {
+        stopHolding();
+        var waiting = Array.prototype.filter.call(document.images, function (image) {
+            return !image.complete &&
+                (image.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+        });
+        target.scrollIntoView();
+        if (!waiting.length) return;
+
+        /* the reader scrolling or clicking takes over */
+        var takeOver = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+        function arrived(event) {
+            var index = waiting.indexOf(event.target);
+            if (index === -1) return;
+            waiting.splice(index, 1);
+            target.scrollIntoView();
+            if (!waiting.length) stopHolding();
+        }
+        stopHolding = function () {
+            document.removeEventListener('load', arrived, true);
+            document.removeEventListener('error', arrived, true);
+            takeOver.forEach(function (type) { window.removeEventListener(type, stopHolding); });
+            waiting = [];
+        };
+        document.addEventListener('load', arrived, true);
+        document.addEventListener('error', arrived, true);
+        takeOver.forEach(function (type) {
+            window.addEventListener(type, stopHolding, { passive: true });
+        });
+        /* fetch them all now, not only the ones which get scrolled past */
+        waiting.forEach(function (image) { image.loading = 'eager'; });
+    }
+
+    /* links to another part of this page: contents lists and the jump menu */
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.button !== 0 ||
+            event.ctrlKey || event.metaKey || event.shiftKey) return;
+        var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        /* after the browser has made its own jump */
+        if (target) setTimeout(function () { jumpTo(target); });
+    });
+
     function addAnchor(header) {
         var text = headerText(header);
         if (!text || header.closest(SKIP)) return;
@@ -72,7 +121,7 @@
             if (event.ctrlKey || event.metaKey || event.shiftKey) return;
             event.preventDefault();
             history.pushState(null, '', link.hash);
-            header.scrollIntoView();
+            jumpTo(header);
             copyText(link.href).then(
                 function () { showStatus(link, 'Copied!'); },
                 function () { showStatus(link, 'Copy failed'); }
@@ -90,7 +139,7 @@
         // to it again now that they do
         if (location.hash) {
             var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-            if (target) target.scrollIntoView();
+            if (target) jumpTo(target);
         }
     }
 
