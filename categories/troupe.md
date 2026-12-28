@@ -2,5 +2,6 @@
 layout: category
 title: troupe
 category: troupe
-permalink: /blog/categories/troupe/
+permalink: /posts/categories/troupe/
+redirect_from: /blog/categories/troupe/
 ---

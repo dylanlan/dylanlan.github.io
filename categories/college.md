@@ -2,5 +2,6 @@
 layout: category
 title: college
 category: college
-permalink: /blog/categories/college/
+permalink: /posts/categories/college/
+redirect_from: /blog/categories/college/
 ---

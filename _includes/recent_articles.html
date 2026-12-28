@@ -4,7 +4,7 @@
       <h1 class="card-title">Recent Posts</h1>
     </div>
     <div id="recent-articles-show-all">
-      <a class="btn btn-lg btn-dark" href="/blog"> View All </a>
+      <a class="btn btn-lg btn-dark" href="/posts"> View All </a>
     </div>
   </div>
   <br />
@@ -31,7 +31,7 @@
             </div>
             <div id="article-alert">
             {% for cat in post.categories limit:1 %}
-             <a href="{{ site.baseurl }}/blog/categories/{{ cat | slugify }}/" class="btn btn-sm btn-dark">{{cat}}</a>
+             <a href="{{ site.baseurl }}/posts/categories/{{ cat | slugify }}/" class="btn btn-sm btn-dark">{{cat}}</a>
             {% endfor %}
             </div>
         </div>

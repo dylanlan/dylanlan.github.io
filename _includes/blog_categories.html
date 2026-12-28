@@ -3,7 +3,7 @@
   {% for item in sorted_categories %}
   {% assign name = item | first %}
   <li class="tag-head">
-    <a href="{{ site.baseurl }}/blog/categories/{{ name | slugify }}/">{{ name }}</a> ({{ item[1] | size }})
+    <a href="{{ site.baseurl }}/posts/categories/{{ name | slugify }}/">{{ name }}</a> ({{ item[1] | size }})
   </li>
   {% endfor %}
 </ul>

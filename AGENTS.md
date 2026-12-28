@@ -113,7 +113,7 @@ linked to. `sitemap: false` separately leaves it out of `sitemap.xml`.
   layout: category
   title: <name>
   category: <name>
-  permalink: /blog/categories/<name>/
+  permalink: /posts/categories/<name>/
   ---
   ```
 
@@ -124,6 +124,8 @@ linked to. `sitemap: false` separately leaves it out of `sitemap.xml`.
 
 - When a post's URL changes, list the old one under `redirect_from:`
   (`jekyll-redirect-from`), and update `_data/urls.yml`.
+- `/blog/...` was renamed to `/posts/...`. Category and author pages use
+  `redirect_from`; the listing pages have stubs in `redirects/`.
 - `adventure` was renamed to `adventures`. Older posts redirect from both
   `/adventure/...` and, if moved to another category, `/adventures/...`. Keep those
   entries.

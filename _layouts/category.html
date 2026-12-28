@@ -17,14 +17,14 @@ layout: page
 
 <ul>
   <li class="tag-head">
-    <a href="{{ site.baseurl }}/blog/categories/">all</a>
+    <a href="{{ site.baseurl }}/posts/categories/">all</a>
   </li>
   {% assign sorted_categories = site.categories | sort %}
   {% for item in sorted_categories %}
   {% assign name = item | first %}
   {% if name != page.category %}
   <li class="tag-head">
-    <a href="{{ site.baseurl }}/blog/categories/{{ name | slugify }}/">{{ name }}</a>
+    <a href="{{ site.baseurl }}/posts/categories/{{ name | slugify }}/">{{ name }}</a>
   </li>
   {% endif %}
   {% endfor %}

@@ -1,6 +1,7 @@
 ---
 layout: page
-permalink: /blog/categories/
+permalink: /posts/categories/
+redirect_from: /blog/categories/
 ---
 
 <h1 class="h3">Categories</h1>

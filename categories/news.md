@@ -2,5 +2,6 @@
 layout: category
 title: news
 category: news
-permalink: /blog/categories/news/
+permalink: /posts/categories/news/
+redirect_from: /blog/categories/news/
 ---

@@ -2,5 +2,6 @@
 layout: category
 title: wedding
 category: wedding
-permalink: /blog/categories/wedding/
+permalink: /posts/categories/wedding/
+redirect_from: /blog/categories/wedding/
 ---

@@ -1,4 +1,5 @@
 ---
+redirect_from: /blog/authors/dylanlan
 name: Dylanlan
 username: dylanlan
 bio: "Hey there! I'm Dylanlan, an archer / ninja. Thanks for checking out my website!"
