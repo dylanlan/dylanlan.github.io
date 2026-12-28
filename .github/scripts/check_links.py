@@ -6,8 +6,10 @@
 Links within the site are looked up among the built files (case-sensitively, as
 GitHub Pages does). Images in the S3 bucket are requested to make sure they
 exist. Links to other websites are not checked, as they fail too often for
-reasons outside this repository.
+reasons outside this repository. The links in the legend mark data, which the
+checklist page adds in the browser, are checked too.
 """
+import csv
 import posixpath
 import re
 import sys
@@ -20,6 +22,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MARK_DATA = "all-mark-data.csv"
 SITE_HOSTS = {"dylanlan.ninja", "www.dylanlan.ninja"}
 # broken in the original copy of the game manual, which we keep as it was
 KNOWN_BROKEN = {
@@ -69,8 +72,20 @@ class Links(HTMLParser):
         self.found.extend(re.findall(r"""url\(\s*["']?([^"')]+)""", css))
 
 
+def csv_links(text):
+    """The links the checklist shows from the mark data: [name](address), or a bare address."""
+    pattern = r"""\]\(((?:https?://|/(?!/))(?:[^\s()]|\([^\s()]*\))+)\)|(https?://[^\s<>"]*[^\s<>"'.,;:!?)\]])"""
+    found = []
+    for row in csv.DictReader(text.splitlines()):
+        for column in ("acquiredFrom", "details"):
+            found.extend(a or b for a, b in re.findall(pattern, row[column] or ""))
+    return found
+
+
 def links_in(path):
     text = path.read_text(encoding="utf-8", errors="replace")
+    if path.name == MARK_DATA:
+        return csv_links(text)
     parser = Links()
     if path.suffix == ".css":
         parser.add_css(text)
@@ -109,9 +124,12 @@ def missing_remotely(url):
 def main():
     site = Path(sys.argv[1] if len(sys.argv) > 1 else "build")
     files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
-    pages = sorted(f for f in files if f.endswith((".html", ".css")))
+    pages = sorted(f for f in files if f.endswith((".html", ".css", MARK_DATA)))
     if "index.html" not in files:
         sys.exit(f"No built site found in '{site}'")
+
+    if not any(p.endswith(MARK_DATA) for p in pages):
+        sys.exit(f"The built site has no {MARK_DATA}")
 
     images = image_host()
     broken = {}  # address -> (reason, pages using it)
@@ -154,7 +172,7 @@ def main():
             if reason:
                 broken[url] = (reason, remote[url])
 
-    print(f"Checked {len(pages)} pages and stylesheets, and {len(remote)} hosted images.")
+    print(f"Checked {len(pages)} pages, stylesheets and data files, and {len(remote)} hosted images.")
     if not broken:
         print("No broken links or missing images.")
         return

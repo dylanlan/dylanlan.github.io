@@ -33,6 +33,9 @@ bundle install
   scripts (Node 24, after `npm install`). The same workflow runs them. The page
   tests run the real page's HTML and script tags in jsdom. Packages are only for
   tests: the site loads its scripts as plain files, with no bundling.
+- After editing `assets/csv/all-mark-data.csv`, run `npm test`: `tests/data.test.js`
+  checks for duplicates and unknown values or classes. Its links are checked against
+  the built site by `check_links.py`, below.
 - `.github/workflows/check-site.yml` builds each push to `main` with GitHub Pages'
   Jekyll and fails on broken internal links or missing images. To run the same
   check locally: `python .github/scripts/check_links.py build` after a build. GitHub Pages is case-sensitive; Windows is not.

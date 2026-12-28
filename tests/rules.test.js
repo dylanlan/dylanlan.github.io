@@ -80,12 +80,6 @@ test('warns about rules naming marks that are not in the data', t => {
   assert.match(text, /no "Master" mark/);
 });
 
-test('the real data has every mark the rules name', t => {
-  const warn = t.mock.method(console, 'warn', () => {});
-  Rules.warnAboutMissingRuleMarks(Rules.indexMarks(realRows()).marks);
-  assert.deepEqual(warn.mock.calls.map(c => c.arguments[0]), []);
-});
-
 test('copies counts each legend of an acquired mark', () => {
   assert.equal(Rules.copies({ status: 'available', legends: [] }), 1);
   assert.equal(Rules.copies({ status: 'acquired', legends: [] }), 1);

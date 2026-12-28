@@ -12,7 +12,6 @@ in `assets/js/`, loaded in this order:
 
 Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
-The legacy checklist stays as it is unless item 10 is picked.
 
 1. "Has a guide" filter (done): show only marks with a link in `acquiredFrom` or `details` (`hasLink` in
    the script), and ideally the ones without, to see which still need a guide.
@@ -26,12 +25,12 @@ The legacy checklist stays as it is unless item 10 is picked.
    plain script tags, since GitHub Pages does no bundling.
 7. Add tests (done): `npm test` runs `tests/` (matching, rules, saved data, the page and the
    search bar), and `.github/workflows/check-site.yml` runs it too.
-8. Check the CSV automatically in that workflow: duplicate marks, unknown classes, broken links,
-   and script rules that name marks missing from the CSV.
+8. Check the CSV automatically in that workflow (done): duplicate marks, unknown classes, broken links,
+   and script rules that name marks missing from the CSV. Links are checked by
+   `.github/scripts/check_links.py`, the rest by `tests/data.test.js`.
 9. Move rules into the CSV: level-locked marks are listed by name in `legend-mark-rules.js`, so renaming one
    in the CSV silently breaks its rule.
-10. Retire the legacy checklist (`assets/js/legend-mark-checklist.js` and its page), if it's no
-    longer needed.
+10. Retire the legacy checklist (done). Its old address redirects to the current one.
 
 Old TODO:
 
