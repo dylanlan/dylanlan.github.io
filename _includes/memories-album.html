@@ -1,0 +1,71 @@
+ <!-- One album of pictures -->
+<!-- Loaded here rather than in head.html, so that only album pages pay for them -->
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/bower_components/lightgallery/dist/css/lightgallery.min.css" />
+<script
+    src="https://code.jquery.com/jquery-4.1.0.min.js"
+    integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk="
+    crossorigin="anonymous"
+></script>
+<script src="{{ site.baseurl }}/assets/bower_components/jquery-mousewheel/jquery.mousewheel.min.js"></script>
+<script src="{{ site.baseurl }}/assets/bower_components/lightgallery/dist/js/lightgallery-all.min.js"></script>
+<div class="col-lg-12">
+  <div id="memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %}">
+    {% for picture in include.album.pictures %}
+      <a href="{{ site.img_url }}/gallery/{{ include.album.picture_path }}/{{ picture.original }}"
+      data-responsive="{% for size in picture.sizes %} {{ site.img_url }}/gallery/{{ include.album.picture_path }}/{{ size }}{% endfor %}" class="image"
+      {% if picture.title %} data-sub-html="<div class='lg-toolbar caption'><h4>{{ picture.title | escape }}</h4>{% if picture.caption %}<p>{{ picture.caption | escape }}</p>{% endif %}</div>"{% endif %}>
+        <img alt="{% if picture.title %}{{ picture.title | escape }}{% else %}{{ page.title | escape }} screenshot {{ forloop.index }}{% endif %}" class="img-thumbnail" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" src="{{ site.img_url }}/gallery/{{ include.album.picture_path }}/{{ picture.thumbnail }}" />
+      </a>
+    {% endfor %}
+    </div>
+</div>
+
+<style>
+  #memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %} img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  #memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %} {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Every picture the same width, whatever size its file is */
+  #memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %} .image {
+    width: 650px;
+    max-width: 100%;
+  }
+
+  #memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %} img {
+    width: 100%;
+  }
+
+  /* Hold each picture's place until it arrives. Without a height, every picture
+     would count as on screen and they would all load at once. */
+  #memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %} img:not(.is-loaded) {
+    aspect-ratio: 4 / 3;
+  }
+</style>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("#memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %}").lightGallery({
+          thumbnail: false,
+          selector: '.image',
+          mode: 'lg-fade',
+          cssEasing: 'cubic-bezier(0.25, 0, 0.25, 1)',
+          speed: 400,
+          download: true,
+          counter: true,
+          actualSize: true,
+          zoom: true,
+          scale: 1,
+          enableDrag: true,
+          enableSwipe: true
+        });
+    });
+</script>

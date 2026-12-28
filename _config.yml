@@ -19,7 +19,7 @@ urls:
     - text: Misc
       url: /misc
     - text: Memories
-      url: /gallery
+      url: /memories
 
 # Edit Author details (For multi authors check _data/authors.yml)
 
@@ -106,7 +106,7 @@ defaults:
       permalink: /:basename/
   -
     scope:
-      path: "gallery"
+      path: "memories"
     values:
       permalink: /:path/:basename:output_ext
   -

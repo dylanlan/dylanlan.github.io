@@ -53,7 +53,7 @@ bundle install
 | `_layouts/`, `_includes/` | Templates |
 | `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching |
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |
-| `_data/galleries/`, `gallery/` | Photo galleries |
+| `_data/memories/`, `memories/` | Photo albums ("Memories"). Their images are under `gallery/` in S3 |
 | `assets/` | CSS, JS, images, data files and vendored `bower_components` |
 
 ## Bootstrap
@@ -66,8 +66,8 @@ one loses; put such overrides in the compat file. Use `data-bs-*` attributes.
 ## Scripts
 
 `_layouts/compress.html` squashes each page onto one line, so use `/* */`, never
-`//`, for comments in inline scripts. Only gallery pages load jQuery 4, for
-lightGallery (`_includes/gallery-layout.html`); write other scripts without it.
+`//`, for comments in inline scripts. Only album pages load jQuery 4, for
+lightGallery (`_includes/memories-album.html`); write other scripts without it.
 DataTables 3 (guild members, temple clergy, legend marks) doesn't need it either:
 `new DataTable('#id', {...})`.
 

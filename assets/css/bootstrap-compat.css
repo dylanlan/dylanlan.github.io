@@ -39,7 +39,6 @@ hr { color: gray; border-top-color: rgba(0, 0, 0, 0.1); opacity: 1; }
 /* Rules from the theme that Bootstrap 5's grid would otherwise override */
 .row > .row { max-width: none; }
 .row > .m10 { margin-top: 35px; }
-.gallery-overview-container { width: 100%; }
 .row > .blog-post { width: 45%; }
 @media (min-width: 320px) and (max-width: 480px) {
   .row > .blog-post { width: 100%; }

@@ -345,9 +345,8 @@ header {
 
 /* floating btn for buy me coffee */
 
-/* Gallery */
-/* image-gallery */
-#imageGallery{
+/* Memories: one album */
+[id^="memoriesAlbum"]{
     margin-top: 30px;
     margin-bottom: 30px;
 }
@@ -358,14 +357,27 @@ header {
     width: 0;
 }
 
-.gallery-container {
+.memories-container {
     max-width: 100% !important;
     margin: auto !important;
 }
 
-.gallery-overview-container {
-    max-width: 100% !important;
-    margin: auto !important;
+// the list of albums
+.memories-overview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .card {
+        width: 640px;
+        max-width: 100%;
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
 }
 
 #lg-zoom-in, #lg-zoom-out, #lg-share, #lg-actual-size {

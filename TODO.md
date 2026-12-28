@@ -21,10 +21,10 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 Old TODO:
 
-- Low quality gallery images
+- Low quality memories images
 - Get new Dylanlan pic unstretched
 - Unstretch cursed mail
 - More item bank records (silk boots)
-- Fill out gallery pictures more, and descriptions?
+- Fill out memories pictures more, and descriptions?
 - Fill out descriptions of old adventure posts
 - Link blog posts together more?
