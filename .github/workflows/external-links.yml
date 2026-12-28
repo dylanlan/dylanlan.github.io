@@ -1,0 +1,28 @@
+name: Check external links
+
+# Looks for dead links to other websites once a week. It is separate from "Check
+# site", as these can break without anything changing here. A failed run only
+# means there is a link to look at; the site still publishes.
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check external links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build with the GitHub Pages version of Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check links to other websites
+        run: python3 .github/scripts/check_links.py _site --external

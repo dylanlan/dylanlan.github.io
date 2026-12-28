@@ -39,6 +39,9 @@ bundle install
 - `.github/workflows/check-site.yml` builds each push to `main` with GitHub Pages'
   Jekyll and fails on broken internal links or missing images. To run the same
   check locally: `python .github/scripts/check_links.py build` after a build. GitHub Pages is case-sensitive; Windows is not.
+- `.github/workflows/external-links.yml` checks links to other websites weekly
+  (`check_links.py build --external`). It fails only for links that are certainly
+  dead; sites that refuse scripts are just listed.
 
 ## Layout
 

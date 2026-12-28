@@ -26,9 +26,8 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 5. Page headings (done): every page has one `<h1>`. `_layouts/page.html` adds the page's
    `title` unless the content has exactly one `#` heading of its own; `_includes/demote_h1.html`
    turns the other `#` headings (and those in posts) into `<h2 class="h1">`.
-6. Weekly external link check: a scheduled GitHub Action that reports dead links to other
-   websites without failing the site build. `.github/scripts/check_links.py` skips them today.
-   Some sites (Fandom, WineHQ) answer 403 to scripts, so don't count that as dead.
+6. Weekly external link check (done): `.github/workflows/external-links.yml` runs
+   `check_links.py --external` on Mondays. See AGENTS.md.
 7. Drop jQuery: `_includes/head.html` loads it on every page, but only
    `assets/js/mode-switcher.js` and `_includes/gallery-layout.html` (lightGallery) use it.
    Rewrite the switcher without it, and load jQuery from the gallery layout only.

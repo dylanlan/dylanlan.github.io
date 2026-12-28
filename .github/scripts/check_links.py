@@ -2,16 +2,24 @@
 
     bundle exec jekyll build --safe
     python .github/scripts/check_links.py build
+    python .github/scripts/check_links.py build --external
 
 Links within the site are looked up among the built files (case-sensitively, as
 GitHub Pages does). Everything linked in the S3 bucket is requested to make sure they
-exist. Links to other websites are not checked, as they fail too often for
-reasons outside this repository. The links in the legend mark data, which the
+exist. Links in the legend mark data, which the
 checklist page adds in the browser, are checked too.
+
+Links to other websites fail too often for reasons outside this repository, so
+they are left out unless --external is given, which checks those and nothing else.
+It fails for links that are dead, and only lists the ones it couldn't tell about,
+such as sites that turn scripts away.
 """
 import csv
+import os
 import posixpath
 import re
+import socket
+import ssl
 import sys
 import time
 import urllib.error
@@ -38,6 +46,9 @@ KNOWN_MISSING = {
 }
 # old records, whose missing images aren't worth restoring
 UNCHECKED_BUCKET_PAGES = {"records-all/index.html"}
+# third-party code, and the old game manual, which we keep as it was
+UNCHECKED_EXTERNAL = ("assets/bower_components/", "assets/da-manual/")
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "youtu.be", "www.youtube-nocookie.com"}
 
 
 def bucket_host():
@@ -132,8 +143,108 @@ def missing_remotely(url):
     return reason
 
 
+def youtube_lookup(url):
+    """A removed video's page still loads, so ask YouTube about the video itself."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.hostname not in YOUTUBE_HOSTS:
+        return url
+    if parts.hostname == "youtu.be":
+        video = parts.path.strip("/")
+    elif parts.path.startswith(("/embed/", "/shorts/", "/live/")):
+        video = parts.path.split("/")[2]
+    else:
+        video = urllib.parse.parse_qs(parts.query).get("v", [""])[0]
+    if not video or video == "videoseries":
+        return url
+    watch = urllib.parse.quote(f"https://www.youtube.com/watch?v={video}", safe="")
+    return f"https://www.youtube.com/oembed?format=json&url={watch}"
+
+
+def check_external(url):
+    """Returns (is it certainly dead, what went wrong), or None if the link works."""
+    address = youtube_lookup(url)
+    parts = urllib.parse.urlsplit(address)
+    safe = "/%+()'!,@:;=&$*~?"
+    address = urllib.parse.urlunsplit(parts._replace(
+        path=urllib.parse.quote(parts.path, safe=safe),
+        query=urllib.parse.quote(parts.query, safe=safe),
+        fragment=""))
+    for attempt in range(3):
+        # some servers answer HEAD wrongly, so only believe a failure from GET
+        for method in ("HEAD", "GET"):
+            request = urllib.request.Request(address, method=method, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; link-checker)", "Accept": "*/*"})
+            try:
+                urllib.request.urlopen(request, timeout=30).close()
+                return None
+            except urllib.error.HTTPError as error:
+                result = (error.code in (404, 410), f"HTTP {error.code}")
+            except (OSError, ValueError) as error:
+                cause = getattr(error, "reason", error)
+                # other certificate errors can be the fault of the computer checking
+                bad_certificate = (isinstance(cause, ssl.SSLCertVerificationError)
+                                   and cause.verify_code in (10, 62))  # expired, or for another site
+                gone = bad_certificate or isinstance(cause, (socket.gaierror, ConnectionRefusedError))
+                result = (gone, str(cause))
+        time.sleep(2 * (attempt + 1))
+    return result
+
+
+def external_links(site, pages):
+    """Addresses on other websites -> the pages using them."""
+    ours = SITE_HOSTS | {"localhost", "127.0.0.1", urllib.parse.urlsplit(bucket_host()).hostname}
+    found = {}
+    for page in pages:
+        if page.startswith(UNCHECKED_EXTERNAL):
+            continue
+        for link in links_in(site / page):
+            link = link.strip()
+            if link.startswith("//"):
+                link = "https:" + link
+            try:
+                parts = urllib.parse.urlsplit(link)
+            except ValueError:
+                continue  # the main check reports these
+            if parts.scheme in ("http", "https") and parts.hostname and parts.hostname not in ours:
+                found.setdefault(link.split("#")[0], set()).add(page)
+    return found
+
+
+def used_on(pages):
+    return ", ".join(sorted(pages)[:3]) + (f" and {len(pages) - 3} more" if len(pages) > 3 else "")
+
+
+def report_external(site, pages):
+    links = external_links(site, pages)
+    with ThreadPoolExecutor(8) as pool:
+        results = {url: result for url, result in zip(links, pool.map(check_external, links)) if result}
+    dead = sorted(url for url, (gone, _) in results.items() if gone)
+    unsure = sorted(url for url, (gone, _) in results.items() if not gone)
+
+    print(f"Checked {len(links)} links to other websites.")
+    for heading, urls in (("dead", dead), ("couldn't be checked (not counted)", unsure)):
+        if urls:
+            print(f"\n{len(urls)} {heading}:")
+            for url in urls:
+                print(f"  {url}\n      {results[url][1]}; used by {used_on(links[url])}")
+
+    # shown on the workflow run's page
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(f"Checked {len(links)} links to other websites.\n")
+            for heading, urls in (("Dead", dead), ("Couldn't be checked", unsure)):
+                if urls:
+                    summary.write(f"\n### {heading} ({len(urls)})\n\n")
+                    summary.writelines(f"- <{url}>: {results[url][1]}; used by {used_on(links[url])}\n" for url in urls)
+
+    if dead:
+        sys.exit(1)
+    print("\nNo dead links.")
+
+
 def main():
-    site = Path(sys.argv[1] if len(sys.argv) > 1 else "build")
+    arguments = [a for a in sys.argv[1:] if a != "--external"]
+    site = Path(arguments[0] if arguments else "build")
     files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
     pages = sorted(f for f in files if f.endswith((".html", ".css", MARK_DATA)))
     if "index.html" not in files:
@@ -141,6 +252,10 @@ def main():
 
     if not any(p.endswith(MARK_DATA) for p in pages):
         sys.exit(f"The built site has no {MARK_DATA}")
+
+    if "--external" in sys.argv:
+        report_external(site, pages)
+        return
 
     bucket = bucket_host()
     broken = {}  # address -> (reason, pages using it)
@@ -191,8 +306,7 @@ def main():
         return
     print(f"\n{len(broken)} broken:")
     for link, (reason, used_by) in sorted(broken.items()):
-        shown = ", ".join(sorted(used_by)[:3]) + (f" and {len(used_by) - 3} more" if len(used_by) > 3 else "")
-        print(f"  {link}\n      {reason}; used by {shown}")
+        print(f"  {link}\n      {reason}; used by {used_on(used_by)}")
     sys.exit(1)
 
 
