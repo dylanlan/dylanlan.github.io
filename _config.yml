@@ -44,23 +44,6 @@ hero_cover_img: da-login-screen.webp # replace this for changing homepage cover 
 
 github_username:  dylanlan
 
-#for comments ( uncomment to use Hyvor Commenting )
-
-
-# TODO: test these out
-# hyvor_talk_website_id: <some-hyvor-id>
-
-# mailchimp embedded form url (newsletter):
-# mailchimp_form_url: <some-mailchimp-url>
-
-# contact form - (choose formspress or getform)
-# getform_endpoint: <some-guid>
-# formspree_email: johndoe@gmail.com
-
-# releases - widget can be (sidebar, modal or embed)
-# olvy_organization: devlopr
-# olvy_widget_type: sidebar
-
 # syntax highlighter
 markdown: kramdown
 highlighter: rouge
@@ -93,8 +76,6 @@ paginate_path: "/posts/page/:num/"
 #     category: '/category/:name/'
 
 collections:
-  products:
-    output: true
   authors:
     output: true
 
@@ -158,7 +139,6 @@ exclude:
   - TODO.md
   - CONTRIBUTING.md
   - CODE_OF_CONDUCT.md
-  - SECURITY.md
   - LICENSE
   - clean.ps1
   - start.ps1

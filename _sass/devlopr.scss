@@ -20,7 +20,6 @@ html[data-theme="dark"] {
     --underline-color: hsl(0, 0%, 50%);
     --social-link-color: #ffffff;
     --card-background-color: rgb(32, 32, 34);
-    --newsletter-background-color: #222324;
     --button-background-color: #111;
 }
 
@@ -40,7 +39,6 @@ html[data-theme="light"] {
     --underline-color: hsl(0, 0%, 60%);
     --social-link-color: #262222;
     --card-background-color: rgb(250, 250, 250);
-    --newsletter-background-color: #00000008;
     --button-background-color: #fff;
 }
 
@@ -64,7 +62,6 @@ html[data-theme="light"] {
         --underline-color: hsl(0, 0%, 50%);
         --social-link-color: #ffffff;
         --card-background-color: rgb(32, 32, 34);
-        --newsletter-background-color: #222324;
         --button-background-color: #111;
     }
 
@@ -819,13 +816,6 @@ header {
 .blog-post-link {
     color: var(--bold-color) !important;
     text-decoration: none;
-}
-
-#newsletter_footer {
-    background-color: var(--newsletter-background-color);
-    color: var(--main-text-color);
-    text-align: center;
-    margin-top: 100px;
 }
 
 footer {

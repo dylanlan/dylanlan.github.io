@@ -38,7 +38,7 @@ Repo organization:
 9. Retire the Legend Marks page once `all-mark-data.csv` is the only mark file: removes
    `pages/legend-marks.md`, `_data/legend-marks.csv` and `assets/csv/legend-marks.csv`. Keep old URLs
    working and update `_data/urls.yml`, the Misc page and the link check.
-10. Remove theme leftovers: contact form, newsletter, comments and sidebar includes, the unused
+10. DONE. Remove theme leftovers: contact form, newsletter, comments and sidebar includes, the unused
     `products` collection, the placeholder `SECURITY.md` and issue templates.
 11. Check for unused files: nothing in the repo links to the sheet music in `assets/pdf` (20 MB) or
     to `assets/txt`. Check for outside links before removing. (Idea 13 would use the PDFs.)
