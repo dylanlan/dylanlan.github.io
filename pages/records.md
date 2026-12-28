@@ -169,7 +169,7 @@ These records involve multiple types of legend marks
 <div class="record-section">
 <h3>Longest Mastering</h3>
 <p>DoomHealer currently has this record, at 192</p>
-<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records//-192-doomhealer-deoch-undefined.png" />
+<img src="https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/records/longest-mastering/longest-mastering-doomhealer-192.png" />
 <details class="runner-ups"><summary>Runner Ups:</summary>
 2nd: Trazarion at 188
 <br/>
