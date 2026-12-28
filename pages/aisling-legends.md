@@ -2,6 +2,7 @@
 layout: page
 title: Aisling Legends
 permalink: /aisling-legends/
+search: false
 ---
 
 <div class="warning-obsolete">

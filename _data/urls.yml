@@ -1,16 +1,11 @@
 # Main Pages / Info
 qol: /qol
 college: /college
-blog_qol: /blog-qol
 get_started: /get-started
 sradagan: /guild
-words: /words
 multiverse: /multiverse
 records: /records
-rare_items: /rare-items
 music: /music
-poetry: /poetry
-hidden_lore: /hidden-lore
 aisling_legends: /aisling-legends
 legend_marks: /legend-marks
 guild_members: /guild-members
@@ -43,9 +38,6 @@ feral_fountains: /college/feral-fountains
 aon_pentagram: /college/aon-pentagram
 fen_haikus: /college/fen-haikus
 
-# Events
-march_events: /events/march
-
 # Religion
 sgrios_mass: /religion/2024/01/09/sgrios-mass
 sgrios_forsook: /awakening/2024/01/10/nalyd-forsake-sgrios
@@ -63,8 +55,3 @@ nalyd_laurier_letters: /letters/2024/01/13/nalyd-laurier-letters
 names: /names
 cursed_mail: /cursed-mail
 typos: /typos
-
-# IRL
-piano_glue: /adventures/2024/01/31/fix-piano
-
-

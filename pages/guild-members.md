@@ -2,6 +2,7 @@
 layout: page
 title: Guild Members
 permalink: /guild-members/
+search: false
 ---
 
 <div class="warning-obsolete">

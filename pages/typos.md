@@ -2,6 +2,7 @@
 layout: page
 title:  Typos in Darkages
 permalink: /typos/
+search: false
 ---
 Here's a short list of some typos in Darkages game text:
 

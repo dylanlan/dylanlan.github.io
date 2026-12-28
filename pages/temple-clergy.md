@@ -2,6 +2,7 @@
 layout: page
 title: Temple Clergy
 permalink: /temple-clergy/
+search: false
 ---
 
 <div class="warning-obsolete">
