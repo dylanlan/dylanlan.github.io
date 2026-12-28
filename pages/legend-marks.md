@@ -8,8 +8,6 @@ permalink: /legend-marks/
 
 Here is a fun collection of most types of legend marks in-game!
 
-<a href="/assets/csv/legend-marks.csv">Raw File</a>
-
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 
@@ -105,3 +103,5 @@ Here is a fun collection of most types of legend marks in-game!
   table.replaceWith(scroller);
   scroller.append(table);
 </script>
+
+<p class="mt-3"><a href="/assets/csv/legend-marks.csv" download>Download raw data (CSV)</a></p>

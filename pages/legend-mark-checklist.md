@@ -171,6 +171,9 @@ Planning a new character? Skip the name, and pick a class and optional subclass 
   </dialog>
   <div id="lmc-tip" role="tooltip"></div>
 </div>
+
+<p class="mt-3"><a href="/assets/csv/all-mark-data.csv" download>Download raw data (CSV)</a></p>
+
 <script src="/assets/js/legend-mark-matcher.js"></script>
 <script src="/assets/js/legend-mark-rules.js"></script>
 <script src="/assets/js/legend-mark-storage.js"></script>

@@ -14,8 +14,6 @@ search: false
 
 Here are various Temple Clergy that I've seen. Mostly based on Aislings I've seen in 2025
 
-<a href="/assets/json/clergy-2025.json">Raw File</a>
-
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 

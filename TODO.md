@@ -1,7 +1,7 @@
 New TODO:
 
 Legend Mark Checklist ideas. The page is `pages/legend-mark-checklist.md`, with
-`assets/css/legend-mark-checklist-v2.css`, data in `assets/csv/all-mark-data.csv` and,
+`assets/css/legend-mark-checklist-v2.css`, data in `_data/all-mark-data.csv` and,
 in `assets/js/`, loaded in this order:
 
 - `legend-mark-matcher.js`: matches the API's legend text to CSV marks.

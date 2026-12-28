@@ -1,6 +1,6 @@
 'use strict';
 
-/* Checks assets/csv/all-mark-data.csv for mistakes. Its links are checked against the built site by
+/* Checks _data/all-mark-data.csv for mistakes. Its links are checked against the built site by
    .github/scripts/check_links.py. */
 
 const test = require('node:test');
@@ -28,7 +28,7 @@ const ALLOWED = {
 const problems = find => rows.flatMap(row => find(row).map(problem => `${row.text}: ${problem}`));
 
 test('the CSV can be read, and every row names a mark', () => {
-  const { errors } = Papa.parse(read('assets/csv/all-mark-data.csv'), { header: true, skipEmptyLines: true });
+  const { errors } = Papa.parse(read('_data/all-mark-data.csv'), { header: true, skipEmptyLines: true });
   assert.deepEqual(errors, []);
   assert.deepEqual(rows.flatMap((row, i) => row.text && row.text.trim() === row.text ? [] : [`row ${i + 2}`]), []);
 });

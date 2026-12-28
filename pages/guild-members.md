@@ -14,8 +14,6 @@ search: false
 
 Here are some guild leaders, council, and members that I've seen. Mostly based on Aislings I've seen in 2025.
 
-<a href="/assets/json/guilds-2025.json">Raw File</a>
-
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/3.1.8/css/dataTables.dataTables.min.css">
 

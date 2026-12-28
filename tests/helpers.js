@@ -55,7 +55,7 @@ function sampleRows() {
 
 /* The rows of the real data file */
 function realRows() {
-  return Papa.parse(read('assets/csv/all-mark-data.csv'), { header: true, skipEmptyLines: true }).data;
+  return Papa.parse(read('_data/all-mark-data.csv'), { header: true, skipEmptyLines: true }).data;
 }
 
 module.exports = { ROOT, read, row, classMark, sampleRows, realRows, Papa };
