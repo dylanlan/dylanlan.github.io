@@ -30,9 +30,8 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
    `check_links.py --external` on Mondays. See AGENTS.md.
 7. Drop jQuery (done): only gallery pages load it, for lightGallery
    (`_includes/gallery-layout.html`).
-8. Visitor counts: add a privacy-friendly counter such as GoatCounter in
-   `_includes/head.html`, for the live site only. The owner has to sign up first and give
-   the site code.
+8. Visitor counts (done): GoatCounter, at https://dylanlan.goatcounter.com. The script is in
+   `_includes/head.html`, for production builds only (which GitHub Pages' are).
 
 Old TODO:
 

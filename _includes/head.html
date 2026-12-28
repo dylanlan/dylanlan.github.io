@@ -116,6 +116,11 @@
 
 
 
+  {% if jekyll.environment == "production" %}
+  <!-- Visitor counts, for the live site only: https://dylanlan.goatcounter.com -->
+  <script data-goatcounter="https://dylanlan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+
   <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
   <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
   <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
