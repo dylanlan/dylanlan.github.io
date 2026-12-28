@@ -66,9 +66,10 @@ one loses; put such overrides in the compat file. Use `data-bs-*` attributes.
 ## Scripts
 
 `_layouts/compress.html` squashes each page onto one line, so use `/* */`, never
-`//`, for comments in inline scripts. `_includes/head.html` loads jQuery 4; don't
-load it again in a page. DataTables 3 (guild members, temple clergy, legend marks)
-doesn't use jQuery: `new DataTable('#id', {...})`.
+`//`, for comments in inline scripts. Only gallery pages load jQuery 4, for
+lightGallery (`_includes/gallery-layout.html`); write other scripts without it.
+DataTables 3 (guild members, temple clergy, legend marks) doesn't need it either:
+`new DataTable('#id', {...})`.
 
 ## Posts
 

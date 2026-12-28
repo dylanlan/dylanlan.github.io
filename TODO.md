@@ -28,9 +28,8 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
    turns the other `#` headings (and those in posts) into `<h2 class="h1">`.
 6. Weekly external link check (done): `.github/workflows/external-links.yml` runs
    `check_links.py --external` on Mondays. See AGENTS.md.
-7. Drop jQuery: `_includes/head.html` loads it on every page, but only
-   `assets/js/mode-switcher.js` and `_includes/gallery-layout.html` (lightGallery) use it.
-   Rewrite the switcher without it, and load jQuery from the gallery layout only.
+7. Drop jQuery (done): only gallery pages load it, for lightGallery
+   (`_includes/gallery-layout.html`).
 8. Visitor counts: add a privacy-friendly counter such as GoatCounter in
    `_includes/head.html`, for the live site only. The owner has to sign up first and give
    the site code.
