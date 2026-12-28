@@ -15,3 +15,6 @@ vendor/
 
 # Personal notes
 TODO.md
+
+# Node packages for the script tests
+node_modules/

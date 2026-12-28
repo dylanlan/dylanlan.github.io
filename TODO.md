@@ -24,9 +24,8 @@ The legacy checklist stays as it is unless item 10 is picked.
 5. Shorten the intro (done): after a first visit, collapse the two paragraphs into "How this works".
 6. Split the script (done): separate files for rules, rendering and saved data. It must still work as
    plain script tags, since GitHub Pages does no bundling.
-7. Add tests: Node tests for class detection, subclass rules and legend matching, run in
-   `.github/workflows/check-site.yml`. The matcher, rules and storage files already export for
-   Node; `indexMarks(rows)` and `analyze(data)` in the rules file need no page.
+7. Add tests (done): `npm test` runs `tests/` (matching, rules, saved data, the page and the
+   search bar), and `.github/workflows/check-site.yml` runs it too.
 8. Check the CSV automatically in that workflow: duplicate marks, unknown classes, broken links,
    and script rules that name marks missing from the CSV.
 9. Move rules into the CSV: level-locked marks are listed by name in `legend-mark-rules.js`, so renaming one

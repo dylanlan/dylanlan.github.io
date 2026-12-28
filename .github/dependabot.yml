@@ -13,6 +13,12 @@ updates:
     schedule:
       interval: "weekly"
 
+  # Packages used by the script tests
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
   # Maintain dependencies for gemfile/gemspec
   - package-ecosystem: "bundler"
     directory: "/" # Location of package manifests

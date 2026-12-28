@@ -204,7 +204,8 @@
       input.removeAttribute('aria-activedescendant');
       var query = input.value.trim();
       if (query.length < 2) return open(false);
-      if (!index) return message('Searching…');
+      // not loading any more means loading failed
+      if (!index) return message(loading ? 'Searching…' : 'Search is unavailable right now');
 
       var results = search(index, query);
       if (!results.length) return message('Nothing found');

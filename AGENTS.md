@@ -29,6 +29,10 @@ bundle install
 - Build time is mostly copying files. `assets/bower_components` is hand-vendored and
   trimmed to what the site serves; don't add a library's sources, demos or tests.
 - Don't add `--incremental` back to `start.ps1`; it misses changes to some files.
+- `npm test` runs the tests in `tests/` for the legend mark checklist and search
+  scripts (Node 24, after `npm install`). The same workflow runs them. The page
+  tests run the real page's HTML and script tags in jsdom. Packages are only for
+  tests: the site loads its scripts as plain files, with no bundling.
 - `.github/workflows/check-site.yml` builds each push to `main` with GitHub Pages'
   Jekyll and fails on broken internal links or missing images. To run the same
   check locally: `python .github/scripts/check_links.py build` after a build. GitHub Pages is case-sensitive; Windows is not.

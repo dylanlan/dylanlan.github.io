@@ -169,6 +169,9 @@ exclude:
   - gemfiles/
   - Gemfile
   - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - tests/
   - node_modules/
   - vendor/bundle/
   - vendor/cache/

@@ -226,7 +226,7 @@
      "Wizard by oath of <Aisling>" -> "Wizard by oath of" */
   function markKey(markText) {
     const filled = markText.replace(/<[^>]+>/g, 'Xx');
-    return finalizeKey(getBaseText(filled)).replace(/Xx/g, '').replace(/\s+/g, ' ').trim();
+    return finalizeKey(getBaseText(filled)).replace(/\bXx\b/g, '').replace(/\s+/g, ' ').trim();
   }
 
   function legendKey(legendText) {
