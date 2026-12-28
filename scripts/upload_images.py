@@ -2,6 +2,7 @@
 
     python scripts/upload_images.py --dry-run   # say what would happen, change nothing
     python scripts/upload_images.py             # convert, then upload
+    python scripts/upload_images.py --include-old-copies   # assets and _data too
 
 Needs Pillow (pip install pillow) and the AWS CLI, signed in (aws login).
 
@@ -9,7 +10,10 @@ Converting: every PNG without a WebP of the same name beside it gets one, and th
 PNG is kept. Both a lossless and a high quality lossy version are tried. Lossless
 is used unless it is much bigger.
 
-Uploading: the whole folder goes to the site's folder in the bucket, the img_url
+The assets and _data subfolders hold old copies from this repository, so both steps
+leave them out unless --include-old-copies is given.
+
+Uploading: the folder goes to the site's folder in the bucket, the img_url
 in _config.yml. Nothing is ever deleted from the bucket. A file is uploaded if it is new or its
 size differs; times are ignored, as downloaded copies all look newer. To replace a
 file with another of exactly the same size, upload it by hand.
@@ -29,6 +33,8 @@ SITE = "s3://darkages-screenshot-archive/dylanlan-projects/ninja-site"
 # lossy quality, and how much bigger a lossless copy may be and still be preferred
 QUALITY = 92
 LOSSLESS_ALLOWANCE = 1.25
+# old copies from the repository, which the site doesn't load from the bucket
+OLD_COPIES = ["assets", "_data"]
 JUNK = ["*Thumbs.db", "*desktop.ini", "*.DS_Store", "*.tmp"]
 
 
@@ -113,10 +119,14 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="change nothing, only say what would happen")
     parser.add_argument("--no-upload", action="store_true", help="only convert")
     parser.add_argument("--skip", nargs="+", default=[], metavar="SUBFOLDER",
-                        help="subfolders to leave out of both steps, such as assets/img")
+                        help="more subfolders to leave out of both steps")
+    parser.add_argument("--include-old-copies", action="store_true",
+                        help=f"don't leave out {' and '.join(OLD_COPIES)}, as happens otherwise")
     parser.add_argument("--jobs", type=int, default=os.cpu_count(), help="images converted at once")
     args = parser.parse_args()
     skip = [s.replace("\\", "/").strip("/") for s in args.skip]
+    if not args.include_old_copies:
+        skip += [s for s in OLD_COPIES if s not in skip]
 
     if not args.folder.is_dir():
         sys.exit(f"No folder at {args.folder}")
@@ -127,6 +137,8 @@ def main():
         if subprocess.run(["aws", "sts", "get-caller-identity"], capture_output=True).returncode:
             sys.exit("Not signed in to AWS. Run `aws login`, or use --no-upload to only convert.")
 
+    if skip:
+        print(f"Leaving out: {', '.join(skip)}")
     pngs = unconverted(args.folder, skip)
     size = sum(p.stat().st_size for p in pngs) / 1e6
     print(f"{len(pngs)} PNGs without a WebP copy ({size:.0f} MB)")
