@@ -1,0 +1,5 @@
+{%- comment -%}
+  Turns the main headings in include.html into second level ones that look the same, for pages
+  whose title is already the main heading. Keeps their ids, so links to them still work.
+{%- endcomment -%}
+{{ include.html | replace: '<h1 id=', '<h2 class="h1" id=' | replace: '<h1>', '<h2 class="h1">' | replace: '</h1>', '</h2>' }}

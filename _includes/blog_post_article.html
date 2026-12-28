@@ -27,7 +27,8 @@
     />
     <br />
     <br />
-    {{ content | replace: '<img src=', '<img loading="lazy" src=' }}
+    {% capture body %}{{ content | replace: '<img src=', '<img loading="lazy" src=' }}{% endcapture %}
+    {% include demote_h1.html html=body %}
     <br />
   </div>
   {%- if site.hyvor_talk_website_id -%}

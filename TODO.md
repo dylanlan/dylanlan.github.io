@@ -23,9 +23,9 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
    its first paragraph.
 4. Linking between posts (done): `_includes/post_links.html` adds previous / next links and
    up to three more posts of the same first category under each post.
-5. Page headings: about half the pages have no `<h1>`. Have `_layouts/page.html` show the
-   page's `title` as one, taking care not to double it on pages that already start with `#`
-   (and fix pages with several, such as `pages/tav2.md`).
+5. Page headings (done): every page has one `<h1>`. `_layouts/page.html` adds the page's
+   `title` unless the content has exactly one `#` heading of its own; `_includes/demote_h1.html`
+   turns the other `#` headings (and those in posts) into `<h2 class="h1">`.
 6. Weekly external link check: a scheduled GitHub Action that reports dead links to other
    websites without failing the site build. `.github/scripts/check_links.py` skips them today.
    Some sites (Fandom, WineHQ) answer 403 to scripts, so don't count that as dead.

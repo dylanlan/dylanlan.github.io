@@ -3,6 +3,6 @@ layout: page
 permalink: /blog/categories/
 ---
 
-<h3>Categories</h3>
+<h1 class="h3">Categories</h1>
 
 {% include blog_categories.html %}

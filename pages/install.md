@@ -1,5 +1,6 @@
 ---
 layout: page
+title: Getting Started
 permalink: /get-started/
 ---
 Curious how to play this mysterious game? Worry not! Here is a handy guide to help you get started.

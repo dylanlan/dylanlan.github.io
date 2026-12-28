@@ -948,7 +948,8 @@ These records are for various types of legend marks that have been repeated the 
 </details>
 </div>
 
-# Complex Legend Marks
+## Complex Legend Marks
+{: .h1}
 
 These records involve multiple types of legend marks
 
@@ -1040,7 +1041,8 @@ These records involve multiple types of legend marks
 </details>
 </div>
 
-# Unobtainable Legend Marks
+## Unobtainable Legend Marks
+{: .h1}
 
 These are records for legend marks that are no longer obtainable
 
