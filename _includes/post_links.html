@@ -1,0 +1,46 @@
+{% comment %}
+  Links from a post to the ones published before and after it, and to up to three more of the
+  same (first) category: the next older ones, starting again from the newest when they run out.
+{% endcomment %}
+{% assign category = page.categories | first %}
+{% assign found = 0 %}
+{% assign passed = false %}
+{% capture related %}
+  {% for pass in (1..2) %}
+    {% for post in site.categories[category] %}
+      {% if post.url == page.url %}
+        {% if pass == 2 %}{% break %}{% endif %}
+        {% assign passed = true %}
+        {% continue %}
+      {% endif %}
+      {% if pass == 1 and passed == false %}{% continue %}{% endif %}
+      {% if found == 3 or post.url == page.previous.url or post.url == page.next.url %}{% continue %}{% endif %}
+      {% assign found = found | plus: 1 %}
+      <li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a> <span class="text-muted small">{{ post.date | date: "%b %-d, %Y" }}</span></li>
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+
+<nav class="card post-links" aria-label="More posts">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between gap-3">
+      {% if page.previous %}
+        <div>
+          <div class="text-muted small">&laquo; Previous post</div>
+          <a href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">{{ page.previous.title }}</a>
+        </div>
+      {% endif %}
+      {% if page.next %}
+        <div class="ms-auto text-end">
+          <div class="text-muted small">Next post &raquo;</div>
+          <a href="{{ site.baseurl }}{{ page.next.url }}" rel="next">{{ page.next.title }}</a>
+        </div>
+      {% endif %}
+    </div>
+    {% if found > 0 %}
+      <hr />
+      <div class="text-muted small">More in {{ category }}</div>
+      <ul class="mb-0">{{ related }}</ul>
+    {% endif %}
+  </div>
+</nav>

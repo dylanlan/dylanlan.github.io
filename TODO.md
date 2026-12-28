@@ -21,10 +21,8 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 3. Post previews (done): the blog list cards show each post's `summary`, or else the start of
    its first paragraph.
-4. Linking between posts: add "previous / next" links and a few related posts (same category)
-   at the bottom of each post, in `_layouts/post.html` or `_includes/blog_post_article.html`.
-   Must work in GitHub Pages safe mode, so plain Liquid (`page.previous`, `site.related_posts`
-   or a category loop). Covers "Link blog posts together more" in the old list.
+4. Linking between posts (done): `_includes/post_links.html` adds previous / next links and
+   up to three more posts of the same first category under each post.
 5. Page headings: about half the pages have no `<h1>`. Have `_layouts/page.html` show the
    page's `title` as one, taking care not to double it on pages that already start with `#`
    (and fix pages with several, such as `pages/tav2.md`).
