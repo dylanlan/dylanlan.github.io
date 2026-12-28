@@ -70,15 +70,15 @@ Aislings were judged on their outfits throughout the Bash, and the swaggiest Ais
 <details><summary>Winners:</summary>
 1. Tizarah:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/tizarah.png" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/tizarah.png" alt="Tizarah's outfit" />
 <br />
 2. Aphoxia:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/aphoxia.png" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/aphoxia.png" alt="Aphoxia's outfit" />
 <br />
 3. Armada:
 <br />
-<img src="{{ site.img_url }}/adventures/bindo-bash/armada.png" />
+<img src="{{ site.img_url }}/adventures/bindo-bash/armada.png" alt="Armada's outfit" />
 </details>
 
 

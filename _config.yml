@@ -3,7 +3,7 @@ subtitle: A Temuairan Respite
 description: >- # this means to ignore newlines until "baseurl:"
  A collection of adventures, information, and projects from Dylanlan, all related to the 2000s MMORPG called Dark Ages.
 
-url: "https://dylanlan.ninja" # the base hostname & protocol for your site, e.g. https://example.github.io
+url: "https://www.dylanlan.ninja" # the base hostname & protocol for your site, e.g. https://example.github.io
 baseurl: "" # the subpath of your site, e.g. /blog
 # Where images are hosted (no trailing slash)
 img_url: "https://darkages-screenshot-archive.s3.us-east-1.amazonaws.com/dylanlan-projects/ninja-site"
@@ -38,17 +38,16 @@ author_bio: |
   
 author_email: "dylanlan.darkages@gmail.com"
 author_location: Canada
-author_website_url: "https://dylanlan.ninja"
+author_website_url: "https://www.dylanlan.ninja"
 typewrite-text: Hello, fellow Aisling. Thanks for stopping by!
 hero_cover_img: da-login-screen.png # replace this for changing homepage cover (eg. try cover.jpeg). Path is relative to img_url
 
 github_username:  dylanlan
 
-#for comments ( we got Disqus and Hyvor Commenting, uncomment the one you want to use )
+#for comments ( uncomment to use Hyvor Commenting )
 
 
 # TODO: test these out
-# disqus_shortname: dylanlan
 # hyvor_talk_website_id: <some-hyvor-id>
 
 # mailchimp embedded form url (newsletter):

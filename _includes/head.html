@@ -6,9 +6,15 @@
   </title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {% if page.summary %}
-    <meta name="description" content="{{ page.summary | escape }}- {% if page.title %}{{ page.title }}{% else %}{{ site.description }}{% endif %}">
+  {% comment %} The summary, else the start of a post, else what the site is about {% endcomment %}
+  {% assign description = page.summary %}
+  {% if description == nil and page.date %}
+    {% assign description = page.excerpt | strip_html | normalize_whitespace | strip | truncate: 160 %}
   {% endif %}
+  {% if description == nil or description == "" %}
+    {% assign description = site.description | strip %}
+  {% endif %}
+  <meta name="description" content="{{ description | escape }}" />
    <meta name="keywords" content="{% if page.title %}{{ page.title }}, {{ site.title }}, {% for categ in page.categories %}{{ categ }}{% if forloop.last == false %}, {% endif %}{% endfor %}{% else %}{{ site.title }}, {% for category in site.categories %}{% capture categories_slug %}{{ category | first }}{% endcapture %}{% for categ in categories_slug %}{{ categ }}{% endfor %}{% if forloop.last == false %}, {% endif %}{% endfor %}{% endif %},{{ page.keywords | escape }}"/>
 
   <link
@@ -17,7 +23,9 @@
     title="RSS"
     href="/feed.xml"
   />
+  {% if site.share.fb_appid %}
   <meta content="{{ site.share.fb_appid }}" property="fb:app_id" />
+  {% endif %}
   <meta content="{{ site.title }}" property="og:site_name" />
   {% if page.noindex %}
   <meta name="robots" content="noindex" />
@@ -27,11 +35,8 @@
   {% else %}
   <meta content="{{ site.title }}" property="og:title" />
   <meta content="website" property="og:type" />
-  {% endif %} {% if page.summary %}
-  <meta content="{{ page.summary }}" property="og:description" />
-  {% else %}
-  <meta content="{{ site.description }}" property="og:description" />
-  {% endif %} {% if page.url %}
+  {% endif %}
+  <meta content="{{ description | escape }}" property="og:description" /> {% if page.url %}
   <meta content="{{ site.url }}{{ page.url }}" property="og:url" />
   {% endif %} {% if page.date %}
   <meta
@@ -50,8 +55,10 @@
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary" />
+  {% if site.share.twitter_username %}
   <meta name="twitter:site" content="@{{ site.share.twitter_username }}" />
   <meta name="twitter:creator" content="@{{ site.share.twitter_username }}" />
+  {% endif %}
 
   {% if page.title %}
   <meta name="twitter:title" content="{{ page.title }}" />
@@ -61,11 +68,8 @@
 
   {% if page.url %}
   <meta name="twitter:url" content="{{ site.url }}{{ page.url }}" />
-  {% endif %} {% if page.summary %}
-  <meta name="twitter:description" content="{{ page.summary }}" />
-  {% else %}
-  <meta name="twitter:description" content="{{ site.description }}" />
-  {% endif %} {% if page.thumbnail %}
+  {% endif %}
+  <meta name="twitter:description" content="{{ description | escape }}" /> {% if page.thumbnail %}
   <meta
     name="twitter:image:src"
     content="{{ site.img_url }}/{{ page.thumbnail }}"

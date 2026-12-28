@@ -111,10 +111,6 @@ Mass sermons from some of the religious temples
 <td>Luathas mass sermons from Iglis</td>
 </tr>
 <tr>
-<td><a href="https://the-ilomilo.github.io/the.luathan.archives/index.html">https://the-ilomilo.github.io/the.luathan.archives/index.html</a></td>
-<td>Luathas mass sermons from ilomilo</td>
-</tr>
-<tr>
 <td><a href="https://sgrios.blogspot.com/">https://sgrios.blogspot.com/</a></td>
 <td>Sgrios mass sermons from Paramour, Phever, Wormtongue, and other clergy</td>
 </tr>

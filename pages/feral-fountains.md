@@ -1,6 +1,6 @@
 ---
 layout: page
-title:  Memory Guide
+title:  Feral Fountains
 permalink: /college/feral-fountains
 ---
 

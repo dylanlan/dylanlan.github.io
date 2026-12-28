@@ -48,6 +48,7 @@ Player Count: ~76
 
 ![Player Count]({{ site.img_url }}/multiverse/unora-online-76-jan-8-2026.png){: width="50%" }
 
+- [Download](https://playunora.com/download)
 - [Discord](https://discord.gg/WkqbMVvDJq)
 
 ## Legends
@@ -78,7 +79,6 @@ Player count: ~1
 
 ![Player Count]({{ site.img_url }}/multiverse/fragments-online-1-jan-8-2026.png){: width="50%" }
 
-- [Download](https://drive.google.com/file/d/1Eq9aYV3K497oPbMy-du26FQ30EpHK5Sv/view?usp=sharing)
 - [Client Fix](https://drive.google.com/file/d/1lqhoEeBkJ89eOVNpBpI9SiR-DgtdlGCo/view?usp=drive_link)
 - [Discord](https://discord.gg/FC7msfwDue)
 - [Outdated Website](https://fragmentsoftemuair1.wixsite.com/website/downloads)

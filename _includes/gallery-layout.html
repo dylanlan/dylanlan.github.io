@@ -10,7 +10,7 @@
       <a href="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.original }}"
       data-responsive="{% for size in picture.sizes %} {{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ size }}{% endfor %}" class="image"
       {% if picture.title %} data-sub-html="<div class='lg-toolbar caption'><h4>{{ picture.title | escape }}</h4>{% if picture.caption %}<p>{{ picture.caption | escape }}</p>{% endif %}</div>"{% endif %}>
-        <img alt="{{ picture.title }}" class="img-thumbnail" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" src="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.thumbnail }}" />
+        <img alt="{% if picture.title %}{{ picture.title | escape }}{% else %}{{ page.title | escape }} screenshot {{ forloop.index }}{% endif %}" class="img-thumbnail" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" src="{{ site.img_url }}/gallery/{{ include.gallery.picture_path }}/{{ picture.thumbnail }}" />
       </a>
     {% endfor %}
     </div>

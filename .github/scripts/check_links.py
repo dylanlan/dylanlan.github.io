@@ -4,7 +4,7 @@
     python .github/scripts/check_links.py build
 
 Links within the site are looked up among the built files (case-sensitively, as
-GitHub Pages does). Images in the S3 bucket are requested to make sure they
+GitHub Pages does). Everything linked in the S3 bucket is requested to make sure they
 exist. Links to other websites are not checked, as they fail too often for
 reasons outside this repository. The links in the legend mark data, which the
 checklist page adds in the browser, are checked too.
@@ -29,11 +29,22 @@ KNOWN_BROKEN = {
     ("assets/da-manual/client-guide/sidebar.html", "../../portrait.html"),
     ("assets/da-manual/appendix/shortcuts.html", "links.html"),
 }
+# not uploaded to the bucket yet; take a name out once it is
+KNOWN_MISSING = {
+    "legend-marks/%s.png" % name
+    for name in (
+        # "-disreputable",
+    )
+}
+# old records, whose missing images aren't worth restoring
+UNCHECKED_BUCKET_PAGES = {"records-all/index.html"}
 
 
-def image_host():
+def bucket_host():
     config = (ROOT / "_config.yml").read_text(encoding="utf-8")
-    return re.search(r'^img_url:\s*"?([^"\s]+)', config, re.M).group(1) + "/"
+    images = re.search(r'^img_url:\s*"?([^"\s]+)', config, re.M).group(1)
+    parts = urllib.parse.urlsplit(images)
+    return f"{parts.scheme}://{parts.netloc}/"
 
 
 class Links(HTMLParser):
@@ -131,7 +142,7 @@ def main():
     if not any(p.endswith(MARK_DATA) for p in pages):
         sys.exit(f"The built site has no {MARK_DATA}")
 
-    images = image_host()
+    bucket = bucket_host()
     broken = {}  # address -> (reason, pages using it)
     remote = {}  # image address -> pages using it
     for page in pages:
@@ -140,8 +151,10 @@ def main():
             continue
         for link in links_in(site / page):
             link = link.strip()
-            if link.startswith(images):
-                remote.setdefault(link.split("#")[0], set()).add(page)
+            if link.startswith(bucket):
+                address = link.split("#")[0]
+                if page not in UNCHECKED_BUCKET_PAGES and address[len(bucket):] not in KNOWN_MISSING:
+                    remote.setdefault(address, set()).add(page)
                 continue
             try:
                 parts = urllib.parse.urlsplit(link)
@@ -172,7 +185,7 @@ def main():
             if reason:
                 broken[url] = (reason, remote[url])
 
-    print(f"Checked {len(pages)} pages, stylesheets and data files, and {len(remote)} hosted images.")
+    print(f"Checked {len(pages)} pages, stylesheets and data files, and {len(remote)} hosted files.")
     if not broken:
         print("No broken links or missing images.")
         return

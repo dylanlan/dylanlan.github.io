@@ -8,10 +8,6 @@
         >{{ page.date | date: "%b %-d, %Y" }}</time
       >
     </p>
-    <span
-      class="disqus-comment-count"
-      data-disqus-identifier="{{ page.url }}"
-    ></span>
     <div class="post-categories">
       {% if post %} {% assign categories = post.categories %} {% else %} {%
       assign categories = page.categories %} {% endif %} Categories: {% for
@@ -31,7 +27,7 @@
     />
     <br />
     <br />
-    {{ content }}
+    {{ content | replace: '<img src=', '<img loading="lazy" src=' }}
     <br />
   </div>
   {%- if site.hyvor_talk_website_id -%}
@@ -39,9 +35,6 @@
     {%- include hyvor_comments.html -%}
    </div>
     {%- endif -%}
-    <!-- Uncomment incase you want to use Disqus
-      <div id="disqus_thread"></div>
-    -->
 
 
 </article>
