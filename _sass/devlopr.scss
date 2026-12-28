@@ -170,27 +170,45 @@ blockquote {
     color: var(--bold-color);
 }
 
-/* Scrollbar */
+/* Scrollbar: the thumb has to stand out clearly from the track in both themes */
+html {
+    --scrollbar-track: #ececef;
+    --scrollbar-thumb: #9a9aa2;
+    --scrollbar-thumb-hover: #6e6e76;
+}
 
- /* width */
- ::-webkit-scrollbar {
-    width: 10px;
- }
+html[data-theme="dark"] {
+    --scrollbar-track: #2c2c30;
+    --scrollbar-thumb: #8e8e96;
+    --scrollbar-thumb-hover: #b8b8c0;
+}
 
-  /* Track */
-  ::-webkit-scrollbar-track {
-    background:  rgb(28, 28, 30);;
-  }
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px; // sideways scrollbars, such as on wide tables
+}
 
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    background: #212529;
-  }
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
 
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    background: #333;
-  }
+// the border in the track's colour leaves a gap around the thumb
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid var(--scrollbar-track);
+    border-radius: 7px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+// Firefox. Chrome would drop the rules above if it saw this too
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+}
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--bold-color) !important;
