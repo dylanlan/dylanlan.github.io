@@ -43,7 +43,7 @@ A social deduction game hosted within Darkages itself! Based on: [Mafia](https:/
 
 An enticing game of chance where there are 3 boxes. You can attempt to open one for the price of a gold bar. One box has an amazing prize, one has just a gold bar, and one has a terrible prize (eg: beryl earrings).
 
-![Fire Casino]({{ site.img_url }}/adventures/fire-festival/casino.png){: width="100%" }
+![Fire Casino]({{ site.img_url }}/adventures/fire-festival/casino.webp){: width="100%" }
 
 # Wolf Fang Fist tournament
 

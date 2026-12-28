@@ -60,7 +60,7 @@ There were a bunch of Mileth Crypt hunting parties happening!
 
 We managed to vanquish a terror of the crypt!
 
-![Crypt Terror]({{ site.img_url }}/adventures/unora/release/crypt-terror.png){: width="100%" }
+![Crypt Terror]({{ site.img_url }}/adventures/unora/release/crypt-terror.webp){: width="100%" }
 
 You get a horse mount early on, which helps you travel faster!
 
@@ -68,7 +68,7 @@ You get a horse mount early on, which helps you travel faster!
 
 Deaths get announced to everyone online! RIP Viv, the first death of the open beta ;.;
 
-![First Death]({{ site.img_url }}/adventures/unora/release/first-death.png){: width="100%" }
+![First Death]({{ site.img_url }}/adventures/unora/release/first-death.webp){: width="100%" }
 
 We played a custom arena mode called "Hidden Havoc", which involved trying to dodge both hidden Aislings and the spreading lava
 

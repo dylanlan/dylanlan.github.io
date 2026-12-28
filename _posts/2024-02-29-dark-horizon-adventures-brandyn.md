@@ -17,7 +17,7 @@ Here are some recent adventures that the Aislings Brandyn, Broxy, and Nishioka p
 
 ## CR 56
 
-![CR 56]({{ site.img_url }}/adventures/brox/cr56.png){: width="100%" }
+![CR 56]({{ site.img_url }}/adventures/brox/cr56.webp){: width="100%" }
 
 
 ## Picnic

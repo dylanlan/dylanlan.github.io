@@ -34,7 +34,7 @@ Three event hosts quickly swapped the color of the balloons they were holding, t
 
 Three volunteers each whispered a secret about themselves to the event host Phever. The host would then announce each secret to the crowd, and participants tried to match each secret to a volunteer.
 
-![whos that aisling]({{ site.img_url }}/adventures/bindo-bash/whos-that-aisling.png){: width="100%" }
+![whos that aisling]({{ site.img_url }}/adventures/bindo-bash/whos-that-aisling.webp){: width="100%" }
 
 # Rap Battles
 
@@ -53,7 +53,7 @@ Lyrically inclined Aislings battled each other in a tournament of 4-verse raps.
 
 Bindo shouted a bunch of commands which participants had to follow, but ONLY if he started his statement with "Bindo says".
 
-![bindo says]({{ site.img_url }}/adventures/bindo-bash/bindo-says.png){: width="100%" }
+![bindo says]({{ site.img_url }}/adventures/bindo-bash/bindo-says.webp){: width="100%" }
 
 
 <details><summary>Winner:</summary>

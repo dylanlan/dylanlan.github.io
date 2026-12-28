@@ -25,7 +25,7 @@ All attendants got to walk down a decorated carpet entrance in pairs!
 ## Best Fashion
 Chocolate council voted for their picks of best fashion from those attending!
 
-![best dressed men]({{ site.img_url }}/adventures/chocolate-guild-ball/best-dressed-men.png){: width="100%" }
+![best dressed men]({{ site.img_url }}/adventures/chocolate-guild-ball/best-dressed-men.webp){: width="100%" }
 
 Best Dressed Men were:
 
@@ -42,7 +42,7 @@ Dashe:
 ![Dashe]({{ site.img_url }}/adventures/chocolate-guild-ball/dashe.png)
 
 
-![best dressed women]({{ site.img_url }}/adventures/chocolate-guild-ball/best-dressed-women.png){: width="100%" }
+![best dressed women]({{ site.img_url }}/adventures/chocolate-guild-ball/best-dressed-women.webp){: width="100%" }
 
 Best Dressed Women:
 
@@ -71,7 +71,7 @@ Dezy hosted a fun game of chance for attendants, where they had to guess which p
 ## Comedy Contest
 Attendants could sign up to tell jokes, and the funniest joke would win a prize!
 
-![comedy contest]({{ site.img_url }}/adventures/chocolate-guild-ball/jokes.png){: width="100%" }
+![comedy contest]({{ site.img_url }}/adventures/chocolate-guild-ball/jokes.webp){: width="100%" }
 
 <details><summary>Winner:</summary>
 boomers
@@ -80,18 +80,18 @@ boomers
 ## Proposal
 MarieFinch proposed to Amorgane during the Ball, and it was heckin cute!
 
-![proposal]({{ site.img_url }}/adventures/chocolate-guild-ball/proposal.png){: width="100%" }
+![proposal]({{ site.img_url }}/adventures/chocolate-guild-ball/proposal.webp){: width="100%" }
 
 ## King & Queen
 All attendants got to vote for the King and Queen of the Ball
 
-![king]({{ site.img_url }}/adventures/chocolate-guild-ball/king.png){: width="100%" }
+![king]({{ site.img_url }}/adventures/chocolate-guild-ball/king.webp){: width="100%" }
 
 Amorgane:
 
 ![amorgane]({{ site.img_url }}/adventures/chocolate-guild-ball/amorgane.png)
 
-![queen]({{ site.img_url }}/adventures/chocolate-guild-ball/queen.png){: width="100%" }
+![queen]({{ site.img_url }}/adventures/chocolate-guild-ball/queen.webp){: width="100%" }
 
 MarieFinch:
 

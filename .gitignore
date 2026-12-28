@@ -18,6 +18,3 @@ TODO.md
 
 # Node packages for the script tests
 node_modules/
-
-# Images waiting to be uploaded to the bucket
-_upload/
