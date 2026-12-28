@@ -2,7 +2,7 @@
 layout: post
 title:  Fire Festival
 date:   2024-06-07
-categories: [events, adventures]
+categories: [events]
 permalink: /events/2024/06/07/fire-festival/
 redirect_from:
   - /adventures/2024/06/07/fire-festival/

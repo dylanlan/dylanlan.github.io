@@ -523,12 +523,28 @@ header {
 }
 .article-card{
     list-style-type: none;
+    position: relative;
 }
-.article-card a :hover{
-    text-decoration: none;
-    background: #303030!important;
-    border-color: #303030;
-    background: transparent;
+// above the title's stretched link, so it can be clicked
+#article-alert a {
+    position: relative;
+    z-index: 2;
+    color: var(--main-text-color) !important;
+}
+.article-date {
+    color: var(--main-text-color);
+    opacity: 0.75;
+    font-size: 15px;
+}
+// highlight the whole row, as clicking anywhere on it opens the post
+.article-card:hover,
+.article-card:focus-within {
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 8px;
+
+    .article-card-link {
+        text-decoration: underline;
+    }
 }
 
 #profile-card {

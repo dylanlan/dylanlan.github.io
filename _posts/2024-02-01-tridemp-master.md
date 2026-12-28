@@ -2,7 +2,9 @@
 layout: post
 title:  Tridemp Master Disaster
 date:   2024-02-01
-categories: awakening
+categories: [low level]
+permalink: /low-level/2024/02/01/tridemp-master/
+redirect_from: /awakening/2024/02/01/tridemp-master/
 thumbnail: thumbnails/tridemp-master-disaster-thumbnail.png
 header: thumbnails/tridemp-master-disaster-header.png
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: Lore Class by NaLyd
 date: 2025-07-11
-categories: [college, adventures]
+categories: [college]
 permalink: /college/2025/07/11/nalyd-lore-class-memories/
 redirect_from:
   - /adventures/2025/07/11/nalyd-lore-class-memories/

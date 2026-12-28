@@ -3,8 +3,9 @@ layout: post
 author: Dylanlan
 title:  "The Porte Moose Chainmail Experiment"
 date:   2024-01-14
-categories: adventures
-redirect_from: /adventure/2024/01/14/porte-moose-experiment/
+categories: [low level]
+permalink: /low-level/2024/01/14/porte-moose-experiment/
+redirect_from: [/adventure/2024/01/14/porte-moose-experiment/, /adventures/2024/01/14/porte-moose-experiment/]
 header: thumbnails/porte-experiment-header.png
 thumbnail: thumbnails/porte-thumbnail.png
 ---

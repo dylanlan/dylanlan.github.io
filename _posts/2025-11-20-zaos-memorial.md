@@ -2,7 +2,7 @@
 layout: post
 title: Zaos Memorial
 date: 2025-11-20
-categories: [events, adventures]
+categories: [events]
 permalink: /events/2025/11/20/zaos-memorial/
 redirect_from:
   - /adventures/2025/11/20/zaos-memorial/

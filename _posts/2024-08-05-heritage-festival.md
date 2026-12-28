@@ -2,7 +2,7 @@
 layout: post
 title: Heritage Festival
 date: 2024-08-05
-categories: [events, adventures]
+categories: [events, troupe]
 permalink: /events/2024/08/05/heritage-festival/
 redirect_from:
   - /adventures/2024/08/05/heritage-festival/

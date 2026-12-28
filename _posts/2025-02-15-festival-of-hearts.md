@@ -2,7 +2,7 @@
 layout: post
 title: Festival of Hearts 2025
 date: 2025-02-15
-categories: [events, adventures]
+categories: [events, troupe]
 permalink: /events/2025/02/15/festival-of-hearts/
 redirect_from:
   - /adventures/2025/02/15/festival-of-hearts/

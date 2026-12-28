@@ -2,7 +2,7 @@
 layout: post
 title: Two Sentence Horror
 date: 2025-02-23
-categories: [college, adventures]
+categories: [college]
 permalink: /college/2025/02/23/two-sentence-horror/
 redirect_from:
   - /adventures/2025/02/23/two-sentence-horror/

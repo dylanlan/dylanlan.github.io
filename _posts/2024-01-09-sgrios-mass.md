@@ -2,7 +2,8 @@
 layout: post
 title:  "Sgrios Mass"
 date:   2024-01-09
-categories: religion
+categories: [religion, low level]
+permalink: /religion/2024/01/09/sgrios-mass/
 header: thumbnails/sgrios-mass-header.png
 thumbnail: thumbnails/sgrios-mass-thumbnail.png
 ---

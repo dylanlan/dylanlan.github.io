@@ -16,6 +16,9 @@ layout: page
 <h5>Other Categories</h5>
 
 <ul>
+  <li class="tag-head">
+    <a href="{{ site.baseurl }}/blog/categories/">all</a>
+  </li>
   {% assign sorted_categories = site.categories | sort %}
   {% for item in sorted_categories %}
   {% assign name = item | first %}

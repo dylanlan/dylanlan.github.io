@@ -2,7 +2,8 @@
 layout: post
 title:  "Deoch Mass"
 date:   2024-01-10
-categories: religion
+categories: [religion, low level]
+permalink: /religion/2024/01/10/deoch-mass/
 header: thumbnails/deoch-mass-header.png
 thumbnail: thumbnails/deoch-mass-thumbnail.png
 ---

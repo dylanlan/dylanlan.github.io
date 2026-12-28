@@ -2,7 +2,7 @@
 layout: post
 title:  "Protein goes to School"
 date:   2024-01-09
-categories: [college, adventures]
+categories: [college, low level]
 permalink: /college/2024/01/09/protein-school/
 redirect_from:
   - /adventures/2024/01/09/protein-school/

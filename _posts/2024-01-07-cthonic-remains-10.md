@@ -2,8 +2,9 @@
 layout: post
 title:  "Cthonic Remains 10"
 date:   2024-01-07
-categories: adventures
-redirect_from: /adventure/2024/01/07/cthonic-remains-10/
+categories: [low level]
+permalink: /low-level/2024/01/07/cthonic-remains-10/
+redirect_from: [/adventure/2024/01/07/cthonic-remains-10/, /adventures/2024/01/07/cthonic-remains-10/]
 header: thumbnails/cr10-header.png
 thumbnail: thumbnails/cr-10-thumbnail.png
 ---

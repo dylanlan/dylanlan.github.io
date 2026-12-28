@@ -2,7 +2,7 @@
 layout: post
 title: Fire Spirit Mass
 date: 2026-09-27
-categories: [religion, adventures]
+categories: [religion]
 permalink: /religion/2026/09/27/fire-spirit-mass/
 redirect_from:
   - /adventures/2026/09/27/fire-spirit-mass/

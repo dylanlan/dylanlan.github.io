@@ -2,7 +2,7 @@
 layout: post
 title: Community Fair
 date: 2026-06-20
-categories: [events, adventures]
+categories: [events]
 permalink: /events/2026/06/20/community-fair/
 redirect_from:
   - /adventures/2026/06/20/community-fair/

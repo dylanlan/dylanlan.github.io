@@ -19,20 +19,6 @@ Choices are saved in `localStorage` under `legendChecklistV2`
    in the CSV silently breaks its rule.
 Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
-3. Post previews (done): the blog list cards show each post's `summary`, or else the start of
-   its first paragraph.
-4. Linking between posts (done): `_includes/post_links.html` adds previous / next links and
-   up to three more posts of the same first category under each post.
-5. Page headings (done): every page has one `<h1>`. `_layouts/page.html` adds the page's
-   `title` unless the content has exactly one `#` heading of its own; `_includes/demote_h1.html`
-   turns the other `#` headings (and those in posts) into `<h2 class="h1">`.
-6. Weekly external link check (done): `.github/workflows/external-links.yml` runs
-   `check_links.py --external` on Mondays. See AGENTS.md.
-7. Drop jQuery (done): only gallery pages load it, for lightGallery
-   (`_includes/gallery-layout.html`).
-8. Visitor counts (done): GoatCounter, at https://dylanlan.goatcounter.com. The script is in
-   `_includes/head.html`, for production builds only (which GitHub Pages' are).
-
 Old TODO:
 
 - Low quality gallery images

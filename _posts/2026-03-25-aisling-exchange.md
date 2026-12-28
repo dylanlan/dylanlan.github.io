@@ -2,7 +2,7 @@
 layout: post
 title: Aisling Exchange Site
 date: 2026-03-25
-categories: [news, adventures]
+categories: [news]
 permalink: /news/2026/03/25/aisling-exchange/
 redirect_from:
   - /adventures/2026/03/25/aisling-exchange/

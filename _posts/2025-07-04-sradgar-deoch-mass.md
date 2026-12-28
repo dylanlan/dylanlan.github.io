@@ -2,7 +2,7 @@
 layout: post
 title: Deoch Mass by SradGar
 date: 2025-07-04
-categories: [religion, adventures]
+categories: [religion]
 permalink: /religion/2025/07/04/sradgar-deoch-mass/
 redirect_from:
   - /adventures/2025/07/04/sradgar-deoch-mass/

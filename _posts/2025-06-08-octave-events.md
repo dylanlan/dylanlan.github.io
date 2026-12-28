@@ -2,7 +2,7 @@
 layout: post
 title: Octave Events
 date: 2025-06-08
-categories: [events, adventures]
+categories: [events, troupe]
 permalink: /events/2025/06/08/octave-events/
 redirect_from:
   - /adventures/2025/06/08/octave-events/

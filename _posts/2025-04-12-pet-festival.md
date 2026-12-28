@@ -2,7 +2,7 @@
 layout: post
 title: Pet Appreciation Festival
 date: 2025-04-12
-categories: [events, adventures]
+categories: [events, troupe]
 permalink: /events/2025/04/12/pet-festival/
 redirect_from:
   - /adventures/2025/04/12/pet-festival/

@@ -2,7 +2,7 @@
 layout: post
 title: Bindo Video
 date: 2025-05-30
-categories: [news, adventures]
+categories: [news]
 permalink: /news/2025/05/30/bindo-video/
 redirect_from:
   - /adventures/2025/05/30/bindo-video/

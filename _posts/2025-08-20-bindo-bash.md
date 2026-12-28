@@ -2,7 +2,7 @@
 layout: post
 title: Bindo's Bash
 date: 2025-08-20
-categories: [events, adventures]
+categories: [events]
 permalink: /events/2025/08/20/bindo-bash/
 redirect_from:
   - /adventures/2025/08/20/bindo-bash/

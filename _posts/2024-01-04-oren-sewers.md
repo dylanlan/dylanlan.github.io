@@ -2,8 +2,9 @@
 layout: post
 title:  "Oren Sewers"
 date:   2024-01-04
-categories: adventures
-redirect_from: /adventure/2024/01/04/oren-sewers/
+categories: [low level]
+permalink: /low-level/2024/01/04/oren-sewers/
+redirect_from: [/adventure/2024/01/04/oren-sewers/, /adventures/2024/01/04/oren-sewers/]
 header: thumbnails/oren-sewers-header.png
 thumbnail: thumbnails/oren-sewers-thumbnail.png
 ---

@@ -2,7 +2,8 @@
 layout: post
 title:  "Sradagan Awakening"
 date:   2024-01-08
-categories: awakening
+categories: [awakening, low level]
+permalink: /awakening/2024/01/08/protein-sradagan/
 header: thumbnails/sradagan-header.png
 thumbnail: thumbnails/sradagan-thumbnail.png
 ---

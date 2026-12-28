@@ -2,8 +2,9 @@
 layout: post
 title:  "Lynith Sea"
 date:   2024-01-03
-categories: adventures
-redirect_from: /adventure/2024/01/03/lynith-sea/
+categories: [low level]
+permalink: /low-level/2024/01/03/lynith-sea/
+redirect_from: [/adventure/2024/01/03/lynith-sea/, /adventures/2024/01/03/lynith-sea/]
 header: thumbnails/lynith-sea-header.png
 thumbnail: thumbnails/lynith-sea-thumbnail.png
 ---

@@ -101,9 +101,11 @@ linked to. `sitemap: false` separately leaves it out of `sitemap.xml`.
 ## Categories
 
 - **The first category is the primary one.** Use a specific category where one fits
-  (`events`, `college`, `news`, `religion`), with `adventures` second. Quests and
-  general adventures use just `adventures`. Others in use: `awakening`, `letters`,
-  `guides`.
+  (`events`, `college`, `news`, `religion`), and `adventures` only for general
+  adventures that fit nothing else. Others in use: `awakening`, `letters`, `guides`,
+  `wedding`, `low level` (stories with Protein) and `troupe` (anything with the Suomi
+  Troupe). A name with a space
+  needs a list, `categories: [low level]`, and a `permalink:` using `low-level`.
 - A new category needs a page, `categories/<name>.md`, or its links will 404:
 
   ```yaml

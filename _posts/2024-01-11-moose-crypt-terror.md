@@ -2,8 +2,9 @@
 layout: post
 title:  "Moose: Terror of the Crypt"
 date:   2024-01-11
-categories: adventures
-redirect_from: /adventure/2024/01/11/moose-crypt-terror/
+categories: [low level]
+permalink: /low-level/2024/01/11/moose-crypt-terror/
+redirect_from: [/adventure/2024/01/11/moose-crypt-terror/, /adventures/2024/01/11/moose-crypt-terror/]
 header: thumbnails/terror-moose-header2.png
 thumbnail: thumbnails/terror-moose-thumbnail.png
 ---

@@ -2,7 +2,7 @@
 layout: post
 title: Tavaly Quest Part 2
 date: 2026-12-18
-categories: adventures
+categories: [guides, news]
 thumbnail: thumbnails/tavaly-quest-part-2-thumbnail.png
 header: thumbnails/tavaly-quest-part-2-header.png
 permalink: /tav2
