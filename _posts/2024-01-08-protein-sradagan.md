@@ -7,8 +7,6 @@ header: thumbnails/sradagan-header.png
 thumbnail: thumbnails/sradagan-thumbnail.png
 ---
 
-Coming soon: Sradagan reborn??
-
 On this day, the Sradagan Fellowship was originally created by PaladinJack (who later renamed to `Aon`)! Protein promptly joined afterwards.
 
 The idea was spawned from a simple longing for more Temuairan adventures. More appreciation and enjoyment of the areas and quests that are often neglected in this day and age.

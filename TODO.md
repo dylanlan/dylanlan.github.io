@@ -13,33 +13,33 @@ in `assets/js/`, loaded in this order:
 Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
 
-1. "Has a guide" filter (done): show only marks with a link in `acquiredFrom` or `details` (`hasLink` in
-   the script), and ideally the ones without, to see which still need a guide.
-2. Level and insight requirements per mark: needs new CSV columns first. Would allow an
+1. Level and insight requirements per mark: needs new CSV columns first. Would allow an
    "available to me now" view using the Aisling's level and insight.
-3. Fold the buttons away (done): move "Export backup", "Import backup" and "Clear my ticked marks" into
-   one collapsed "Saved data" section.
-4. Trim the Status filter (done): it has eight buttons. Put "Everything" and "Unavailable" behind "More".
-5. Shorten the intro (done): after a first visit, collapse the two paragraphs into "How this works".
-6. Split the script (done): separate files for rules, rendering and saved data. It must still work as
-   plain script tags, since GitHub Pages does no bundling.
-7. Add tests (done): `npm test` runs `tests/` (matching, rules, saved data, the page and the
-   search bar), and `.github/workflows/check-site.yml` runs it too.
-8. Check the CSV automatically in that workflow (done): duplicate marks, unknown classes, broken links,
-   and script rules that name marks missing from the CSV. Links are checked by
-   `.github/scripts/check_links.py`, the rest by `tests/data.test.js`.
-9. Move rules into the CSV: level-locked marks are listed by name in `legend-mark-rules.js`, so renaming one
+2. Move rules into the CSV: level-locked marks are listed by name in `legend-mark-rules.js`, so renaming one
    in the CSV silently breaks its rule.
-10. Retire the legacy checklist (done). Its old address redirects to the current one.
+Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
+
+3. Post previews (done): the blog list cards show each post's `summary`, or else the start of
+   its first paragraph.
+4. Linking between posts: add "previous / next" links and a few related posts (same category)
+   at the bottom of each post, in `_layouts/post.html` or `_includes/blog_post_article.html`.
+   Must work in GitHub Pages safe mode, so plain Liquid (`page.previous`, `site.related_posts`
+   or a category loop). Covers "Link blog posts together more" in the old list.
+5. Page headings: about half the pages have no `<h1>`. Have `_layouts/page.html` show the
+   page's `title` as one, taking care not to double it on pages that already start with `#`
+   (and fix pages with several, such as `pages/tav2.md`).
+6. Weekly external link check: a scheduled GitHub Action that reports dead links to other
+   websites without failing the site build. `.github/scripts/check_links.py` skips them today.
+   Some sites (Fandom, WineHQ) answer 403 to scripts, so don't count that as dead.
+7. Drop jQuery: `_includes/head.html` loads it on every page, but only
+   `assets/js/mode-switcher.js` and `_includes/gallery-layout.html` (lightGallery) use it.
+   Rewrite the switcher without it, and load jQuery from the gallery layout only.
+8. Visitor counts: add a privacy-friendly counter such as GoatCounter in
+   `_includes/head.html`, for the live site only. The owner has to sign up first and give
+   the site code.
 
 Old TODO:
 
-- Legend Mark Checklist page!
-    - Double check matching logic & export/import
-    - Drop downs for first and second class? Auto fill from legend marks?
-    - Cross out marks that can't be obtained from other classes or exclusive groups?
-- Clean up remote repo size
-    - DELETE IMAGES FROM REMOTE GIT HISTORY - NEED GITHUB SUPPORT TO DELETE THE PULL REQUEST REFS?
 - Low quality gallery images
 - Get new Dylanlan pic unstretched
 - Unstretch cursed mail
@@ -47,8 +47,3 @@ Old TODO:
 - Fill out gallery pictures more, and descriptions?
 - Fill out descriptions of old adventure posts
 - Link blog posts together more?
-- Add Github actions??
-- Add a dead-link-detector??
-- investigate commented out things? Subscribe emails, search bar, comment section, etc???
-
-

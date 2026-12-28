@@ -11,7 +11,7 @@ thumbnail: thumbnails/fire-spirit-mass-thumbnail.png
 header: thumbnails/fire-spirit-mass-header.png
 ---
 
-A group of eleven fiery Aislings gathered just outside Hwarone to complete a rare Fire Reverence 5 Mass ceremonty - something that hasn't been accomplished in many years!
+A group of eleven fiery Aislings gathered just outside Hwarone to complete a rare Fire Reverence 5 Mass ceremony - something that hasn't been accomplished in many years!
 
 They each received a coveted Pet Blaze. Earth and Water masses coming soon?!
 
