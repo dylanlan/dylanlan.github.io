@@ -1,0 +1,52 @@
+.blog-post {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    transition: all 0.3s cubic-bezier(.25, .8, .25, 1);
+    width: 45%;
+    height: auto;
+    margin: 20px auto !important;
+}
+
+// phones: the list's indent and the card's margins and padding leave the text narrow
+@media (max-width: 600px) {
+    .blog-post-list {
+        margin-left: 0;
+        padding: 0;
+
+        .blog-post {
+            margin: 10px 0 !important;
+            padding: 12px !important;
+        }
+
+        .card-body {
+            padding: 12px 4px 4px;
+        }
+    }
+
+    .blog-post-column {
+        padding: 0 12px;
+    }
+}
+
+.blog-post-thumbnail {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 20px auto 0;
+}
+
+.blog-post:hover,
+.blog-post:focus-within {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    // the shadow alone hardly shows in dark mode
+    background-image: linear-gradient(rgba(128, 128, 128, 0.2), rgba(128, 128, 128, 0.2));
+
+    .blog-post-link {
+        text-decoration: underline;
+    }
+}
+
+.blog-post-link {
+    color: var(--bold-color) !important;
+    text-decoration: none;
+}

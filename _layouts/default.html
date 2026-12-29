@@ -1,27 +1,6 @@
 ---
-layout: compress
+layout: base
+container_class: main-container
+header_anchors: true
 ---
-
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
-{%- include head.html -%}
-<body>
-        {%- include header.html -%}
-        <div class="main-container">
-            {{ content }}
-        </div>
-        {%- include footer.html -%}
-     <script src="{{site.url}}{{site.baseurl}}/assets/js/header-anchors.js"></script>
-     <script src="{{site.url}}{{site.baseurl}}/assets/js/page-nav.js"></script>
-     <script>
-            var options = {
-                classname: 'progressline',
-                id: 'my-id'
-            };
-            var nanobar = new Nanobar( options );
-            nanobar.go( 30 );
-            nanobar.go( 76 );
-            nanobar.go(100);
-        </script>
-  </body>
-</html>
+{{ content }}

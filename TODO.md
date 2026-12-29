@@ -27,7 +27,7 @@ UX improvements:
 4. DONE (it already was: `assets/css/main.scss`, below 600px). Stack the two-column tables in `pages/links.md` and `pages/misc.md` on phones.
 5. DONE (`assets/js/page-nav.js`). Long pages (`pages/records.md`, `links.md`, `legend-marks.md`): add a "back to top" button and a
    jump menu that stays on screen.
-6. Theme toggle in `_includes/header.html` has no accessible name (screen readers say "checkbox").
+6. DONE. Theme toggle in `_includes/header.html` has no accessible name (screen readers say "checkbox").
 7. Fix or retire `pages/records-all.md`: 7 image addresses contain `undefined`, and the main
    navigation pages don't link to it. The link check skips it.
 
@@ -42,7 +42,7 @@ Repo organization:
     `products` collection, the placeholder `SECURITY.md` and issue templates.
 11. Check for unused files: nothing in the repo links to the sheet music in `assets/pdf` (20 MB) or
     to `assets/txt`. Check for outside links before removing. (Idea 13 would use the PDFs.)
-12. Merge the shared parts of `_layouts/default.html` and `full-width.html`, and split
+12. DONE (`_layouts/base.html`, `_sass/devlopr/`). Merge the shared parts of `_layouts/default.html` and `full-width.html`, and split
     `_sass/devlopr.scss` (about 1,250 lines) by area.
 
 New features:

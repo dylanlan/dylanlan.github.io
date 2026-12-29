@@ -1,0 +1,99 @@
+/* Navigation Header */
+header {
+    background-color: var(--main-background-color);
+    box-shadow:0px;
+    height: auto;
+    width: 100%;
+    padding: 11px;
+}
+
+/* bootstrap override */
+.container-fluid {
+    padding: 0px !important;
+    width: fit-content !important;
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-top: 10px !important;
+}
+.card {
+    margin: 20px !important;
+    padding: 20px !important;
+    background-color: var(--card-background-color) !important;
+}
+
+#topNav{
+    padding-left: 15%;
+    padding-right: 15%;
+    background-color: var(--main-background-color) !important;
+    box-shadow: #000 0px 0px 8px;
+}
+
+#navbar-hamburger {
+    color: var(--bold-color) !important;
+}
+
+.navbar-dark .navbar-brand {
+    color: #ff7601 !important;
+}
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--nav-link-color) !important;
+    transition: color 0.3s ease;
+    
+    &:hover {
+        color: #ff7601 !important;
+    }
+}
+.navbar-dark .navbar-toggler {
+    border-color:transparent !important;
+}
+
+.btn-dark {
+    background-color:var(--button-background-color) !important;
+    color: var(--bold-color) !important;
+}
+
+.img-thumbnail {
+    padding: .25rem;
+    background-color: #000 !important;
+    border: 1px solid #020305 !important;
+    border-radius: .25rem;
+    max-width: 100%;
+    height: auto;
+    margin: 15px;
+}
+.card-title {
+    margin-bottom: .75rem !important;
+}
+
+#blog-post-container{
+    margin-top: 20px;
+    margin-left: -35px;
+}
+
+/* pagination */
+.pagination-link{
+    padding:15px;
+    background-color: var(--card-background-color);
+    text-decoration: none;
+}
+.pagination-link a:hover{
+    background-color: var(--main-background-color);
+    text-decoration: none;
+}
+.pagination {
+    display: -ms-flexbox;
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: .25rem;
+    margin-left: 20px !important;
+}
+
+.lead {
+    font-size: 1.30rem !important;
+    font-weight: 600;
+}
+
+/* Share page buttons */
+
+/* floating btn for buy me coffee */

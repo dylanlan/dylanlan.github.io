@@ -51,7 +51,8 @@ bundle install
 | `_posts/` | Blog posts |
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
-| `_layouts/`, `_includes/` | Templates |
+| `_layouts/`, `_includes/` | Templates. `base.html` is the page shell; `default.html` and `full-width.html` only set its options |
+| `_sass/` | Theme styles. `devlopr.scss` imports the files in `devlopr/`, split by area; their order matters |
 | `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching |
 | `_data/clergy-2025.json`, `guilds-2025.json`, `legend-marks.csv` | Tables on the temple clergy, guild members and legend marks pages. Edit these; the downloads of the same names in `assets/` are templates generated from them |
 | `_data/all-mark-data.csv` | Data for the legend mark checklist. `assets/csv/all-mark-data.csv`, which the page loads, is a template generated from it |

@@ -1,0 +1,78 @@
+/* Homepage project cards*/
+
+// #blog-posts-container{
+//     margin-left:20px !important;
+// }
+
+#article-container{
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 50fr 4fr;
+}
+
+#recent-articles {
+    margin-top: 100px !important;
+}
+
+#recent-articles-header{
+    display: grid;
+    width: 100%;
+    grid-template-columns: 17fr 2fr;
+}
+
+#article-img, #article-link, #article-alert {
+    padding-left: 5px;
+    padding-top: 2px;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+}
+.recent-article-link{
+    font-size: 20px;
+    text-decoration: none;
+}
+.article-card-link, .article-card-link:hover{
+    text-decoration: none;
+    color: orange !important;
+}
+.article-card{
+    list-style-type: none;
+    position: relative;
+}
+// above the title's stretched link, so it can be clicked
+#article-alert a {
+    position: relative;
+    z-index: 2;
+    color: var(--main-text-color) !important;
+}
+.article-date {
+    color: var(--main-text-color);
+    opacity: 0.75;
+    font-size: 15px;
+}
+// highlight the whole row, as clicking anywhere on it opens the post
+.article-card:hover,
+.article-card:focus-within {
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 8px;
+
+    .article-card-link {
+        text-decoration: underline;
+    }
+}
+
+#profile-card {
+    text-align: center;
+    .nav-link {
+        font-size: 15px !important;
+        color: var(--main-text-color);
+        font-weight: 600;
+    }
+
+}
+
+.author-profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}

@@ -1,0 +1,73 @@
+// pictures in posts, shown large (assets/js/image-viewer.js)
+.image-viewer-source {
+    cursor: zoom-in;
+}
+
+.image-viewer {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.94);
+
+    &::backdrop {
+        background: transparent;
+    }
+
+    button {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #777;
+        border-radius: 50%;
+        background: rgba(20, 20, 22, 0.8);
+        color: #eee;
+        font-size: 20px;
+    }
+
+    &.is-single .image-viewer__previous,
+    &.is-single .image-viewer__next {
+        display: none;
+    }
+}
+
+.image-viewer__close {
+    top: 12px;
+    right: 12px;
+}
+
+.image-viewer__previous {
+    bottom: 12px;
+    left: 12px;
+}
+
+.image-viewer__next {
+    bottom: 12px;
+    right: 12px;
+}
+
+.image-viewer__stage {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    img {
+        flex: none;
+        margin: auto; // centres it, and still lets all of it be scrolled to when zoomed
+        max-width: none;
+        cursor: zoom-in;
+        image-rendering: pixelated;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+}
+
+.image-viewer.is-zoomed .image-viewer__stage img {
+    cursor: zoom-out;
+}

@@ -1,0 +1,119 @@
+/* Specific page styling */
+.infoTooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: help;
+}
+
+.infoTooltipText {
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: 320px;
+    max-width: 80vw;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #333;
+    color: #fff;
+    font-family: $body-typeface;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.35;
+    text-align: left;
+    transform: translateX(-50%);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.infoTooltip:hover .infoTooltipText,
+.infoTooltip:focus .infoTooltipText {
+    visibility: visible;
+    opacity: 1;
+}
+
+.badWordsInputContainer {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+}
+
+.badWordsInputHighlight {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 16px;
+    line-height: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    pointer-events: none;
+    color: #000;
+}
+
+.blockedWordsList {
+    margin: -10px 0 20px;
+}
+
+.blockedWordsList summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.blockedWordsList ul {
+    columns: 3;
+    margin-top: 10px !important;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+#badWordsInput,
+#charNameInput {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    color: transparent;
+    caret-color: #333;
+    background-color: transparent;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+#badWordsInput {
+    min-height: 100px;
+}
+
+#badWordsInput::placeholder,
+#charNameInput::placeholder {
+    color: #999;
+}
+
+.badWordsHighlight {
+    background-color: #ffcccc;
+    color: #cc0000;
+    font-weight: bold;
+}
