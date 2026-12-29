@@ -163,3 +163,9 @@ exclude:
 
 
 destination: ./build
+
+# The local build's Dart Sass warns that @import is going away. The styles have to keep
+# using it: GitHub Pages builds with an older Sass which has no @use.
+sass:
+  silence_deprecations:
+    - import
