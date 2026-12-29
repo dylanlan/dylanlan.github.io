@@ -22,9 +22,9 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 UX improvements:
 
-3. Tap screenshots in posts to enlarge them: game text is tiny on phones. Album pages already use
+3. DONE (`assets/js/image-viewer.js`). Tap screenshots in posts to enlarge them: game text is tiny on phones. Album pages already use
    lightGallery (`_includes/memories-album.html`, which loads jQuery); posts have no viewer.
-4. Stack the two-column tables in `pages/links.md` and `pages/misc.md` on phones.
+4. DONE (it already was: `assets/css/main.scss`, below 600px). Stack the two-column tables in `pages/links.md` and `pages/misc.md` on phones.
 5. DONE (`assets/js/page-nav.js`). Long pages (`pages/records.md`, `links.md`, `legend-marks.md`): add a "back to top" button and a
    jump menu that stays on screen.
 6. Theme toggle in `_includes/header.html` has no accessible name (screen readers say "checkbox").
