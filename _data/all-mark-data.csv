@@ -1,13 +1,13 @@
-example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtainable,canBeRemoved,canBeRepeated,color,icon,text,aisling,acquiredFrom,details
+example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtainable,removable,repeatable,color,icon,text,aisling,acquiredFrom,details
 ,Political,"Mileth,Rucesion",,,No,Yes,Yes,Yes,Yes,White,Person,- Able to Sponsor,NaLyd,Mileth/Rucesion Political Position,How many Aislings you are able to sponsor for poltical positions in your town
-,Quest,Sick Child,,,No,No,Yes,No,No,Brown,Person,- Aided the Pact of Anaman,SneakySummy,Sick Child Quest,
+,Quest,Sick Child,,,No,No,Yes,No,No,Brown,Person,- Aided the Pact of Anaman,SneakySummy,[Cured the Sick Child Quest](https://vorlof.com/quests/curedsickchild.html),
 ,Religious,Cail,,,No,No,Yes,Yes,Yes,White,Priest,- Cail Probate by <Aisling>,EightProbate,Religious Temple,Joining a religion while unregistered and above insight 11
 ,Religious,Cail,Temple Rank,,No,No,Yes,Yes,Yes,White,Priest,- Cail Worshipper by <Aisling>,SmrtDruid,Religious Temple,Joining a religion while registered and above insight 11
 ,Religious,Ceannlaidir,,,No,No,Yes,Yes,Yes,White,Priest,- Ceannlaidir Probate by <Aisling>,EightProbate,Religious Temple,Joining a religion while unregistered and above insight 11
 ,Religious,Ceannlaidir,Temple Rank,,No,No,Yes,Yes,Yes,White,Priest,- Ceannlaidir Worshipper by <Aisling>,Smash,Religious Temple,Joining a religion while registered and above insight 11
 ,Religious,Deoch,,,No,No,Yes,Yes,Yes,White,Priest,- Deoch Probate by <Aisling>,EightProbate,Religious Temple,Joining a religion while unregistered and above insight 11
 ,Religious,Deoch,Temple Rank,,No,No,Yes,Yes,Yes,White,Priest,- Deoch Worshipper by <Aisling>,BeagAthar,Religious Temple,Joining a religion while registered and above insight 11
-,Quest,Fisk,Fisk,,No,Yes,Yes,No,No,White,Person,- Disreputable,Darkrai,Fisk's Secret Quest,"Complete the Fisk's Secret quest but at the final step, tell Fisk that you told Bertil it was from him."
+,Quest,Fisk,Fisk,,No,Yes,Yes,No,No,White,Person,- Disreputable,Darkrai,[Fisk's Secret Quest](https://vorlof.com/quests/fisksecret.html),"Complete the Fisk's Secret quest but at the final step, tell Fisk that you told Bertil it was from him."
 ,Religious,Fiosachd,,,No,No,Yes,Yes,Yes,White,Priest,- Fiosachd Probate by <Aisling>,EightProbate,Religious Temple,Joining a religion while unregistered and above insight 11
 ,Religious,Fiosachd,Temple Rank,,No,No,Yes,Yes,Yes,White,Priest,- Fiosachd Worshipper by <Aisling>,MarioKart,Religious Temple,Joining a religion while registered and above insight 11
 ,Religious,Glioca,,,No,No,Yes,Yes,Yes,White,Priest,- Glioca Probate by <Aisling>,WisJunk,Religious Temple,Joining a religion while unregistered and above insight 11
@@ -46,7 +46,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Guild,Coup d'etat,,,No,Yes,No,?,Yes,White,Person,- Plans coup d'etat of <Aisling>,"(b0b_0001 on discord, their mogue)",,
 ,Religious,Heresy,,,No,Yes,Yes,?,Yes,White,Priest,- Plans heresy on <Aisling>,SneakySummy,Religious Temple,
 ,Political,"Mileth,Rucesion",,,No,Yes,Yes,Yes,Yes,White,Person,- Political Clout,NaLyd,Mileth/Rucesion Political Votes or Mileth College Award,Run for a political position in Mileth or Rucesion and receive Votes from other Aislings to increase your clout. You can also receive a set amount of clout by winning a Mileth College Award
-,Quest,Fisk,Fisk,,No,Yes,Yes,No,Yes - once,White,Person,- Reputable,Dylanlan,Fisk's Secret,Complete the Fisk's Secret quest without telling the secret. Also obtained from the one-time Wishing for Pudgy's Health event
+,Quest,Fisk,Fisk,,No,Yes,Yes,No,Yes - once,White,Person,- Reputable,Dylanlan,[Fisk's Secret Quest](https://vorlof.com/quests/fisksecret.html),Complete the Fisk's Secret quest without telling the secret. Also obtained from the one-time Wishing for Pudgy's Health event
 ,Religious,Sgrios,,,No,No,Yes,Yes,Yes,White,Priest,- Sgrios Probate by <Aisling>,EightProbate,Religious Temple,Joining a religion while unregistered and above insight 11
 ,Religious,Sgrios,Temple Rank,,No,No,Yes,Yes,Yes,White,Priest,- Sgrios Worshipper by <Aisling>,Dylanlan,Religious Temple,Joining a religion while registered and above insight 11
 ,College,Artist,,,No,No,Yes,Yes,?,Blue,Person,- Tentative Aisling Artist,BioMagus,Mileth College Submission,
@@ -79,23 +79,23 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,College,Lore Keeper,,,No,No,Yes,Yes,?,Blue,Person,- Tentative Village Lore Keeper,Dylanlan,Mileth College Submission,
 ,College,Memory,,,No,No,Yes,Yes,?,Blue,Person,- Tentative Village Memory,NaLyd,Mileth College Submission,A tentative legend mark to be replaced by an actual Village Memory mark. Awarded for winning the Memory of the Cycle contest from 2025: https://novus-imperia.com/college/2025.htm
 ,College,Philosopher,,,No,No,Yes,Yes,?,Blue,Person,- Tentative Village Philosopher,Kedian,Mileth College Submission,
-,Event,Insect,,,Yes,Sorta,No,No,,Blue,Person,1st Annual Insect Event- Elite Insect Catcher,adriela,Insect Event,"The original mark was ""Elite Insect Catcher"", but it got updated to the 1st annual one"
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,1st Annual Insect Event- Junior Insect Catcher,xLimited,Insect Event,"The original mark was ""Junior Insect Catcher"", but it got updated to the 1st annual one"
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,1st Annual Insect Event- Master Insect Catcher,,Insect Event,"The original mark was ""Master Insect Catcher"", but it got updated to the 1st annual one"
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,1st Annual Insect Event- Novice Insect Catcher,NagisaChan,Insect Event,"The original mark was ""Novice Insect Catcher"", but it got updated to the 1st annual one"
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,1st Annual Insect Event- Veteran Insect Catcher,Selenia,Insect Event,"The original mark was ""Veteran Insect Catcher"", but it got updated to the 1st annual one"
-,Event,Insect,,,Yes,Sorta,No,No,,Blue,Person,2nd Annual Insect Event- Elite Insect Catcher,BioMagus,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,2nd Annual Insect Event- Junior Insect Catcher,Lexem,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,2nd Annual Insect Event- Master Insect Catcher,ozmo,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,2nd Annual Insect Event- Novice Insect Catcher,DunaJr,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,2nd Annual Insect Event- Veteran Insect Catcher,,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,Blue,Person,3rd Annual Insect Event- Elite Insect Catcher,Bea,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,3rd Annual Insect Event- Junior Insect Catcher,Corlione,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,3rd Annual Insect Event- Master Insect Catcher,Sarumanis,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,3rd Annual Insect Event- Novice Insect Catcher,Madare,Insect Event,
-,Event,Insect,,,Yes,Sorta,No,No,,White,Person,3rd Annual Insect Event- Veteran Insect Catcher,Fang,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,Blue,Person,1st Annual Insect Event- Elite Insect Catcher,adriela,Insect Event,"The original mark was ""Elite Insect Catcher"", but it got updated to the 1st annual one"
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,1st Annual Insect Event- Junior Insect Catcher,xLimited,Insect Event,"The original mark was ""Junior Insect Catcher"", but it got updated to the 1st annual one"
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,1st Annual Insect Event- Master Insect Catcher,,Insect Event,"The original mark was ""Master Insect Catcher"", but it got updated to the 1st annual one"
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,1st Annual Insect Event- Novice Insect Catcher,NagisaChan,Insect Event,"The original mark was ""Novice Insect Catcher"", but it got updated to the 1st annual one"
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,1st Annual Insect Event- Veteran Insect Catcher,Selenia,Insect Event,"The original mark was ""Veteran Insect Catcher"", but it got updated to the 1st annual one"
+,Event,Insect,,,Yes,Sorta,No,No,No,Blue,Person,2nd Annual Insect Event- Elite Insect Catcher,BioMagus,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,2nd Annual Insect Event- Junior Insect Catcher,Lexem,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,2nd Annual Insect Event- Master Insect Catcher,ozmo,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,2nd Annual Insect Event- Novice Insect Catcher,DunaJr,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,2nd Annual Insect Event- Veteran Insect Catcher,,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,Blue,Person,3rd Annual Insect Event- Elite Insect Catcher,Bea,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,3rd Annual Insect Event- Junior Insect Catcher,Corlione,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,3rd Annual Insect Event- Master Insect Catcher,Sarumanis,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,3rd Annual Insect Event- Novice Insect Catcher,Madare,Insect Event,
+,Event,Insect,,,Yes,Sorta,No,No,No,White,Person,3rd Annual Insect Event- Veteran Insect Catcher,Fang,Insect Event,
 ,College,Artist,,,Yes,Yes,Yes,No,,Blue,Person,Abel Clave Artist,Mayheart,Mileth College Award,
-,Other,Mundane Birth,Birth,,Yes,No,Yes,Yes,,White,Person,Abel mundane birth,airy,Riona in Mileth Inn,
+,Other,Mundane Birth,Birth,,Yes,No,Yes,Yes,,White,Person,Abel mundane birth,airy,[Mundane Birth Quest](https://vorlof.com/quests/mundanebirth.html),
 ,Event,September,,,Yes,No,No,No,,White,Person,Accumulated Gillam's precious coins,Acesin,September Event,
 ,Event,September,,,Yes,No,No,No,,White,Person,Acquired Gillam's precious coins,ariesyeo,September Event,
 ,Event,December,,,Yes,Yes,Yes,No,,White,Person,Acquired Lonely Santa's Satchel,Arohanui,December Event,
@@ -107,8 +107,8 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,April,,,Yes,No,No,No,,White,Person,Adranuch's Redemption at Pravat (non-incrementing),Carnaugh,,Non-incrementing Redemption mark!
 ,Event,September,,,Yes,Yes,Yes,No,,White,Person,Aided Captain Spack Jarrow retrieve coins,Acesin,September Event,
 ,Event,September,,,Yes,No,No,No,,White,Person,Aided Temuairian Merchant's Guild,Arohanui,September Event,
-,Quest,Emerald Dawn,Emerald Dawn Aid,,Yes,No,Yes,No,,White,Person,Aided the Emerald Knights,AdelaideT,Emerald Dawn Quest,
-,Quest,Emerald Dawn,Emerald Dawn Aid,,Yes,No,Yes,No,,White,Person,Aided the Necromancer Order,Auzric,Emerald Dawn Quest,
+,Quest,Emerald Dawn,Emerald Dawn Aid,,Yes,No,Yes,No,,White,Person,Aided the Emerald Knights,AdelaideT,[Emerald Dawn Quest](https://vorlof.com/quests/emeralddawn.html),
+,Quest,Emerald Dawn,Emerald Dawn Aid,,Yes,No,Yes,No,,White,Person,Aided the Necromancer Order,Auzric,[Emerald Dawn Quest](https://vorlof.com/quests/emeralddawn.html),
 ,Event,October,,,Yes,No,No,No,,White,Person,Aided The Temuairian Beggar,Arohanui,October Event,
 ,Event,Undine Rebels,,,Yes,No,No,No,,White,Person,Aided the Undine Rebels,Krytos,,
 ,Other,Sparked,,,Yes,No,Yes,No,,White,Person,Aisling,Mayheart,Creating an Aisling,Created your Aisling character
@@ -124,12 +124,12 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,College,Persona,,,Yes,Yes,Yes,,,Blue,Person,Aisling Persona,BioMagus,Mileth College Award,
 ,College,Philosopher,,,Yes,Yes,Yes,,,Blue,Person,Aisling Philosopher,Kedian,Mileth College Award,
 ,College,Kedian,,,Yes,No,No,,,Blue,Person,Aisling Wise One,Kedian,,
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Allowed to Enter Secured Caves,iShallHeal,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Allowed to Enter Secured Caves,iShallHeal,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Event,September,,,Yes,No,No,,,White,Person,Amassed Gillam's precious coins,Acesin,September Event,
 ,Guild,Annoyed,,,Yes,Yes,No,,,Orange,Person,Annoyed <Aisling>,Bywyd,,
-,Quest,Beal na Carraige,,,Yes,No,Yes,,,White,Person,Archaeologist of Beal na Carraige,binnie,Beal na Carraige Quest,
+,Quest,Beal na Carraige,,,Yes,No,Yes,,,White,Person,Archaeologist of Beal na Carraige,binnie,[Archaeologist of Beal na Carriage Quest](https://vorlof.com/quests/archaeologistofbealnacarriage.html),
 ,Arena,Battles,,,Yes,Yes,Yes,,,White,Shield,Arena Battles,Abigor,Coliseum Arena,Participate in a hosted arena battle
-,Quest,Arena Circuit,,,Yes,No,Yes,,,White,Person,Arena Circuit Champion,Krytos,Arena Circuit Quest,Complete the Arena Circut quest at the Gladiator Arena in Medenia
+,Quest,Arena Circuit,,,Yes,No,Yes,,,White,Person,Arena Circuit Champion,Krytos,[Arena Circuit Quest](https://vorlof.com/quests/arenacircut.html),Complete the Arena Circut quest at the Gladiator Arena in Medenia
 ,Arena,Host,Arena Host,,Yes,No,Yes,,,White,Shield,Arena Host,Vamistle,Coliseum Arena Position,Become an Arena Host
 ,Arena,Host,Arena Host,,Yes,No,Yes,,,White,Shield,Arena Host Captain,Set,Coliseum Arena Position,Become an Arena Host Captain
 ,Arena,Victories,,,Yes,Yes,Yes,,,White,Shield,Arena Victories,Abigor,Coliseum Arena,Win a hosted arena battle
@@ -159,12 +159,12 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Arena,Balanced Arena,,,Yes,No,No,,,White,Heart,Balanced Arena Combatant,Amarranth,,Compete in the Balanced Arena
 ,Arena,Balanced Arena,,,Yes,Yes,No,,,White,Person,Balanced Arena Tester,Adriela,,Compete in the Balanced Arena testing
 ,Event,March,,,Yes,No,Yes,,,Green,Person,Banished Snakes from Lynith Beach Way,Dionia,March Event,
-,Quest,Blackstar,,,Yes,Yes,Yes,,,White,Person,Banished the Imperial Shade of Blackstar,Ailred,Blackstar Dungeon,Defeat the boss of Blackstar Crypt
+,Quest,Blackstar,,,Yes,Yes,Yes,,,White,Person,Banished the Imperial Shade of Blackstar,Ailred,[Blackstar Crypt Quest](https://vorlof.com/quests/blackstarcrypt.html),Defeat the boss of Blackstar Crypt
 ,Event,Banrion,,,Yes,No,No,,,Blue,Heart,Banrion of Temuair,Naena,,Also obtained by Angelic in Deoch 22
 ,Event,Baron,,,Yes,No,No,,,Blue,Heart,Baron of Temuair,Disarray,,
 ,Political,Barred,,,Yes,No,Yes,,,Orange,Person,Barred from Politics by,Kimchii,Mileth/Rucesion Political Punishment,
 ,Event,Base Warfare,,,Yes,No,No,,,White,Person,Base Warfare Winning Team,KrAzYxOnE,,
-,Quest,Aman Jungle,,,Yes,No,Yes,,,White,Person,Befriended the Hostile Chief,BioMagus,Aman Jungle Quest,
+,Quest,Aman Jungle,,,Yes,No,Yes,,,White,Person,Befriended the Hostile Chief,BioMagus,[Aman Jungle Quests](https://vorlof.com/quests/amanjungle.html),
 ,Event,October,,,Yes,No,No,,,White,Person,Befriended The Temuarian Beggar,BioMagus,October Event,
 ,Event,March,,,Yes,No,Yes,,,White,Person,Bestowed the Anointed Garment from May,Dylanlan,March Event,Receive the Anointed Snake Leather garment from May in Hwarone during March Snakes event
 ,Class,Monk,Dugon,Yes,Yes,No,Yes,,,White,Monk,Black Dugon by <Aisling>,Ishikawa,Sapphire Stream,"As a Monk class, learn the final Black Dugon in Sapphire Stream"
@@ -192,8 +192,8 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Anniversary,,,Yes,Sorta,No,,,Yellow,Person,Celebrated Dark Ages 20th Anniversary,Krytos,,
 ,Event,Anniversary,,,Yes,Sorta,No,,,Yellow,Person,Celebrated Dark Ages 25th Anniversary,Krytos,,
 ,Event,Anniversary,,,Yes,Sorta,No,,,Yellow,Person,Celebrated Deoch 200th Anniversary,Acesin,,Attended the 200th Deoch Celebration Event
-,Quest,Reincarnation,Reincarnation,,Yes,No,Yes,,,White,Person,Chadul Reincarnation,Auzric,Reincarnation Quest,
-,Quest,Blackstar,Blackstar Rank,,Yes,No,Yes,,,White,Heart,Champion of Blackstar,Naena,Blackstar Dungeon,
+,Quest,Reincarnation,Reincarnation,,Yes,No,Yes,,,White,Person,Chadul Reincarnation,Auzric,[Reincarnation of Chadul Quest](https://vorlof.com/quests/reincarnationofchadul.html),
+,Quest,Blackstar,Blackstar Rank,,Yes,No,Yes,,,White,Heart,Champion of Blackstar,Naena,[Blackstar Watchman Quest](https://vorlof.com/quests/blackstarwatchman.html),
 ,Event,Light Dark Wars,,,Yes,No,No,,,White,Rogue,Champion of the Dark,Krytos,,Leader of the Dark Army in the Light vs Dark wars
 ,Political,Hwarone,Hwarone Rank,,Yes,No,Yes,,,White,Person,City Councilman,snooze,Hwarone Politics,
 ,Political,Hwarone,Hwarone Rank,,Yes,No,Yes,,,White,Person,City Delegate,Disarray,Hwarone Politics,
@@ -205,7 +205,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Recurring,,,Yes,Yes,Yes,,,White,Person,Completed Capture the Fowl Event,StarShine,Event,
 ,Daily Quest,Chadul,,,Yes,Yes,Yes,,,White,Person,Completed Chadul Daily Quest,Ishikawa,Blackstar or Fallen Soldier in Chadul,Kill 20 specific monsters in Chadul
 ,Daily Quest,Chaos,,,Yes,Yes,Yes,,,White,Person,Completed Chaos Daily Quest,NeoxBahamut,Blackstar or Fallen Soldier in Chaos,"Kill 20 specific monsters in Chaos. Can be: Kabungki, Beetlaltic, ???"
-,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Ciad Quest,TwinkleStar,Nigel in Tagor,Talk to Nigel beside Tagor bank. For level 1-25
+,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Ciad Quest,TwinkleStar,[Ciad Quest](https://vorlof.com/quests/ciad.html),Talk to Nigel beside Tagor bank. For level 1-25
 ,Daily Quest,Main,,,Yes,Yes,Yes,,,White,Person,Completed Daily Quest,Abigor,Blackstar or Celesta in Pravat,
 ,Daily Quest,Fire Canyon,,,Yes,Yes,Yes,,,White,Person,Completed Fire Canyon Daily Quest,eiscego,Blackstar or Sewerman outside Fire Canyon,Kill 20 specific monsters in Fire Canyon
 ,Daily Quest,Gem Polishing,,,Yes,Yes,Yes,,,White,Person,Completed Gem Polishing Daily Quest,DoubleMint,Blackstar or Baltasar the Rucesion Rogue,
@@ -214,7 +214,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Daily Quest,Lost Ruins,,,Yes,Yes,Yes,,,White,Person,Completed Lost Ruins Daily Quest,Zaxa,Blackstar or Nairn in Lost Ruins,Kill 20 specific monsters in Lost Ruins
 ,Guild,Motley,,,Yes,Yes,No,,,White,Person,Completed motley Geas for <Aisling>,Duplico,,
 ,Daily Quest,Mt Giragan,,,Yes,Yes,Yes,,,White,Person,Completed Mt Giragan Daily Quest,Rocandy,Blackstar or Raylan in Mount Giragan,Kill 20 specific monsters in Mount Giragan
-,Quest,Muisir,,,Yes,Yes,Yes,,,White,Person,Completed Muisir Training,Acesin,Muisir Quest,
+,Quest,Muisir,,,Yes,Yes,Yes,,,White,Person,Completed Muisir Training,Acesin,[Muisir Training Grounds Quest](https://vorlof.com/quests/muisirtraininggrounds.html),
 ,Daily Quest,New Dress,,,Yes,Yes,Yes,,,White,Person,Completed New Dress Daily Quest,eiscego,Blackstar or Gudny in Suomi Restaurant,
 ,Daily Quest,Noam,,,Yes,Yes,Yes,,,White,Person,Completed Noam Daily Quest,eiscego,Blackstar or Marie in Noam Inn,Kill 20 specific monsters in Noam Plains
 ,Daily Quest,Nobis,,,Yes,Yes,Yes,,,White,Person,Completed Nobis Daily Quest,Neoxbahamut,Blackstar or Lalerid in Nobis Bank,Kill 20 specific monsters in Nobis
@@ -239,26 +239,26 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Pig Chase,,,Yes,Sorta,No,,,White,Person,Completed the 8th Annual Pig Chase Event,Laurier,,Talk to Nigel beside Tagor bank. For level 50-75
 ,Event,Pig Chase,,,Yes,Sorta,No,,,White,Person,Completed the 9th Annual Pig Chase Event,Kallina,,
 ,Daily Quest,Blackstar Inn,,,Yes,Yes,Yes,,,White,Person,Completed Tidy Inn Daily Quest,Bea,Blackstar Inn,
-,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Tiota Quest,Landon,Nigel in Tagor,
-,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Treas Quest,Angelique,Nigel in Tagor,
+,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Tiota Quest,Landon,[Tiota Quest](https://vorlof.com/quests/tiota.html),
+,Quest,Nigel,,,Yes,No,Yes,,,Blue,Person,Completed Treas Quest,Angelique,[Treas Quest](https://vorlof.com/quests/treas.html),
 ,Daily Quest,Undine,,,Yes,Yes,Yes,,,White,Person,Completed Undine Daily Quest,eiscego,Blackstar or Kalliope in Undine Tavern,
 ,Daily Quest,Veltain Mines,,,Yes,Yes,Yes,,,White,Person,Completed Veltain Mines Daily Quest,eiscego,Blackstar or Mank outside Hwarone,Kill 20 specific monsters in Veltain Mines
 ,Daily Quest,West Woodlands,,,Yes,Yes,Yes,,,White,Person,Completed West Woodlands Daily Quest,DoubleMint,Blackstar or Throttler in West Woodlands 12-1,Kill 20 specific monsters in West Woodlands
 ,Daily Quest,Wizardry Research,,,Yes,Yes,Yes,,,White,Person,Completed Wizardry Research Daily Quest,DoubleMint,Blackstar or Dar in Mileth,
-,Quest,Upgrade Lumen,,,Yes,Yes,Yes,,,White,Person,Consecrated the Holy Danaan,Kallina,Blackstar Temple,
+,Quest,Upgrade Lumen,,,Yes,Yes,Yes,,,White,Person,Consecrated the Holy Danaan,Kallina,[Danaan Consecration Quest](https://vorlof.com/quests/danaanconsecration.html),
 ,College,Host,,,Yes,No,No,,,White,Person,Contest Host,Cazbrileth,,The mark for hosting college submission reviews before College Chancellors
 ,Event,September,King's Hunt,,Yes,No,Yes,,,White,Person,Councilor Jean's Hunt,FatalRevenge,September Event,
 ,Event,April,,,Yes,Yes,Yes,,,White,Person,Crafted Fenix Flame Potion,Waluigi,April Event,
 ,Event,November,,,Yes,Yes,Yes,,,Blue,Person,Crafted Yule Logs for the Inns,Bruiser,November Event,
-,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Dawn,AceShimizu,Nightmare Quest,
-,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Death,VanMorgan,Nightmare Quest,
-,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Decay,Religion,Nightmare Quest,
+,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Dawn,AceShimizu,[Nightmare - Wizard / Priest (Male) Quest](https://vorlof.com/quests/cthonicdisciple.html),
+,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Death,VanMorgan,[Nightmare - Wizard / Priest (Male) Quest](https://vorlof.com/quests/cthonicdisciple.html),
+,Quest,"Nightmare, Priest, Wizard",Male Priest/Wiz Nightmare,Yes,Yes,No,Yes,,,White,Wizard,Cthonic Disciple of Decay,Religion,[Nightmare - Wizard / Priest (Male) Quest](https://vorlof.com/quests/cthonicdisciple.html),
 ,Event,February,,,Yes,Yes,Yes,,,Blue,Person,Cupid's Cherish Courier,NaLyd,February Event,"The original ""Messenger of the Heart"" unique event which got rebranded into an annual February event in 2026. Delivered anonymous gifts to all 24 mundanes"
-,Quest,Sick Child,,,Yes,No,Yes,,,White,Person,Cured a sick child in Loures,Kedian,Sick Child Quest,
+,Quest,Sick Child,,,Yes,No,Yes,,,White,Person,Cured a sick child in Loures,Kedian,[Cured the Sick Child Quest](https://vorlof.com/quests/curedsickchild.html),
 ,Event,Cured Jacqueline,,,Yes,No,No,,,White,Person,Cured Jacqueline of Loures,BioMagus,,
 ,Other,Mentor,,,Yes,No,No,,,White,Person,Currently mentored by,Chrissy,,Original mentoring mark before it got reformatted?
-,Quest,Reincarnation,Reincarnation,,Yes,No,Yes,,,White,Person,Danaan Reincarnation,AdelaideT,Reincarnation Quest,
-,Quest,Arsaidh Aon,,,Yes,No,Yes,,,White,Person,Defeated Arsaidh Aon,bLuEjR,Arsaidh Aon Quest,Completed the Arsaidh Aon group quest
+,Quest,Reincarnation,Reincarnation,,Yes,No,Yes,,,White,Person,Danaan Reincarnation,AdelaideT,[Reincarnation of Danaan Quest](https://vorlof.com/quests/reincarnationofdanaan.html),
+,Quest,Arsaidh Aon,,,Yes,No,Yes,,,White,Person,Defeated Arsaidh Aon,bLuEjR,[Arsaidh Aon Quest](https://vorlof.com/quests/arsaidhaon.html),Completed the Arsaidh Aon group quest
 ,Event,October,,,Yes,No,Yes,,,White,Person,Defeated Count and Countess of Macabre,bluenokkad,October Event,
 ,Event,April,,,Yes,Yes,Yes,,,White,Person,Defeated Giant Floppy,Acesin,April Event,
 ,Quest,Lost Ruins,,,Yes,Yes,Yes,,,White,Person,Defeated Law & Discovered Lost Ruins,Adriela,Lost Ruins Quest,
@@ -267,7 +267,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Quest,Muisir,,,Yes,Yes,Yes,,,White,Person,Defeated Muisir Villian,Japjll,Muisir Quest,
 ,Event,Medenian Seal,,,Yes,No,No,,,White,Person,Defeated Priest Guardian,Krytos,,Defeat the Priest Guardian during Medenia's Seal Break
 ,Event,Medenian Seal,,,Yes,No,No,,,White,Person,Defeated Rogue Guardian,Krytos,,Defeat the Rogue Guardian during Medenia's Seal Break
-,Quest,Tavaly,,,Yes,Yes,Yes,No,Yes,White,Person,Defeated the Beast of Tavaly,Waluigi,[Tavaly Quest Part 2](/tav2),Defeat the Tavaly Beast in Tavaly Ruins 15. [Guide](/tav2)
+,Quest,Tavaly,,,Yes,Yes,Yes,No,Yes,White,Person,Defeated the Beast of Tavaly,Waluigi,Tavaly Quest Part 2,Defeat the Tavaly Beast in Tavaly Ruins 15
 ,Quest,Creant,,,Yes,No,Yes,,,White,Shield,Defeated the Lady Phoenix Creant,Angelique,Lady Phoenix Quest,
 ,Quest,Creant,,,Yes,No,Yes,,,White,Shield,Defeated the Medusa Creant,BioMagus,Medusa Quest,
 ,Quest,Karlopos Octopus,,,Yes,No,Yes,,,White,Person,Defeated the Octopus of Karlopos,Renvo,Karlopos Octopus Quest,
@@ -326,12 +326,14 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - 5th Annual Fire Festival WFF Runner Up,Eternalty,,A WFF tournament from the 2024 Fire Festival
 ,Event,March,,,Yes,No,No,,,Green,Person,Event - Acquired Lumen Amulet from Leprechaun,niZon,,
 ,Event,Star Crossed Lovers,,,Yes,No,No,,,White,Person,Event - Aided the Star Crossed Lovers,Laurier,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Arieni's Egg Hunt Champion,Roach,,
 ,Event,March,,,Yes,No,No,,,Green,Person,Event - Attained Lumen Amulet from Leprechaun,ariesyeo,,
 ,Event,Faire Bard,,,Yes,No,No,,,White,Person,Event - Bard of the Faire,Alvino,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Battle Royale 4v4 1st Runner Up,FFnine,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Battle Royale 4v4 2nd Runner Up,Acesin,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Battle Royale 4v4 Tournament Champion,Disarray (and yLo),,
 ,Event,Blackstar,,,Yes,No,No,,,White,Person,Event - Blackstar Dungeon Tester,Set,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Bootsoup Chef - Kiss the Cook,dobby,,
 ,Event,Arena,,,Yes,No,No,No,No,White,Person,Event - Bronze Finishers of the 2v2 Tag Battle,Acesin,,
 ,Event,Poetry,,,Yes,No,No,,,White,Person,Event - Calavera Poetry Contest II Winner,Never,,
 ,Event,Poetry,,,Yes,No,No,,,White,Person,Event - Calavera Poetry Contest Winner,Edith,,
@@ -345,6 +347,9 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,March,,,Yes,No,No,,,White,Person,Event - Discovered The Pot of Gold,Theowin,,
 ,Event,March,,,Yes,No,No,,,Green,Person,Event - Earned Lumen Amulet from Leprechaun,Acesin,,"Complete the ""Catch a Leprechaun"" event in March"
 ,Event,Eggs,,,Yes,No,No,,,White,Person,Event - Eggcellent Erbie Egg Collector,Bea,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event - Fall 2v2 Tournament 3rd Place,niunai,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event - Fall 2v2 Tournament Champion,yahweh,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event - Fall 2v2 Tournament Runner-Up,yloez,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event - Festival of Hearts Trivia Winner,Huhuman,,
 ,Event,Arena,,,Yes,No,No,No,No,White,Person,Event - Finalists of the 2v2 Tag Battle,yLo,,
 ,Event,Fashion,,,Yes,No,No,,,White,Person,Event - Fittest of them All,Eiscego,,
@@ -363,9 +368,12 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Community Fair,,,Yes,No,No,No,No,White,Person,Event - Hosted the Community Fair,Solei,,
 ,Event,Cooking,,,Yes,No,No,,,White,Person,Event - Hy-Brasyl Chef of Temuair,Tapa,,
 ,Event,DuenanKnute Crew,,,Yes,No,No,,,White,Person,Event - Joined DuenanKnutes Crew,FFnine,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Journeyman Punsmith,Cthak,,
 ,Event,Jousting,,,Yes,No,No,,,White,Person,Event - Joust Champion,PinkLily,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Knightly Melee Champion,verto,,
 ,Event,Last Decree,,,Yes,No,No,,,White,Person,Event - Last Decree - For Loures,Final,,
 ,Event,Last Decree,,,Yes,No,No,,,White,Person,Event - Last Decree - For Undine,Wizadrian,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Lord of Loures,TheRob,,
 ,Event,And,,,Yes,No,No,,,White,Person,Event - Lost to And!,simples,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event - Mundane Mastermind,disarray,,
 ,Event,Cooking,,,Yes,No,No,,,White,Person,Event - Mythril Chef of Temuair,Xennifer,,
@@ -380,10 +388,12 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Soccer,,,Yes,No,No,,,White,Person,Event - Snowdown Soccer Contender,Acesin,,
 ,Event,Soccer,,,Yes,No,No,,,White,Person,Event - Snowdown Soccer Finalist,Makeii,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event - Spook Smart,Dionia,,
+,Event,,,,Yes,No,No,,,White,Person,Event - spread the holiday cheer,Kestel,,
 ,Event,Yuletide cheer,,,Yes,No,No,,,White,Person,Event - spread the yuletide cheer,Neoxbahamut,,
 ,Event,Spring Blooms,,,Yes,No,No,,,White,Person,Event - Spring Blooms Gatherer,Nezam,,
 ,Event,Arena,,,Yes,No,No,No,No,White,Person,Event - Spring Shrimp 3v3 Champion,Dynamus,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Spring Shrimp 3v3 Contender,Acesin,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event - Summer 2v2 tournament Champion,sike,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Summer 2v2 tournament runner up,yLo,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Summer 3v3 Tournament 3rd Place,Louche,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event - Summer 3v3 Tournament Champion,Huhuman,,
@@ -413,6 +423,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Druid Circle,,,Yes,No,No,,,White,Person,Event - Told a tale in the Druid Circle,Merisa,,
 ,Event,Errant Knights,,,Yes,No,No,,,White,Person,Event - Told the Errant Knights Tale,Eiscego,,
 ,Event,Scavenger Hunt,,,Yes,No,No,,,White,Person,Event - Treasure Hunt Champion,Moogle,,
+,Event,,,,Yes,No,No,,,White,Person,Event - Tri-Tournament Champion,Raziah,,
 ,Event,Spring Fling,,,Yes,No,No,,,White,Person,Event - Troubadour of Spring Fling,Merisa,,
 ,Event,March,,,Yes,No,No,,,White,Person,Event - Uncovered The Pot of Gold,Kallina,,
 ,Event,Community Fair,,,Yes,No,No,No,No,White,Person,Event - Volunteered at the Community Fair,NaLyd,,
@@ -423,23 +434,32 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event -Guild of Honor - S1 Guild War 1st Runner Up,Disarray,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event -Guild of Honor - S1 Guild War Champion,Eternalty,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event -Shirts & Blousese vs. Skins Champion,Hihaku,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event 3v3 Arena Tournament Champion,beatofevil,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event 3v3 Tournament Champion,beatofevil,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event Arena Duo Tournament Champion,Nioreh,,
+,Event,Arena,,,Yes,No,No,,,White,Person,Event Arena Duo Tournament Second Runner-up,Nayru,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event Arena Summer League Champion,ERAM,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event Arena Summer League Second Place,Yeomso,,
 ,Event,Murder Mystery,,,Yes,No,No,,,White,Person,Event Caught the Mystery Ranger Murderer,Jaice,,
 ,Event,Riddle Quest,,,Yes,No,No,,,White,Person,Event Completed: The Riddle Quest,NoirGato,,
 ,Event,Dream Wedding,,,Yes,No,No,,,White,Person,Event Dream Wedding Master Caterer,Wizadrian,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event Fall Classic 2v2 Tournament - Contender,Naena,,
+,Event,,,,Yes,No,No,,,White,Person,Event Flag Hunter Champion of Suomi,Surf,,
 ,Event,Flag Hunter,,,Yes,No,No,,,White,Person,Event Flag Hunter Participant,Cazbrileth,,
 ,Event,Mioas Lute,,,Yes,No,No,,,White,Person,Event Found the Lost Lute of Mioas,NaLyd,,
 ,Event,Jousting,,,Yes,No,No,,,White,Person,Event Honorable Knight Jousting Champion,Verran,,
 ,Event,Knight of the Hill,,,Yes,No,No,,,White,Person,Event Knight of the Hill,Zurf,,
+,Event,,,,Yes,No,No,,,White,Person,Event Lifted the Red Moon Curse,zozma,,
+,Event,,,,Yes,Yes,No,,,White,Person,Event Match - Most Valuable Player,Listrom,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event Mileth Fair Wolf Fang Fist Champion,Final,,
+,Event,,,,Yes,No,No,,,White,Person,Event Most Versatile Caster,hypa,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event Mundane Mastermind,Final,,"Whoever gave out the legend mark forgot to use a dash ""Event - """
+,Event,,,,Yes,No,No,,,White,Person,Event Mythril Chef,Ruiz,,
 ,Event,Krampus,,,Yes,No,No,,,White,Person,Event Nacht der Krampus,FrauLynn,,
 ,Event,Arena,,,Yes,No,No,,,White,Person,Event New Years 3v3 Champion,Louche,,
 ,Event,Pet Race,,,Yes,No,No,,,White,Person,Event Pet Race Champion,Makeii,,
 ,Event,Poetry,,,Yes,No,No,,,White,Person,Event Poet of Temuair,Brittany,,
+,Event,,,,Yes,No,No,,,White,Person,Event Queen of the Hill,asaei,,
 ,Event,Relay Battle,,,Yes,No,No,,,White,Person,Event Relay Battle Champion,Nezam,,
 ,Event,Eggs,,,Yes,No,No,,,White,Person,Event Returned a stolen egg,Ishikawa,,
 ,Event,Trivia,,,Yes,No,No,,,White,Person,Event Riddle Mastermind,Naena,,
@@ -454,8 +474,11 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Travel,,,Yes,No,No,,,White,Person,Event Temuairian Travel Agent,Makeii,,
 ,Event,Soccer,,,Yes,No,No,,,White,Person,Event Temuarian Soccer League Champion,Final,,
 ,Event,Testing,,,Yes,No,No,,,White,Person,Event Testing,Error,,A unique event testing mark that the GM Error has
+,Event,,,,Yes,No,No,,,White,Person,Event The Bashelor Champion,hypa,,
 ,Event,Fashion,,,Yes,No,No,,,White,Person,Event Third Place Arena Costume Contest,Telme,,
 ,Event,Fashion,,,Yes,No,No,,,White,Person,Event Third Place Best Costume of Temuair,Alvino,,
+,Event,,,,Yes,No,No,,,White,Person,Event Third Place Best Threads of Temuair,ninurta,,
+,Event,"Trivia, Poetry",,,Yes,No,Yes,,,White,Person,"Event Wine, Wits & Words Best Effort",Thannis,,
 ,Event,"Trivia, Poetry",,,Yes,No,No,,,White,Person,"Event Wine, Wits & Words Best Performance",Audry,,
 ,Event,Cooking,,,Yes,No,No,,,White,Person,Event Winner of Paradise Seafood Competition,Wizadrian,,
 ,Event,Ceannlaidir's Army,,,Yes,No,No,,,White,Person,Event- Arena Champion for Ceannlaidir,Jabedin,,
@@ -492,7 +515,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Quest,Dioram,,,Yes,Yes. Max 6.,Yes,,,White,Person,Found Dioram,,Dioram Quest in Asilon,
 ,Event,March,,,Yes,No,Yes,,,Green,Person,Found Locky's Charms,,March Event,"Completed the ""Locky's Charms"" event in March. Find charm items on the ground in EW, WW, MTG, Piet Dungeon, Mileth Crypt, Oren Tower Maze, Oren Jungle, and Deadwood Forest"
 ,Event,March,,,Yes,Yes,Yes,,,White,Person,Found Lucky Clovers,,March Event,Found a lucky four leaf clover on the ground during the March events
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Found Luwella's House Key,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Found Luwella's House Key,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Event,December,,,Yes,Yes,Yes,,,White,Person,Found Santa's Peppermint Sticks,Warginald,December Event,
 ,Guild,Motley,,,Yes,No,No,,,Blue,Person,Founded  Motley,Kedian,,
 ,Guild,Founded,,,Yes,No,Yes,,,Blue,Person,Founded <Name> Guild,Kousaka,Abel Tavern,
@@ -505,7 +528,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,September,,,Yes,No,No,,,White,Person,Gathered Gillam's precious coins,blueskye,September Event,
 ,Quest,Strong Winds,,,Yes,Yes,Yes,,,White,Person,Gathered Materials for Jowella's House,,Aman Jungle Quest,
 ,Event,September,,,Yes,No,Yes,,,White,Person,Gathered Treasures for Gillam,,September Event,
-,Class,Rogue,,Yes,Yes,Yes. No limit?,Yes,,,White,Rogue,Gem Smith,Dylanlan,Gem Smithing Spell or Piet Bank,"Practice Gem Polishing as a Rogue class. After polishing 50 gems, the ""- Involved in Gem Polishing"" Private mark will increment this public mark by one. There is some secret way to reach beyond Gem Smith (10)."
+,Class,Rogue,,Yes,Yes,Yes. No limit?,Yes,,,White,Rogue,Gem Smith,Dylanlan,Gem Smithing Spell or Piet Bank,"Practice Gem Polishing as a Rogue class. After polishing 50 gems, the ""- Involved in Gem Polishing"" Private mark will increment this public mark by one. It's possible to reach Gem Smith (11+) by smithing rings a certain way."
 ,Quest,Blackstar,Blackstar Rank,,Yes,No,Yes,,,White,Heart,General of Blackstar,SaintAsher,Blackstar Dungeon,
 ,Religious,Glioca,Temple Rank,,Yes,No,Yes,,,White,Priest,Glioca Acolyte by <Aisling>,Demylo,Religious Temple,
 ,Religious,"Glioca, Priest",Temple Rank,Yes,Yes,No,Yes,,,White,Priest,Glioca Cleric by <Aisling>,Zhongfou,Religious Temple,
@@ -571,7 +594,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Quest,Tavaly,,,Yes,Yes,Yes,,,White,Person,Impersonating the Hostile Emissary,Lux,Tavaly Quest,
 ,Guild,Motley,,,Yes,Yes,No,,,White,Person,Initiated <Aisling> into a Motley,,,
 ,Religious,Priest,,Yes,Yes,Yes,Yes,,,White,Priest,Initiated Worshipper <Aisling>,,Religious Temple,
-,Religious,Heresy,,,Yes,Yes,?,,,White,Priest,Instigated heresy against <Aisling>,,Religious Temple Punishment,
+,Religious,Heresy,,,Yes,Yes,Yes,,,White,Priest,Instigated heresy against <Aisling>,,Religious Temple Punishment,
 ,Quest,Tavaly,,,Yes,No,Yes,,,White,Person,Investigated the Sacred Ritual,Lux,Tavaly Quest,
 ,Other,Jailed,,,Yes,Yes,Yes,,,Orange,Person,Jailed X times - last by <Aisling>,,Ranger Punishment,"Sent to jail by a ranger, for violating Terms of Service"
 ,Event,September,King's Hunt,,Yes,No,Yes,,,White,Person,Jester Courtney's Hunt,,September Event,
@@ -594,7 +617,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,September,King's Hunt,,Yes,No,Yes,,,White,Person,Lady Blanchefleur's Hunt,,September Event,
 ,College,Class,,,Yes,No,Yes,,,Blue,Person,Lady of the Arts,,Jean in Loures Castle,"After teaching enough Mileth College classes and acquiring Tentative Noble Garment (8+) legend marks, talk to Jean in Loures Castle"
 ,Religious,Priest,,Yes,Yes,No,Yes,,,White,Priest,Last Held Mass,,Religious Temple or Mass Spell,
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Learned the Secret Waterfall Entrance,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Learned the Secret Waterfall Entrance,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Guild,Left,,,Yes,No,No,,,White,Person,Left Guild,,,
 ,Quest,Legendary,,,Yes,No,Yes,,,Yellow,Person,Legendary Aisling,,Temple of Choosing,
 ,Arena,1k Battles,,,Yes,No,Yes,,,Blue,Shield,Legendary Champion,Ambitioon,Coliseum Arena,"Awarded for winning 1,000 arena battles"
@@ -628,7 +651,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,April,,,Yes,No,No,,,White,Person,Matrika's Redemption at Mehadi (non-incrementing),Caitrin,,Non-incrementing!
 ,Guild,Appoint Council,,,Yes,Yes,No,,,Blue,Person,May appoint Guild Council,,,
 ,Political,Suomi,,,Yes,No,Yes,,,White,Person,Member of the Suomi Troupe,,Suomi Troupe Position,"Assigned by the Suomi Burgess trinket. Allows entry into the Troupe room in Suomi Inn, and grants the Aisling two trinkets. The Meteor trinket can do a fireworks or aite animations and sounds around themselves. The Troupe trinket can grant Suomi Citizenship, Banish a Heretic, Give/Remove the Culture Advocate legend mark on others, or display an ard sal/creag/athar/srad/dhubh, deo searg, Dark Ring, or Bless animation on another Aisling"
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Mended Jowella and Kharlo's Relationship,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Mended Jowella and Kharlo's Relationship,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Other,Mentor,,,Yes,Yes,Yes,,,Blue,Person,Mentored <Aisling>,,"Mentoring at Mileth Wizard, Mileth Priest, Rucesion Armory, or Mentor Spell",
 ,Other,Mentor,,,Yes,No,Yes,,,White,Person,Mentored by <Aisling>,,"Mentoring at Mileth Wizard, Mileth Priest, Rucesion Armory, or Mentor Spell",
 ,Event,Messenger of the Heart,,,Yes,No,No,,,Blue,Person,Messenger of the Heart,,,
@@ -653,7 +676,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Quest,Tagor Citizens,,,Yes,No,Yes,,,Orange,Person,Murdered Tagor citizens,,Tagor Inn,
 ,Event,September,,,Yes,No,No,,,White,Person,Obtained Gillam's precious coins,Ailred,September Event,
 ,Quest,Aman Jungle,,,Yes,No,Yes,,,White,Person,Obtained Hostile Disguise from Glenna,,Aman Jungle Quest,
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Obtained the Yowien Costume,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Obtained the Yowien Costume,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Pet,September,,,Yes,No,Yes,,,White,Person,Owner of pet baby brute <Name>,BioMagus,September Event. Soulbound,Use the pet baby brute item and give it a name
 ,Pet,Hwarone,,,Yes,No,Yes,,,White,Person,Owner of pet bast <Name>,,Hwarone Import. Tradeable,
 ,Pet,Horse of the Gods 2006,,,Yes,No,Yes,,,White,Person,Owner of pet bat <Name>,BioMagus,Original Horse of the Gods Event. Tradeable,Use the Pet Bat item and give it a name. The legend mark will disappear if you trade away the item and relog.
@@ -678,7 +701,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Pet,Old Floppy,,,Yes,No,Yes,,,White,Person,Owner of pet fenix <Name>,,Old Floppy Event. Tradeable,Use the pet fenix item and give it a name
 ,Pet,Horse of the Gods 2006,,,Yes,No,Yes,,,White,Person,Owner of pet flame <Name>,,Original Horse of the Gods Event. Tradeable,Use the Pet Crab item and give it a name. The legend mark will disappear if you trade away the item and relog.
 ,Pet,Earth Spirit,,,Yes,No,Yes,,,White,Person,Owner of pet fox <Name>,BioMagus,Earth Reverence 5 Mass,Use the pet fox item and give it a name. From Earth Reverence 5 Mass?
-,Pet,Horse of the Gods 2006,,,Yes,No,?,,,White,Person,Owner of pet frog <Name>,Neoxbahamut,Original Horse of the Gods Event. Soulbound,
+,Pet,Horse of the Gods 2006,,,Yes,No,No,,,White,Person,Owner of pet frog <Name>,Neoxbahamut,Original Horse of the Gods Event. Soulbound,
 ,Pet,Water Spirit,,,Yes,No,Yes,,,White,Person,Owner of pet gel <Name>,BioMagus,Water Reverence 5 Mass,Use the pet get item and give it a name. From Water Reverence 5 Mass?
 ,Pet,October,,,Yes,No,Yes,,,White,Person,Owner of pet ghost <Name>,,October Event. Tradeable,Use the pet ghost item and give it a name
 ,Pet,April,,,Yes,No,Yes,,,White,Person,Owner of pet giant floppy <Name>,,Floppy Event. Soulbound,Use the pet giant floppy item and give it a name
@@ -742,14 +765,14 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,College,Memory,,,Yes,Yes,Yes,,,Blue,Person,Piet Clave Memory,Kedian (also Iglis),Mieth College Award,
 ,College,Historian,,,Yes,Yes,Yes,,,Blue,Person,Piet Kingdom Historian,Ramanayan,Mieth College Award,
 ,Other,Mundane Birth,Birth,,Yes,No,Yes,,,White,Person,Piet mundane birth,makeup,Riona in Mileth Inn,
-,Religious,Heresy,,,Yes,Yes,?,,,White,Priest,Plans heresy on <Aisling>,Zwuji,Religious Temple Punishment,Public Mark?
+,Religious,Heresy,,,Yes,Yes,Yes,,,White,Priest,Plans heresy on <Aisling>,Zwuji,Religious Temple Punishment,Public Mark?
 ,Political,"Mileth, Rucesion",,,Yes,No,Yes,,,White,Person,Politically Sponsored by <Aisling>,,Mileth/Rucesion Political Support,
 ,Quest,Tavaly,,,Yes,No,Yes,,,White,Person,Prevented the Sacred Clan Invasion,Waluigi,Tavaly Quest Part 2,Defeat 15x of each monster in Tavaly Ruins? Or Defeat the Beast?
 ,Class,Priest,,Yes,Yes,No,Yes,,,White,Priest,Priest by oath of <Aisling>,,Temple of Choosing,Become the Priest class with help from another Aisling
 ,Class,Priest,Subbing,Yes,Yes,No,Yes,,,Blue,Priest,Priest Dedication,,Subbed from Priest at Temple of Choosing,Successfully subbed from the Priest class into another class
 ,Class,Priest,,Yes,Yes,No,Yes,,,White,Priest,"Priest, guided by <Aisling>",,Temple of Choosing,Get guided by another Aisling of the Priest class
 ,Quest,Blackstar,Blackstar Rank,,Yes,No,Yes,,,White,Heart,Private of Blackstar,Rocandy,Blackstar Dungeon,
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Protected Luwella from Baby Brutes,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Protected Luwella from Baby Brutes,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Class,Monk,Dugon,Yes,Yes,No,Yes,,,White,Monk,Purple Dugon by <Aisling>,Punch,Sapphire Stream,
 ,Event,Queen,,,Yes,No,No,,,White,Heart,Queen of Loures Kingdom,Naena,,
 ,Event,Queen,,,Yes,No,No,,,White,Heart,Queen of Mileth Village,Viveena,,
@@ -758,7 +781,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,Queen,,,Yes,No,No,,,White,Heart,Queen of Suomi Village,Bea,,
 ,Political,Tagor,Ranger,,Yes,No,Yes,,,White,Person,Ranger,,Master Ranger,
 ,Other,Reborn,,,Yes,No,No,,,White,Person,Reborn,Jerrica,,
-,Quest,Yowien Territory,,,Yes,Yes,Yes,,,White,Person,Received a Gift from Arcella,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,Yes,Yes,,,White,Person,Received a Gift from Arcella,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Event,October,,,Yes,Yes,No,,,White,Shield,Received a Gift from the Gods,BioMagus,,
 ,Event,September,,,Yes,Yes,Yes,,,White,Shield,Received a pet from the Gods,,September Event,
 ,Event,April,,,Yes,No,Yes,,,White,Heart,Received Pet Enchanted Beast from Areini,,April Event,
@@ -783,7 +806,7 @@ example,category,subcategories,uniqueGroup,classExclusive,public,countsUp,obtain
 ,Event,December,,,Yes,Yes,Yes,No,Yes,White,Person,Reforged the Yeren Ironclad Greaves,Waluigi,December Event,"Craft Yeren Ironclad Greaves at Suomi Armory by using 5x Salvaged Greave Plate from Yeti, 1x Yeti Hide Greaves, 1x Abominable Greaves, 1x Bigfoot Buskins"
 ,Political,"Mileth, Rucesion",,,Yes,Yes,Yes,,,Orange,Person,Removed from office by <Aisling>,Jerry,Mileth/Rucesion Political Punishment,
 ,Political,"Mileth, Rucesion",,,Yes,Yes,Yes,,,White,Person,Respected Citizen by,,Mileth/Rucesion Political Office,
-,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Returned Arcella's Stolen Bag,,Yowien Territory Quest,
+,Quest,Yowien Territory,,,Yes,No,Yes,,,White,Heart,Returned Arcella's Stolen Bag,,[Yowien Territory Quests](https://vorlof.com/quests/yowienterritory.html),
 ,Quest,Aman Jungle,,,Yes,No,Yes,,,White,Person,Reunited Chief Vortigern and Hostile Chief,,Aman Jungle Quest,
 ,Event,Erbie Species,,,Yes,No,No,,,White,Person,Reviving Erbie Species,BioMagus,,
 ,Class,Rogue,,Yes,Yes,No,Yes,,,White,Rogue,Rogue by oath of <Aisling>,,Temple of Choosing,Become the Rogue class with help from another Aisling
