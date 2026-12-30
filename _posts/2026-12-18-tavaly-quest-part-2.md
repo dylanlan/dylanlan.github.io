@@ -20,30 +20,33 @@ The release got a bit delayed from the [Bindo viral video](https://www.youtube.c
 
 After completing Part 1 of the questline ([guide](https://vorlof.com/quests/tavalymystery.html)), and acquiring the "Investigated the Sacred Ritual" legend mark, you are ready to start Part 2!
 
-<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> **Warning:** Do NOT try talking to Quinn again after finishing Part 1 of the quest. There are some reports of this breaking your quest progress and being unable to start Part 2. Hopefully Kru will fix this!
-{: .alert .alert-warning role="alert"}
+# Tavaly Part 2
 
-Part 2 takes place in the Tavaly Ruins cave located at (86,19) in Tavaly Village.
+
+Tavaly Forest Uprising (Part 2) basically just involves two steps:
+
+1. Kill 15 of each monster
+2. Kill 4 Bosses
+
+## Tavaly Ruins
+
+Both steps take place in Tavaly Ruins located at (86,19) in Tavaly Village.
 
 ![entrance]({{ site.img_url }}/adventures/tav2/ruins-entrance.webp)
 
-If it says "You hesitate at the edge of the cavern" when you try to enter the ruins, it means you still need the "Investigated the Sacred Ritual" legend mark.
+If it says "You hesitate at the edge of the cavern" when you try to enter the ruins, it means you still need the "Investigated the Sacred Ritual" legend mark from Part 1.
 
 ![missing part 1]({{ site.img_url }}/adventures/tav2/missing-part-1.webp)
 
-The Ruins are 15 separate maps of 25x25 size. They only have a single entrance/exit in each room, either going right or down.
+If you're struggling or stuck on Part 1 of the quest, you can try clicking "Reset Investigating Tavaly Forest" from Quinn
 
-![ruins]({{ site.img_url }}/adventures/tav2/ruins-room.webp)
-
-# Tavaly Part 2
-
-Tavaly Forest Uprising (Part 2) basically just involves two steps: Kill Monsters, and Kill Bosses
+![reset part 1]({{ site.img_url }}/adventures/tav2/reset-part-1.webp)
 
 ## Kill monsters
 
-Theodora wants you to kill 15x (?) of each type of monster in Tavaly Ruins.
+Theodora wants you to kill 15 of each type of monster in Tavaly Ruins.
 
-There are three regular Tavaly monsters, which can be easily defeated by bashers, and also a Tavaly Bat and Wolf.
+There are three regular Tavaly monsters which can be easily defeated by bashers, and also a Tavaly Bat and Wolf.
 
 All monsters have Wind defense, so it's recommended to use Fire/Metal/Dark attacks.
 
@@ -90,6 +93,10 @@ or
 
 ![kills missing]({{ site.img_url }}/adventures/tav2/not-enough-kills-2.webp)
 
+or
+
+"You don't really know enough"
+
 then you still need to kill more monsters.
 
 ## Bosses
@@ -115,7 +122,7 @@ Three of the bosses have Dark Defense, so you'll want to be prepared with Light 
 It's recommended to use your strongest curse and fas on each boss, such as Demon Seal and Ard Fas, and also use Frost Arrow on them to slow down their movement and health regeneration. You can use Aite, Fas, and a Dark Belt on yourself.
 
 
-<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> **Warning:**: After killing a boss, the next one will spawn DIRECTLY TO THE RIGHT of the previous boss. Make sure you don't kill a boss while it's standing next to a wall, or the next boss might NOT SPAWN and you'll need to exit and restart from the first boss again.
+<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> **Warning**: After killing a boss, the next one will spawn DIRECTLY TO THE RIGHT of the previous boss. Make sure you don't kill a boss while it's standing next to a wall, or the next boss might NOT SPAWN and you'll need to exit and restart from the first boss again.
 {: .alert .alert-warning role="alert"}
 
 ### Forest Grand Warrior
@@ -162,8 +169,6 @@ The Sacred Gauntlet is currently the best gauntlet for either AC or Int, with -1
 
 ### Sacred Elemental Belt
 
-
-
 ![wind]({{ site.img_url }}/adventures/tav2/sacred-wind-elemental-belt.webp)
 
 ![fire]({{ site.img_url }}/adventures/tav2/sacred-fire-elemental-belt.webp)
@@ -188,27 +193,17 @@ It's currently unknown how to use it, but there is speculation that it might be 
 
 ### Legend Marks
 
-Return to Theodora and say "Sacred Ritual"
+You receive three legend marks from completing Part 2
 
 ![legend marks]({{ site.img_url }}/adventures/tav2/legend-marks.webp)
 
 ### Repeating
 
-Repeating the boss fights currently seems bugged, unfortunately. Even after killing 15x of each monster again, Theodora doesn't tell you to do anything, and the portal to the boss room won't let you re-enter
+You can repeat the boss fight by saying "Tavaly Hero" to Theodora.
 
-Saying "Sacred Ritual" to Theodora:
+![repeat boss]({{ site.img_url }}/adventures/tav2/boss-repeat.webp)
 
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-1.webp)
-
-Saying "Tavaly Hero" to Theodora:
-
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-2.webp)
-
-Trying to re-enter boss portal:
-
-![no-repeat]({{ site.img_url }}/adventures/tav2/no-repeat-3.webp)
-
-Hopefully Kru will fix this soon!
+She'll want you to re-investigate the ruins, requiring every group member to get 15 kills of every monster in Tavaly Ruins again, and then say "Sacred Ritual" to her again
 
 #### Credits
 
