@@ -434,7 +434,6 @@
 
     function badgesFor(mark, info) {
       const badges = [];
-      if (mark.subcategories.length && !mark.classes.length) badges.push(`<span class="lmc-badge sub">${esc(mark.subcategories.join(', '))}</span>`);
       if (mark.uniqueGroup) badges.push(`<span class="lmc-badge group" title="Only one mark from this group can be held">${esc(mark.uniqueGroup)}</span>`);
       if (mark.classExclusive && (mark.pureOnly || !groupNamesClasses(mark))) badges.push(`<span class="lmc-badge class" title="Class exclusive">${esc(mark.classes.join(' / ') || 'Medenian')}${mark.pureOnly ? ' (pure)' : ''}</span>`);
       const risks = state.filters.tab === 'missable' ? info.risks : [];

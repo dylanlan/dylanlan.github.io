@@ -259,7 +259,6 @@ button.lmc-wish-btn:hover, button.lmc-wish-btn:focus-visible { background: #3a3a
   background: #33333b;
   color: var(--lmc-list-dim);
 }
-.lmc-badge.sub { background: transparent; border: 1px solid var(--lmc-list-border); }
 .lmc-badge.group { background: #4a3a10; color: #f0c860; }
 .lmc-badge.class { background: #3b2757; color: #cfaef5; }
 .lmc-badge.phase-before { background: #4d2a16; color: #ffb784; }
