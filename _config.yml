@@ -125,8 +125,6 @@ exclude:
   - scripts
   - README.md
   - TODO.md
-  - CONTRIBUTING.md
-  - CODE_OF_CONDUCT.md
   - LICENSE
   - clean.ps1
   - start.ps1

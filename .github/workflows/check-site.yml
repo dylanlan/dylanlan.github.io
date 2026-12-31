@@ -31,6 +31,15 @@ jobs:
 
       - run: npm test
 
+      # tests for scripts/upload_images.py
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - run: pip install pillow
+
+      - run: python -m unittest discover tests
+
   check:
     name: Build and check links
     runs-on: ubuntu-latest

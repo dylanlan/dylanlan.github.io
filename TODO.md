@@ -34,9 +34,6 @@ Repo organization:
 23. Use one picture viewer: give `assets/js/image-viewer.js` captions and use it on albums, which
     removes lightGallery, jQuery and their CSS overrides.
 24. Drop Nanobar (it only animates a bar after the page has loaded) and Icono (only the menu icon).
-26. Add tests for the image viewer, page navigation, heading anchors and `upload_images.py`.
-27. Remove generic theme files if no contributors are expected: `CONTRIBUTING.md`,
-    `CODE_OF_CONDUCT.md` and `.github/workflows/greetings.yml`.
 
 New features:
 

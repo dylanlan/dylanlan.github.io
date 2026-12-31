@@ -29,10 +29,11 @@ bundle install
 - Build time is mostly copying files. `assets/bower_components` is hand-vendored and
   trimmed to what the site serves; don't add a library's sources, demos or tests.
 - Don't add `--incremental` back to `start.ps1`; it misses changes to some files.
-- `npm test` runs the tests in `tests/` for the legend mark checklist and search
-  scripts (Node 24, after `npm install`). The same workflow runs them. The page
+- `npm test` runs the tests in `tests/` for the site's scripts (Node 24, after `npm install`). The same workflow runs them. The page
   tests run the real page's HTML and script tags in jsdom. Packages are only for
   tests: the site loads its scripts as plain files, with no bundling.
+- `python -m unittest discover tests` tests `scripts/upload_images.py`; it needs
+  Pillow, and never reaches AWS. The same workflow runs it.
 - After editing `_data/all-mark-data.csv`, run `npm test`: `tests/data.test.js`
   checks for duplicates and unknown values or classes. Its links are checked against
   the built site by `check_links.py`, below.
