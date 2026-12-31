@@ -2,31 +2,33 @@
 layout: full-width
 ---
 
-<script>
-  /* Types out the greeting. The whole sentence is laid out from the start, with
-     the letters not yet typed left invisible, so nothing moves as it types. */
-  document.addEventListener('DOMContentLoaded', () => {
-    const box = document.getElementById('typewriteText');
-    const text = box.textContent.trim();
-    const [typed, cursor, rest] = ['typed', 'blinkingCursor', 'untyped'].map((name) => {
-      const span = document.createElement('span');
-      span.className = name;
-      return span;
-    });
-    rest.textContent = text;
-    box.replaceChildren(typed, cursor, rest);
-
-    let length = 0;
-    const timer = setInterval(() => {
-      length += 1;
-      typed.textContent = text.slice(0, length);
-      rest.textContent = text.slice(length);
-      if (length >= text.length) clearInterval(timer);
-    }, 83);
-  });
-</script>
     <!-- hero section-->
     {%- include hero.html -%}
+    <script>
+      /* Types out a random greeting. The whole sentence is laid out from the start, with
+         the letters not yet typed left invisible, so nothing moves as it types.
+         This runs straight after the hero, so the first greeting doesn't flash up. */
+      (() => {
+        const box = document.getElementById('typewriteText');
+        const greetings = JSON.parse(box.dataset.greetings);
+        const text = greetings[Math.floor(Math.random() * greetings.length)];
+        const [typed, cursor, rest] = ['typed', 'blinkingCursor', 'untyped'].map((name) => {
+          const span = document.createElement('span');
+          span.className = name;
+          return span;
+        });
+        rest.textContent = text;
+        box.replaceChildren(typed, cursor, rest);
+
+        let length = 0;
+        const timer = setInterval(() => {
+          length += 1;
+          typed.textContent = text.slice(0, length);
+          rest.textContent = text.slice(length);
+          if (length >= text.length) clearInterval(timer);
+        }, 50);
+      })();
+    </script>
     <div class="col-lg-8 offset-md-2">
       {%- include recent_articles.html -%}
     </div>

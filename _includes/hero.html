@@ -77,7 +77,8 @@
 <div class="jumbotron">
   <img class="author-profile-img" src="{{ site.img_url }}/{{site.author_logo}}" alt="{{ site.author }}" />
 
-  <p class="lead" id="typewriteText">{{ site.typewrite-text }}</p>
+  {%- comment %} The greetings are in _data/greetings.yml; _layouts/home.html picks one {% endcomment %}
+  <p class="lead" id="typewriteText" data-greetings="{{ site.data.greetings | jsonify | escape }}">{{ site.data.greetings | first | escape }}</p>
   <span>
     {%- include github_star_button.html -%}
     {%- include github_fork_button.html -%}
