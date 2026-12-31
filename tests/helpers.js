@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 function row(text, fields = {}) {
   return {
     text, category: 'Quest', subcategories: '', uniqueGroup: '', classExclusive: 'No', public: 'Yes',
-    obtainable: 'Yes', color: 'White', icon: '', acquiredFrom: '', details: '', ...fields,
+    obtainable: 'Yes', color: 'White', icon: '', acquiredFrom: '', levelRange: '', details: '', ...fields,
   };
 }
 
@@ -40,8 +40,8 @@ function sampleRows() {
     classMark('- Learned Stone Skin', 'Medenian', { public: 'No' }),
     classMark('Pure Vineyard', 'Summoner,Pure'),
     classMark('Three Move', 'Druid,Pure', { public: 'No' }),
-    row('Completed Ciad Quest'),
-    row('Great Soldier of the Goblin War'),
+    row('Completed Ciad Quest', { levelRange: '1-25' }),
+    row('Great Soldier of the Goblin War', { levelRange: '94 to Grand Master' }),
     row('Old Festival', { category: 'Event', obtainable: 'No' }),
     row('Rumoured Mark', { category: 'Event', obtainable: 'Maybe' }),
     row('Red Sash', { category: 'Arena', uniqueGroup: 'Sash' }),

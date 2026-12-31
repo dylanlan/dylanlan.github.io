@@ -18,7 +18,7 @@ const CLASS_TAGS = [
 ];
 const ALLOWED = {
   category: ['Class', 'Quest', 'Daily Quest', 'Religious', 'Political', 'Guild', 'College', 'Arena', 'Pet', 'Event', 'Other'],
-  classExclusive: ['', 'Yes'],
+  classExclusive: ['', 'No', 'Yes'],
   public: ['Yes', 'No'],
   obtainable: ['Yes', 'No', '?', 'Yes?'],
   color: ['', 'White', 'Blue', 'Brown', 'Orange', 'Yellow', 'Green'],
@@ -61,7 +61,12 @@ test('class exclusive marks name known classes', () => {
   }), []);
 });
 
-test('every mark the rules name is in the CSV', t => {
+test('level ranges are written so the rules can read them', () => {
+  /* also catches a spreadsheet turning "4-9" into a date */
+  assert.deepEqual(problems(row => Rules.LEVEL_RANGE.test(row.levelRange) ? [] : [`unknown levelRange "${row.levelRange}"`]), []);
+});
+
+test('the mark the rules name is in the CSV', t => {
   const warn = t.mock.method(console, 'warn', () => {});
   Rules.warnAboutMissingRuleMarks(Rules.indexMarks(rows).marks);
   assert.deepEqual(warn.mock.calls.map(c => c.arguments[0]), []);

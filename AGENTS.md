@@ -36,6 +36,9 @@ bundle install
 - After editing `_data/all-mark-data.csv`, run `npm test`: `tests/data.test.js`
   checks for duplicates and unknown values or classes. Its links are checked against
   the built site by `check_links.py`, below.
+- The checklist's level rules come from the CSV's `levelRange`: a range ending below
+  99 (`1-25`) is closed by mastering, `94 to Grand Master` by advancing to a Medenian
+  class, and `41+` by neither. Subclass marks are those in the `Subbing` `uniqueGroup`.
 - `.github/workflows/check-site.yml` builds each push to `main` with GitHub Pages'
   Jekyll and fails on broken internal links or missing images. To run the same
   check locally: `python .github/scripts/check_links.py build` after a build. GitHub Pages is case-sensitive; Windows is not.

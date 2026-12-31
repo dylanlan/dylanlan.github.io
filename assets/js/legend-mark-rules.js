@@ -19,22 +19,26 @@
   /* A mark can be on a legend more than once (e.g. with different dates), and each copy counts */
   const copies = info => info.status === 'acquired' ? Math.max(1, info.legends.length) : 1;
 
-  /* Rules the CSV can't express. Each returns a lock reason, or null if the mark is still available. */
-  const LEVEL_LOCKED_MARKS = [
-    'Loved by Mileth Mundanes',
-    'Completed Ciad Quest',
-    'Completed Tiota Quest',
-    'Completed Treas Quest',
-    'Slew Terror of the Crypt',
-    'Slew Terror of the Garden',
-    'Slew Terror of the Alley',
-  ];
-  const SUBCLASS_MARKS = BASE_CLASSES.flatMap(c => [`Attempting ${c} Dedication`, `${c} Dedication`]);
-  const CUSTOM_RULES = [
-    { marks: LEVEL_LOCKED_MARKS, check: ctx => ctx.isMaster && 'Level-locked quest, and this Aisling has already mastered' },
-    { marks: SUBCLASS_MARKS, check: ctx => ctx.isMaster && 'Already mastered, so cannot subclass' },
-    { marks: ['Great Soldier of the Goblin War'], check: ctx => !ctx.planning && ctx.player.advanced && 'Not available to Medenian classes' },
-  ];
+  /* What the CSV's levelRange column can say: "1-25", "41+" or "94 to Grand Master", or nothing */
+  const LEVEL_RANGE = /^(?:\d+-(\d+)|\d+\+|\d+ to (Grand Master))?$/;
+  const MASTER_LEVEL = 99;
+
+  /* What a level range rules out. A range ending below the master level is gone once mastered, and one
+     ending at Grand Master is gone once advanced to a Medenian class. */
+  function levelLimits(levelRange) {
+    const [, max, grandMaster] = LEVEL_RANGE.exec(levelRange) || [];
+    return { goneAtMastery: Number(max) < MASTER_LEVEL, goneAtAdvancing: !!grandMaster };
+  }
+
+  const isSubclassMark = mark => mark.uniqueGroup === SUBCLASS_GROUP;
+
+  /* Why a mark can't be got any more, or '' if nothing here rules it out */
+  function ruleReason(mark, { player, isMaster, planning }) {
+    if (isMaster && mark.goneAtMastery) return 'Level-locked quest, and this Aisling has already mastered';
+    if (isMaster && isSubclassMark(mark)) return 'Already mastered, so cannot subclass';
+    if (!planning && player.advanced && mark.goneAtAdvancing) return 'Not available to Medenian classes';
+    return '';
+  }
 
   function splitList(value) {
     return (value || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -60,6 +64,8 @@
       icon: row.icon || '',
       acquiredFrom: (row.acquiredFrom || '').trim(),
       details: (row.details || '').trim(),
+      levelRange: (row.levelRange || '').trim(),
+      ...levelLimits((row.levelRange || '').trim()),
     };
   }
 
@@ -74,12 +80,9 @@
     };
   }
 
+  /* "Master" is the one mark the rules still know by name */
   function warnAboutMissingRuleMarks(marks) {
-    const known = new Set(marks.map(m => m.text));
-    CUSTOM_RULES.forEach(rule => rule.marks.forEach(text => {
-      if (!known.has(text)) console.warn(`Legend checklist: custom rule references unknown mark "${text}"`);
-    }));
-    if (!known.has('Master')) console.warn('Legend checklist: no "Master" mark in the data; mastery rules will only use the API flag');
+    if (!marks.some(m => m.text === 'Master')) console.warn('Legend checklist: no "Master" mark in the data; mastery rules will only use the API flag');
   }
 
   /* ---------- analysis ---------- */
@@ -225,10 +228,10 @@
     const add = (label, text) => risks.push({ label, text });
     /* attempting is only a step towards the Dedication mark, and goes away once subclassed */
     if (mark.uniqueGroup === SUBCLASS_GROUP && !isDedication(mark)) return risks;
-    if (!isMaster && LEVEL_LOCKED_MARKS.includes(mark.text)) add('Before mastering', 'Level-locked quest: gone once you master');
-    else if (!isMaster && sub && SUBCLASS_MARKS.includes(mark.text)) add('Before mastering', 'Masters can\'t subclass');
+    if (!isMaster && mark.goneAtMastery) add('Before mastering', 'Level-locked quest: gone once you master');
+    else if (!isMaster && sub && isSubclassMark(mark)) add('Before mastering', 'Masters can\'t subclass');
     /* a Medenian can't get it, and only a master can advance */
-    if (mark.text === 'Great Soldier of the Goblin War' && !player.advanced) add('Before advancing', 'Not available to Medenian classes');
+    if (mark.goneAtAdvancing && !player.advanced) add('Before advancing', 'Not available to Medenian classes');
     if (!sub || !mark.classExclusive || mark.uniqueGroup === SUBCLASS_GROUP) return risks;
 
     if (mark.pureOnly) {
@@ -327,8 +330,6 @@
     }
 
     const ctx = { player, isMaster, planning: !cur || !!plan };
-    const rulesByMark = new Map();
-    CUSTOM_RULES.forEach(rule => rule.marks.forEach(text => rulesByMark.set(text, rule)));
 
     /* subclassing is still ahead for a base class that hasn't mastered or already done it */
     const first = plan ? plan.from : player.label;
@@ -366,14 +367,13 @@
       } else {
         /* an attempt doesn't block the full mark that replaces it */
         const occupants = (groupOccupants.get(mark.uniqueGroup) || []).filter(m => m.id !== mark.id && m.text !== `Attempting ${mark.text}`);
-        const rule = rulesByMark.get(mark.text);
-        const ruleReason = rule && rule.check(ctx);
+        const reason = ruleReason(mark, ctx);
         if (occupants.length) {
           info.status = 'locked';
           info.reason = `"${occupants[0].text}" was already obtained (only one mark from the "${mark.uniqueGroup}" group can be held)`;
-        } else if (ruleReason) {
+        } else if (reason) {
           info.status = 'locked';
-          info.reason = ruleReason;
+          info.reason = reason;
         }
       }
       if (info.status === 'available') info.risks = risksFor(mark, player, isMaster, sub);
@@ -419,7 +419,7 @@
   }
 
   root.LegendRules = {
-    BASE_CLASSES, ADVANCED_TO_BASE, ALL_CLASSES, SUBCLASS_GROUP, LEVEL_LOCKED_MARKS, SUBCLASS_MARKS,
+    BASE_CLASSES, ADVANCED_TO_BASE, ALL_CLASSES, SUBCLASS_GROUP, LEVEL_RANGE,
     copies, baseOf, prepareMark, indexMarks, warnAboutMissingRuleMarks,
     resolveClass, planSubclass, phaseOf, risksFor, classFor, analyze,
   };

@@ -71,13 +71,32 @@ test('indexMarks skips rows with no text and builds the lookups', () => {
   assert.equal(index.size, 2);
 });
 
-test('warns about rules naming marks that are not in the data', t => {
+test('warns when the data has no Master mark', t => {
   const warn = t.mock.method(console, 'warn', () => {});
   Rules.warnAboutMissingRuleMarks(Rules.indexMarks([row('Other Mark')]).marks);
-  const text = warn.mock.calls.map(c => c.arguments[0]).join('\n');
-  assert.match(text, /Completed Ciad Quest/);
-  assert.match(text, /Wizard Dedication/);
-  assert.match(text, /no "Master" mark/);
+  assert.match(warn.mock.calls[0].arguments[0], /no "Master" mark/);
+});
+
+test('levelRange says what a mark is gone after', () => {
+  const limits = levelRange => {
+    const mark = Rules.prepareMark(row('Quest', { levelRange }), 0);
+    return [mark.goneAtMastery, mark.goneAtAdvancing];
+  };
+  for (const range of ['1-25', '4-9', ' 11-40 ']) assert.deepEqual(limits(range), [true, false], range);
+  for (const range of ['', '41+', '71-99']) assert.deepEqual(limits(range), [false, false], range);
+  assert.deepEqual(limits('94 to Grand Master'), [false, true]);
+});
+
+test('the rules go by the data, not by what a mark is called', () => {
+  const renamed = Rules.indexMarks([
+    row('Master'), row('Renamed Quest', { levelRange: '1-25' }), row('Renamed War', { levelRange: '94 to Grand Master' }),
+    classMark('Renamed Oath', 'Monk', { uniqueGroup: Rules.SUBCLASS_GROUP }),
+  ]);
+  const { infos } = Rules.analyze({ ...renamed, current: null, draft: choices({ manual: ['Master'] }), ignored: new Set() });
+  const of = text => infos.get(renamed.markByText.get(text).id);
+  assert.match(of('Renamed Quest').reason, /Level-locked/);
+  assert.match(of('Renamed Oath').reason, /cannot subclass/);
+  assert.equal(of('Renamed War').status, 'available', 'mastering alone leaves it');
 });
 
 test('copies counts each legend of an acquired mark', () => {
