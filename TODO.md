@@ -13,38 +13,68 @@ in `assets/js/`, loaded in this order:
 Choices are saved in `localStorage` under `legendChecklistV2`
 (`{last, recent, aislings: {name: {manual, classOverride, subclass}}, plan, ignored}`).
 
-1. Level and insight requirements per mark: needs new CSV columns first. Would allow an
-   "available to me now" view using the Aisling's level and insight.
+1. Level and AB requirements per mark
 
 Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 UX improvements:
 
-20. Better link previews: use a large card with the header image (`_includes/head.html` uses a small
-    one with the thumbnail).
+2. Records pages: `pages/records.md` has over 100 pictures and none load lazily. Add
+   `loading="lazy"` and their sizes (as posts have), so the page loads fast and doesn't jump.
+3. Respect "reduce motion": the typed greeting, smooth scrolling and hover lifts all ignore it.
+4. Follow the system's light or dark setting on a first visit (`assets/js/mode-switcher.js`
+   always starts dark).
+5. Search results link to the top of a page. Link to the nearest heading instead, which matters
+   on long pages such as records and links.
+6. Show a picture count on each album card on the Memories page.
+7. Posts page: add the category list at the top, so readers can filter without opening a post.
+8. Below each post, replace the "Useful Links" box (it repeats the top menu) and make
+   "Categories" full width.
+9. Tidy the Posts page numbering: the "Last" link goes to an odd `/#/` address, and the
+   buttons are small to tap on phones.
+10. 404 page: offer a search box filled in from the missing address.
+11. Print styles for the guides (install, quality of life, college): hide the menu and floating
+    buttons, and print dark text on white.
+
 
 Repo organization:
 
-8. Move the records into a `_data` file with one template; `records.md` and `records-all.md` are
-   about 2,400 lines of repeated HTML. Keep `records-all.md`: another project writes to it when
-   analyzing potential new records, and its diff shows what to update on the records page, so that
-   output has to stay usable. (It also has 7 image addresses containing `undefined`.)
-11. Check whether anything outside the site uses `assets/txt`, and remove it if not. Keep the sheet
-    music in `assets/pdf`: YouTube video descriptions link to it. Don't show it on the site.
-23. Use one picture viewer: give `assets/js/image-viewer.js` captions and use it on albums, which
-    removes lightGallery, jQuery and their CSS overrides.
-24. Drop Nanobar (it only animates a bar after the page has loaded) and Icono (only the menu icon).
+12. Delete the empty `github_star_button.html` and `github_fork_button.html` includes and their
+    uses in `_includes/hero.html`.
+13. Decide on the author page (`_layouts/author.html`, `_authors/`, `_data/authors.yml`): no
+    layout or include links to it. Remove it (with a redirect to About) or link to it.
+14. Remove unused settings from `_config.yml` (`show_author_*`, `github_username`, the commented
+    out minify and archive blocks).
+15. Clean up `_includes/head.html`: the Internet Explorer comments, the `keywords` meta tag and the
+    commented out stylesheet.
+16. Trim the `Gemfile`: check whether `devlopr`, `backports`, `jekyll-gist` and the pinned old
+    `bundler` are still needed.
+17. Serve DataTables and Papa Parse from one place, with version and integrity checks. Four pages
+    repeat the CDN tags; an include would hold them.
+18. `assets/js/aisling-legends.js`: fetch the years together, handle a failed fetch (the current
+    `try` can't catch it) and add a test.
+19. Keep the years of profile data in one `_data` list, so adding a year doesn't mean editing
+    the script.
+20. Format and lint the scripts in CI (Prettier and ESLint), with an `.editorconfig` to settle
+    the mix of CRLF and LF line endings (plus `.gitattributes`).
+21. Check the album data in the tests: every picture has a file name, no duplicates, and each
+    overview entry has its page and data file.
+
 
 New features:
 
-14. Playable Cursed Mail: click the word you think is blocked, and get a score.
-15. Temuair timeline: posts and album pictures in one history, by year and Deoch.
-16. Legend Mark Checklist: compare two Aislings (marks only one has, and marks both can still get).
-28. Posts by year: a compact archive of every post on one page.
-29. "On this day": show a post from the same date in an earlier year on the home page.
-30. Aisling pages: each character's posts, legend marks and album pictures in one place.
-31. Records search and filters, by item or holder (easier after 8).
-32. Fill in What's New (`pages/whats-new.md`, still an empty outline) for returning players.
+22. "Copy link" in the album viewer, using the `#picture=` address that "A Random Memory" uses.
+23. "Another one" button on "A Random Memory", to show a different picture without reloading.
+24. A random post button on the Posts page.
+25. Filter and search the Memories captions, for example by Deoch mass or a friend's name.
+26. A Deoch and Temuair date converter: give a real date, get the in-game date, and the reverse.
+27. Legend Mark Checklist: a "what to do next" list of the marks still open, with level-locked
+    ones first.
+28. Legend Mark Checklist: progress bars per category.
+29. Legend Mark Checklist: a printable or copyable list of an Aisling's missing marks.
+30. Legend Mark Checklist: a daily quest tracker, ticking off the "Daily Quest" marks done today
+    and clearing the ticks the next day.
+31. A glossary of Temuair terms, shown as hover notes in posts, for readers new to the game.
 
 
 # Old TODO:

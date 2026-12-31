@@ -12,7 +12,7 @@ If you want to play the game for free, check out the [Getting Started Guide]({{ 
 
 [Darkages](https://www.darkages.com/) is an old [MMORPG](https://en.wikipedia.org/wiki/Massively_multiplayer_online_role-playing_game) computer game, first released in 1999.
 
-It was quite popular in the 2000s, but has had a dwindling community since then. I, myself, have very fond memories of the game, mostly from 2005-2010. This website is a passion project to 
+It was quite popular in the 2000s, but has had a dwindling community since then. I, myself, have very fond memories of the game, mostly from 2005-2010. This website is a passion project to archive some fun moments from the game.
 
 <!-- [Definitions]({{ site.data.urls.words }}) can be helpful, if you're confused by some of the words in this site! -->
 
