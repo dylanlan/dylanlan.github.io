@@ -322,6 +322,23 @@ test('Before it\'s too late says why each mark is at risk', async t => {
   assert.deepEqual(page.names(), ['Great Soldier of the Goblin War'], 'only advancing is left to lose it to');
 });
 
+test('labels on a mark do not repeat each other', async t => {
+  const page = await openPage(t, { rows: realRows() });
+  const badges = name => [...page.row(name).querySelectorAll('.lmc-badge')].map(b => b.textContent);
+  page.choose('lmc-class-override', 'Priest');
+  page.choose('lmc-subclass', 'Monk');
+  page.click('[data-tab="missable"]');
+  const dream = badges('Dreamed of Ana');
+  assert.equal(dream.filter(b => b === 'Before subclassing').length, 1);
+  assert.ok(dream.includes('Female Priest/Wiz Nightmare'));
+  assert.ok(!dream.includes('Priest / Wizard'), 'the group already names the classes');
+  const dedication = badges('Priest Dedication');
+  assert.ok(dedication.includes('Before mastering') && !dedication.includes('Before subclassing'));
+  page.click('[data-tab="relevant"]');
+  assert.ok(!badges('Priest Dedication').includes('Before subclassing'));
+  assert.ok(badges('Attempting Priest Dedication').includes('Before subclassing'));
+});
+
 /* ---------- mark cards ---------- */
 
 test('hovering previews a mark and clicking keeps its card open', async t => {

@@ -6,7 +6,7 @@
 (function(root) {
   'use strict';
 
-  const { BASE_CLASSES, ADVANCED_TO_BASE, ALL_CLASSES, SUBCLASS_GROUP, copies, baseOf, analyze } = root.LegendRules;
+  const { BASE_CLASSES, ADVANCED_TO_BASE, ALL_CLASSES, SUBCLASS_GROUP, copies, baseOf, isDedication, analyze } = root.LegendRules;
 
   root.LegendView = function(state) {
     const LEGEND_LIMIT = 255; // past this, the game hides other marks at random
@@ -426,17 +426,25 @@
         Object.keys(PHASES).map(p => phaseChip(p, PHASES[p], phaseCount(p))).join('');
     }
 
+    /* "Monk Form" or "Female Priest/Wiz Nightmare" already says which classes it's for */
+    function groupNamesClasses(mark) {
+      const words = mark.uniqueGroup.split(/[\s/]+/).filter(Boolean);
+      return mark.classes.length > 0 && mark.classes.every(c => words.some(w => c.startsWith(w)));
+    }
+
     function badgesFor(mark, info) {
       const badges = [];
       if (mark.subcategories.length && !mark.classes.length) badges.push(`<span class="lmc-badge sub">${esc(mark.subcategories.join(', '))}</span>`);
       if (mark.uniqueGroup) badges.push(`<span class="lmc-badge group" title="Only one mark from this group can be held">${esc(mark.uniqueGroup)}</span>`);
-      if (mark.classExclusive) badges.push(`<span class="lmc-badge class" title="Class exclusive">${esc(mark.classes.join(' / ') || 'Medenian')}${mark.pureOnly ? ' (pure)' : ''}</span>`);
-      if (info.phase && info.status === 'available') badges.push(`<span class="lmc-badge phase-${info.phase}">${PHASES[info.phase]}</span>`);
+      if (mark.classExclusive && (mark.pureOnly || !groupNamesClasses(mark))) badges.push(`<span class="lmc-badge class" title="Class exclusive">${esc(mark.classes.join(' / ') || 'Medenian')}${mark.pureOnly ? ' (pure)' : ''}</span>`);
+      const risks = state.filters.tab === 'missable' ? info.risks : [];
+      /* a risk that says the same as the phase replaces it, as it also says why */
+      /* getting a Dedication mark is subclassing, so it isn't labelled as coming before it */
+      const phase = info.status === 'available' && !isDedication(mark) ? PHASES[info.phase] : '';
+      if (phase && !risks.some(r => r.label === phase)) badges.push(`<span class="lmc-badge phase-${info.phase}">${phase}</span>`);
       if (!mark.isPublic) badges.push('<span class="lmc-badge private" title="Not shown on the public legend, so it can\'t be detected automatically">Private</span>');
       if (copies(info) > 1) badges.push(`<span class="lmc-badge" title="On the legend ${copies(info)} times">×${copies(info)}</span>`);
-      if (state.filters.tab === 'missable') {
-        info.risks.forEach(r => badges.push(`<span class="lmc-badge risk" title="${esc(r.text)}">${r.label}</span>`));
-      }
+      risks.forEach(r => badges.push(`<span class="lmc-badge risk" title="${esc(r.text)}">${r.label}</span>`));
       badges.push(`<span class="lmc-badge status-${info.status}">${STATUS[info.status].label}</span>`);
       return badges.join('');
     }

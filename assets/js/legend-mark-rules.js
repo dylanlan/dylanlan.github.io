@@ -420,7 +420,7 @@
 
   root.LegendRules = {
     BASE_CLASSES, ADVANCED_TO_BASE, ALL_CLASSES, SUBCLASS_GROUP, LEVEL_RANGE,
-    copies, baseOf, prepareMark, indexMarks, warnAboutMissingRuleMarks,
+    copies, baseOf, isDedication, prepareMark, indexMarks, warnAboutMissingRuleMarks,
     resolveClass, planSubclass, phaseOf, risksFor, classFor, analyze,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LegendRules;
