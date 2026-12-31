@@ -556,7 +556,6 @@
       const rows = [];
       const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
 
-      add('Category', esc([mark.category, ...(mark.classes.length ? [] : mark.subcategories)].join(' › ')));
       add('Acquired from', richText(mark.acquiredFrom));
       if (mark.classExclusive) {
         add('Class', esc(mark.classes.join(' / ') || 'Medenian classes') + (mark.pureOnly ? ' (pure only)' : ''));

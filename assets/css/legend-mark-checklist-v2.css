@@ -45,6 +45,10 @@
   max-width: 100%;
 }
 #lmc input[type="text"]:focus, #lmc select:focus { outline: none; border-color: var(--lmc-available); }
+/* dropdowns are sized and highlighted like the buttons beside them (.lmc-btn) */
+#lmc select { height: 39px; padding: 0 10px; font-size: 14px; border-width: 1px; cursor: pointer; transition: border-color 0.15s; }
+#lmc select:hover:not(:disabled) { border-color: var(--lmc-available); }
+#lmc select:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* The "x" inside a text box, shown once something is typed */
 .lmc-clearable { position: relative; display: flex; }
