@@ -3,4 +3,5 @@ layout: base
 container_class: main-container
 header_anchors: true
 ---
-{{ content }}
+{%- comment %} See _includes/label_record_images.html {% endcomment %}
+{% if page.url == '/records-all/' %}{% include label_record_images.html html=content %}{% else %}{{ content }}{% endif %}

@@ -20,8 +20,6 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 UX improvements:
 
-19. Add alt text: 104 of the 223 `<img>` tags in posts and pages have none, so screen readers and
-    search get nothing from them.
 20. Better link previews: use a large card with the header image (`_includes/head.html` uses a small
     one with the thumbnail).
 21. Keyboard access: show a focus outline on the theme toggle (`_sass/devlopr/_theme-toggle.scss`
@@ -60,7 +58,7 @@ New features:
 31. Records search and filters, by item or holder (easier after 8).
 32. Fill in What's New (`pages/whats-new.md`, still an empty outline) for returning players.
 
-Suggested first: 19 and 23.
+Suggested first: 23.
 
 Old TODO:
 

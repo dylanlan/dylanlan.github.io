@@ -1,0 +1,11 @@
+{%- comment -%}
+  Gives each picture in include.html the alt text "<heading> record", after the <h3> it is under.
+  This is for records-all.md, which another project writes, so its alt text is added here.
+{%- endcomment -%}
+{%- assign sections = include.html | split: '<h3' -%}
+{%- for section in sections -%}
+  {%- if forloop.first -%}{{ section }}{%- continue -%}{%- endif -%}
+  {%- assign heading = section | split: '</h3>' | first | split: '>' | last | strip | replace: '"', '&quot;' -%}
+  {%- capture labelled %}<img alt="{{ heading }} record" src={% endcapture -%}
+  <h3{{ section | replace: '<img src=', labelled }}
+{%- endfor -%}
