@@ -174,3 +174,29 @@ test('says when search is unavailable, and tries again', async t => {
   await page.type('beast');
   assert.equal(page.titles()[0], 'Beast');
 });
+
+/* presses a key on an element, and says whether the page took it over */
+const press = (page, target, key, fields = {}) =>
+  !target.dispatchEvent(new page.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...fields }));
+
+test('pressing / jumps to the search box', async t => {
+  const page = await openSearch(t);
+  assert.equal(press(page, page.document.body, '/'), true, 'the / is not typed');
+  assert.equal(page.document.activeElement, page.input);
+});
+
+test('/ is left alone while typing, with other keys, or over a picture', async t => {
+  const page = await openSearch(t);
+  const { document } = page;
+  document.body.insertAdjacentHTML('beforeend', '<input id="other"><textarea></textarea><select></select>');
+  for (const target of [page.input, ...document.querySelectorAll('#other, textarea, select')]) {
+    assert.equal(press(page, target, '/'), false, target.tagName);
+  }
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) assert.equal(press(page, document.body, '/', { [modifier]: true }), false, modifier);
+  document.body.classList.add('lg-on');
+  assert.equal(press(page, document.body, '/'), false, 'album viewer');
+  document.body.classList.remove('lg-on');
+  document.body.insertAdjacentHTML('beforeend', '<dialog open></dialog>');
+  assert.equal(press(page, document.body, '/'), false, 'picture viewer');
+  assert.notEqual(document.activeElement, page.input);
+});

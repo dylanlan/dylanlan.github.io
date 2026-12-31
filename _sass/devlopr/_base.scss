@@ -58,3 +58,30 @@ blockquote {
     border: 1px solid;
     color: var(--bold-color);
 }
+
+// "Skip to content" (_includes/header.html): off screen until tabbed to
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000; // above the top menu
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: #ff7601;
+    color: #000 !important;
+    font-weight: 600;
+    transform: translateY(-200%);
+
+    &:focus {
+        transform: none;
+    }
+}
+
+// where the skip link lands: clear of the top menu, with no outline round the whole page
+#main-content {
+    scroll-margin-top: 80px;
+
+    &:focus {
+        outline: none;
+    }
+}

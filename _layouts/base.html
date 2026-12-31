@@ -7,7 +7,7 @@ layout: compress
 {%- include head.html -%}
 <body>
         {%- include header.html -%}
-        <div class="{{ layout.container_class }}">
+        <div class="{{ layout.container_class }}" id="main-content" role="main" tabindex="-1">
             {{ content }}
         </div>
         {%- include footer.html -%}

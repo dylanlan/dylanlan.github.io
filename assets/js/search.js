@@ -236,6 +236,17 @@
       input.setAttribute('aria-activedescendant', items[active].id);
     }
 
+    // "/" jumps to the box, unless it is being typed somewhere or a picture is open
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+      if (event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+      // the post picture viewer, and the album one
+      if (document.querySelector('dialog[open], body.lg-on')) return;
+      event.preventDefault();
+      input.focus();
+      input.select();
+    });
+
     var timer;
     input.addEventListener('input', function () {
       load();

@@ -22,9 +22,6 @@ UX improvements:
 
 20. Better link previews: use a large card with the header image (`_includes/head.html` uses a small
     one with the thumbnail).
-21. Keyboard access: show a focus outline on the theme toggle (`_sass/devlopr/_theme-toggle.scss`
-    removes it) and add a "Skip to content" link.
-22. Press `/` to jump to the search box (`assets/js/search.js`).
 
 Repo organization:
 
