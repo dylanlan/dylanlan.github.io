@@ -175,6 +175,29 @@ test('says when search is unavailable, and tries again', async t => {
   assert.equal(page.titles()[0], 'Beast');
 });
 
+const RECORDS = [{
+  title: 'Records',
+  url: '/records/',
+  /* headings marked as zz-search.json marks them */
+  text: 'Anklets and more are listed here. \u241e\u241d Anklets\u241f Challenge holds it. \u241edouble\u241d Double Bonus\u241f Technology holds it. ' +
+    '\u241e\u241d Sir Dylan&#39;s Hat!\u241f One. \u241e\u241d Sir Dylan&#39;s Hat!\u241f Two sunflower.',
+}];
+
+test('a result links to the heading nearest the words found', async t => {
+  const page = await openSearch(t, { pages: RECORDS });
+  const address = async query => {
+    await page.type(query);
+    return page.list.querySelector('a').getAttribute('href');
+  };
+  assert.equal(await address('technology'), '/records/#double', 'the id it has');
+  assert.equal(await address('anklets'), '/records/#anklets', 'a heading rather than an earlier mention');
+  assert.equal(await address('sunflower'), '/records/#sir-dylans-hat-1', 'the id header-anchors.js would give');
+  assert.equal(await address('listed'), '/records/', 'nothing above it');
+  assert.equal(await address('records'), '/records/', 'only the title matched');
+  await page.type('challenge');
+  assert.doesNotMatch(page.list.textContent, /[\u241d-\u241f]/);
+});
+
 /* presses a key on an element, and says whether the page took it over */
 const press = (page, target, key, fields = {}) =>
   !target.dispatchEvent(new page.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...fields }));

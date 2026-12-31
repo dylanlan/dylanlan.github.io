@@ -11,6 +11,7 @@ layout: default
                       {% endcomment %}
                       {% assign headings = content | split: '<h1' | size | minus: 1 %}
                       {% capture body %}{{ content | replace: '<img src=', '<img loading="lazy" src=' }}{% endcapture %}
+                      {% capture body %}{% include size_images.html html=body %}{% endcapture %}
                       {% if headings != 1 and page.title %}
                         <h1 class="mt-3">{{ page.title }}</h1>
                         {% include demote_h1.html html=body %}

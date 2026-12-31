@@ -12,7 +12,26 @@ sitemap: false
 {%- assign items = site[group] -%}
 {%- for item in items -%}
 {%- if item.title and item.layout and item.url != "/404.html" and item.search != false -%}
-{%- assign text = item.content | replace: "<", " <" | strip_html | normalize_whitespace | strip -%}
+{%- comment -%}
+  Each heading is marked in the text, as ␞its id␝its words␟, so that a result can link to the
+  heading nearest the words found. The id is empty unless the heading already has one.
+{%- endcomment -%}
+{%- assign parts = item.content | split: "<h" -%}
+{%- assign marked = "" -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}{%- assign marked = part -%}{%- continue -%}{%- endif -%}
+  {%- assign level = part | slice: 0 -%}
+  {%- assign after = part | slice: 1 -%}
+  {%- if "123456" contains level and after == " " or "123456" contains level and after == ">" -%}
+    {%- assign attributes = part | split: ">" | first | split: ' id="' -%}
+    {%- assign id = "" -%}
+    {%- if attributes.size > 1 -%}{%- assign id = attributes[1] | split: '"' | first -%}{%- endif -%}
+    {%- assign marked = marked | append: "␞" | append: id | append: "␝<h" | append: part -%}
+  {%- else -%}
+    {%- assign marked = marked | append: "<h" | append: part -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign text = marked | replace: "</h1>", "</h1>␟" | replace: "</h2>", "</h2>␟" | replace: "</h3>", "</h3>␟" | replace: "</h4>", "</h4>␟" | replace: "</h5>", "</h5>␟" | replace: "</h6>", "</h6>␟" | replace: "<", " <" | strip_html | normalize_whitespace | strip -%}
 {%- if text != "" %}
 {"title": {{ item.title | jsonify }}, "url": {{ item.url | prepend: site.baseurl | jsonify }}, "text": {{ text | jsonify }}},
 {%- endif -%}

@@ -9,6 +9,7 @@ redirect_from: /gallery/
   {% for album in site.data.memories.overview %}
     <div class="card">
       <div class="card-title">{{ album.title }}</div>
+      <div class="memories-overview__count">{{ site.data.memories[album.url].pictures | size }} pictures</div>
       <a href="{{ site.baseurl }}/memories/{{ album.url }}.html">
         <img class="img-thumbnail" alt="{{ album.title }}" loading="lazy" src="{{ site.img_url }}/{% if album.picture_path %}{{ album.picture_path }}{% else %}{{ album.directory }}{% endif %}/{{ album.preview.thumbnail }}" />
       </a>

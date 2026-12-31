@@ -36,6 +36,8 @@ from urllib.parse import unquote
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 SIZES = REPOSITORY / "_data" / "image-sizes.json"
+# pages whose pictures get their sizes recorded, as every post's do
+SIZED_PAGES = ["pages/records.md"]
 # how posts name a picture: in the text, and the header in their front matter
 PICTURES = [re.compile(r'\{\{\s*site\.img_url\s*\}\}/([^)"\s]+)'), re.compile(r"^header:[ \t]*[\"']?([^\"'\s]+)", re.M)]
 
@@ -113,24 +115,25 @@ def convert_all(pngs, jobs):
         print(f"  could not convert {png}: {error}")
 
 
-def used_pictures(posts):
-    """The picture paths, relative to img_url, that the posts use."""
+def used_pictures(files):
+    """The picture paths, relative to img_url, that the posts and pages use."""
     found = set()
-    for post in posts.iterdir():
-        text = post.read_text(encoding="utf-8")
+    for file in files:
+        text = file.read_text(encoding="utf-8")
         for pattern in PICTURES:
             found.update(pattern.findall(text))
     return sorted(found)
 
 
 def record_sizes(folder, dry_run):
-    """Writes the [width, height] of each picture the posts use to SIZES."""
+    """Writes the [width, height] of each picture the posts and SIZED_PAGES use to SIZES."""
     from PIL import Image
 
     old = json.loads(SIZES.read_text(encoding="utf-8")) if SIZES.exists() else {}
     sizes = {}
     missing = []
-    for name in used_pictures(REPOSITORY / "_posts"):
+    pages = [REPOSITORY / page for page in SIZED_PAGES if (REPOSITORY / page).is_file()]
+    for name in used_pictures([*(REPOSITORY / "_posts").iterdir(), *pages]):
         file = folder / unquote(name)
         if file.is_file():
             with Image.open(file) as image:

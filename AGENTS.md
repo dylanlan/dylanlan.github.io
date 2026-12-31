@@ -51,13 +51,13 @@ bundle install
 
 | Path | Contents |
 |---|---|
-| `scripts/upload_images.py` | Owner's tool: makes WebP copies of images, records the sizes of post pictures and uploads the images to S3. It writes to the live bucket, so test with `--dry-run` or `--no-upload` |
+| `scripts/upload_images.py` | Owner's tool: makes WebP copies of images, records the sizes of pictures in posts and records and uploads the images to S3. It writes to the live bucket, so test with `--dry-run` or `--no-upload` |
 | `_posts/` | Blog posts |
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
 | `_layouts/`, `_includes/` | Templates. `base.html` is the page shell; `default.html` and `full-width.html` only set its options |
 | `_sass/` | Theme styles. `devlopr.scss` imports the files in `devlopr/`, split by area; their order matters |
-| `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching |
+| `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching. Headings are marked in the text so results can link to them; a heading with a button or tooltip in it needs an explicit `id` |
 | `_data/clergy-2025.json`, `guilds-2025.json` | Tables on the temple clergy and guild members pages. Edit these; the downloads of the same names in `assets/` are templates generated from them |
 | `_data/all-mark-data.csv` | Data for the legend mark checklist and the legend marks page. The page shows each mark with an `example`, a screenshot under `legend-marks/` in S3; `aisling` and `deoch` say whose it is and when. `assets/csv/all-mark-data.csv`, which the page loads, is a template generated from it |
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |

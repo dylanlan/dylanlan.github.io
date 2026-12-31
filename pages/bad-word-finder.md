@@ -9,7 +9,7 @@ permalink: /bad-words
 
 Help find accidental blocked words in-game
 
-<h2>Board Posts <button class="infoTooltip" type="button" aria-label="About the board post checker"><span aria-hidden="true">i</span><span class="infoTooltipText" role="tooltip">Struggling to post on a board or send a mail due to hidden "curse words"? Try pasting your text in here to find which word might be getting blocked.</span></button></h2>
+<h2 id="board-posts">Board Posts <button class="infoTooltip" type="button" aria-label="About the board post checker"><span aria-hidden="true">i</span><span class="infoTooltipText" role="tooltip">Struggling to post on a board or send a mail due to hidden "curse words"? Try pasting your text in here to find which word might be getting blocked.</span></button></h2>
 
 <div id="badWordsInputContainer" class="badWordsInputContainer">
     <div id="badWordsInputHighlight" class="badWordsInputHighlight" aria-hidden="true"></div>
@@ -20,7 +20,7 @@ Help find accidental blocked words in-game
     <ul id="boardBlockedWordsList"></ul>
 </details>
 
-<h2>Aisling Name <button class="infoTooltip" type="button" aria-label="About the Aisling name checker"><span aria-hidden="true">i</span><span class="infoTooltipText" role="tooltip">Trying to create a new Aisling but it's saying the name might "contain a reserved string"? Try typing the name in here to check if part of it is getting blocked.</span></button></h2>
+<h2 id="aisling-name">Aisling Name <button class="infoTooltip" type="button" aria-label="About the Aisling name checker"><span aria-hidden="true">i</span><span class="infoTooltipText" role="tooltip">Trying to create a new Aisling but it's saying the name might "contain a reserved string"? Try typing the name in here to check if part of it is getting blocked.</span></button></h2>
 
 <div id="charNameInputContainer" class="badWordsInputContainer">
     <div id="charNameInputHighlight" class="badWordsInputHighlight" aria-hidden="true"></div>

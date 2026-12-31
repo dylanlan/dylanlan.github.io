@@ -16,6 +16,12 @@
 }
 
 // the list of albums
+.memories-overview__count {
+    font-size: 14px;
+    opacity: 0.75;
+    margin-bottom: 8px;
+}
+
 .memories-overview {
     display: flex;
     flex-wrap: wrap;

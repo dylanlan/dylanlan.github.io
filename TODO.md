@@ -19,17 +19,10 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 UX improvements:
 
-2. Records pages: `pages/records.md` has over 100 pictures and none load lazily. Add
-   `loading="lazy"` and their sizes (as posts have), so the page loads fast and doesn't jump.
 3. Respect "reduce motion": the typed greeting, smooth scrolling and hover lifts all ignore it.
 4. Follow the system's light or dark setting on a first visit (`assets/js/mode-switcher.js`
    always starts dark).
-5. Search results link to the top of a page. Link to the nearest heading instead, which matters
-   on long pages such as records and links.
-6. Show a picture count on each album card on the Memories page.
 7. Posts page: add the category list at the top, so readers can filter without opening a post.
-8. Below each post, replace the "Useful Links" box (it repeats the top menu) and make
-   "Categories" full width.
 9. Tidy the Posts page numbering: the "Last" link goes to an odd `/#/` address, and the
    buttons are small to tap on phones.
 10. 404 page: offer a search box filled in from the missing address.

@@ -58,18 +58,50 @@
     return 0;
   }
 
+  // the id header-anchors.js gives a heading without one
+  function slug(text) {
+    return text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s+/g, '-') || 'section';
+  }
+
+  // Takes the heading marks (see zz-search.json) out of a page's text, noting where each
+  // heading is and the address which jumps to it
+  function readHeadings(marked) {
+    var headings = [];
+    var used = new Set();
+    var text = '';
+    var position = 0;
+    var pattern = /\u241e([^\u241d]*)\u241d\s*([^\u241f]*?)\s*\u241f/g;
+    var match;
+    while ((match = pattern.exec(marked))) {
+      text += marked.slice(position, match.index);
+      var id = match[1];
+      if (!id) {
+        var base = slug(match[2]);
+        id = base;
+        for (var n = 1; used.has(id); n++) id = base + '-' + n;
+      }
+      used.add(id);
+      headings.push({ id: id, start: text.length, end: text.length + match[2].length });
+      text += match[2];
+      position = pattern.lastIndex;
+    }
+    text += marked.slice(position);
+    return { text: text, headings: headings };
+  }
+
   function prepare(entries) {
     var parser = new DOMParser();
     var vocabulary = new Set();
     var pages = entries.filter(Boolean).map(function (entry) {
       // the index still contains HTML entities such as &amp;
-      var text = parser.parseFromString(entry.text, 'text/html').body.textContent;
+      var read = readHeadings(parser.parseFromString(entry.text, 'text/html').body.textContent);
+      var text = read.text;
       var tokens = tokenize(text);
       var words = new Set(tokens.map(function (t) { return t.word; }));
       var titleWords = new Set(tokenize(entry.title).map(function (t) { return t.word; }));
       words.forEach(function (w) { vocabulary.add(w); });
       titleWords.forEach(function (w) { vocabulary.add(w); });
-      return { title: entry.title, url: entry.url, text: text, tokens: tokens, words: words, titleWords: titleWords };
+      return { title: entry.title, url: entry.url, text: text, tokens: tokens, words: words, titleWords: titleWords, headings: read.headings };
     });
     return { pages: pages, vocabulary: Array.from(vocabulary) };
   }
@@ -118,8 +150,18 @@
     return results.slice(0, MAX_RESULTS);
   }
 
-  // A short extract around the best matches, with the matching words marked
-  function snippet(result) {
+  // The last heading at or before a place in the page's text
+  function headingAt(page, position) {
+    var found = null;
+    page.headings.forEach(function (heading) {
+      if (heading.start <= position) found = heading;
+    });
+    return found;
+  }
+
+  // Where the words matched: every place, and the start of the best cluster of them,
+  // preferring one in a heading
+  function findHits(result) {
     var page = result.page;
     var hits = page.tokens.filter(function (t) { return result.matched.has(t.word); });
     var best = null;
@@ -131,11 +173,27 @@
         perTerm[term] = Math.max(perTerm[term] || 0, result.matches[term].get(hits[j].word));
       }
       var score = perTerm.reduce(function (sum, value) { return sum + (value || 0); }, 0);
+      var heading = headingAt(page, hit.start);
+      if (heading && hit.start < heading.end) score += 0.5;
       if (score > bestScore) {
         bestScore = score;
         best = hit;
       }
     });
+    return { hits: hits, best: best };
+  }
+
+  // The page's address, at the heading nearest the best match if there is one
+  function address(result, best) {
+    var heading = best && headingAt(result.page, best.start);
+    return heading ? result.page.url + '#' + encodeURIComponent(heading.id) : result.page.url;
+  }
+
+  // A short extract around the best matches, with the matching words marked
+  function snippet(result, found) {
+    var page = result.page;
+    var hits = found.hits;
+    var best = found.best;
 
     var from = best ? Math.max(0, best.start - 40) : 0;
     if (from > 0) from = page.text.indexOf(' ', from) + 1;
@@ -212,10 +270,11 @@
 
       list.replaceChildren.apply(list, results.map(function (result, i) {
         var link = element('a', 'site-search__link');
-        link.href = result.page.url;
+        var found = findHits(result);
+        link.href = address(result, found.best);
         link.append(
           element('span', 'site-search__title', result.page.title),
-          element('span', 'site-search__snippet', snippet(result))
+          element('span', 'site-search__snippet', snippet(result, found))
         );
         var item = element('li', 'site-search__item', link);
         item.id = 'site-search-result-' + i;

@@ -83,7 +83,7 @@ class Sizes(Folders):
     def test_finds_the_pictures_posts_use(self):
         self.post("---\nheader: thumbnails/head.webp\n---\n![a]({{ site.img_url }}/a/one.webp)\n"
                   '<img src="{{site.img_url}}/two%20words.webp">\n')
-        self.assertEqual(upload_images.used_pictures(self.posts),
+        self.assertEqual(upload_images.used_pictures(self.posts.iterdir()),
                          ["a/one.webp", "thumbnails/head.webp", "two%20words.webp"])
 
     def test_records_width_and_height(self):
@@ -91,6 +91,14 @@ class Sizes(Folders):
         self.post('<img src="{{ site.img_url }}/two%20words.webp">')
         upload_images.record_sizes(self.images, dry_run=False)
         self.assertEqual(self.recorded(), {"two%20words.webp": [7, 5]})
+
+    def test_records_the_pictures_on_sized_pages_too(self):
+        picture(self.images / "record.webp", (6, 2))
+        page = self.repository / "pages" / "records.md"
+        page.parent.mkdir()
+        page.write_text('<img src="{{ site.img_url }}/record.webp" />', encoding="utf-8")
+        upload_images.record_sizes(self.images, dry_run=False)
+        self.assertEqual(self.recorded(), {"record.webp": [6, 2]})
 
     def test_keeps_the_size_of_a_picture_no_longer_in_the_folder(self):
         self.sizes.write_text('{"kept.webp": [1, 2], "unused.webp": [3, 4]}', encoding="utf-8")
