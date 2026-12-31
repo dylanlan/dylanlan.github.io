@@ -76,3 +76,37 @@
     height: 150px;
     border-radius: 50%;
 }
+
+// "A Random Memory" (_includes/random_memory.html). Its room is kept before the picture
+// arrives, so that the posts below don't move.
+.random-memory {
+    max-width: 650px;
+    margin: 48px auto;
+    padding: 0 12px;
+    text-align: center;
+}
+.random-memory__link {
+    display: block;
+    color: var(--main-text-color) !important;
+    text-decoration: none !important;
+}
+.random-memory__picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+.random-memory__caption {
+    display: block;
+    min-height: 2.7em;
+    margin-top: 8px;
+    font-size: 16px;
+}
+.random-memory__album {
+    color: orange;
+    font-size: 15px;
+}
+.random-memory__link:hover .random-memory__album,
+.random-memory__link:focus-visible .random-memory__album {
+    text-decoration: underline;
+}

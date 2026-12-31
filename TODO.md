@@ -40,7 +40,6 @@ New features:
 14. Playable Cursed Mail: click the word you think is blocked, and get a score.
 15. Temuair timeline: posts and album pictures in one history, by year and Deoch.
 16. Legend Mark Checklist: compare two Aislings (marks only one has, and marks both can still get).
-17. "A random memory" on the home page: one captioned album picture, linking to its album.
 28. Posts by year: a compact archive of every post on one page.
 29. "On this day": show a post from the same date in an earlier year on the home page.
 30. Aisling pages: each character's posts, legend marks and album pictures in one place.

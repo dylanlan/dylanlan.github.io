@@ -63,6 +63,7 @@ bundle install
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |
 | `_data/greetings.yml` | Greetings typed out on the home page, one picked at random |
 | `_data/memories/`, `memories/` | Photo albums ("Memories"). Their images are under `gallery/` in S3 |
+| `memory-pictures.json`, `assets/js/random-memory.js` | "A Random Memory" on the home page: a list of every captioned album picture, one of which is shown, linking to `#picture=<file>` on its album (`assets/js/memory-link.js` opens it). It takes albums from the pages with `layout: memories`, whose data is named after the page file |
 | `assets/` | CSS, JS, images, data files and vendored `bower_components` |
 
 ## Bootstrap

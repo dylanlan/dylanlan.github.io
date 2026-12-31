@@ -8,6 +8,7 @@
 ></script>
 <script src="{{ site.baseurl }}/assets/bower_components/jquery-mousewheel/jquery.mousewheel.min.js"></script>
 <script src="{{ site.baseurl }}/assets/bower_components/lightgallery/dist/js/lightgallery-all.min.js"></script>
+<script src="{{ site.baseurl }}/assets/js/memory-link.js"></script>
 <div class="col-lg-12">
   <div id="memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %}">
     {% for picture in include.album.pictures %}
@@ -67,5 +68,6 @@
           enableDrag: true,
           enableSwipe: true
         });
+        openLinkedMemory(document.getElementById("memoriesAlbum{% if include.id_number %}-{{ include.id_number }}{% endif %}"));
     });
 </script>

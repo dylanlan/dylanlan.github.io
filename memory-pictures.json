@@ -1,0 +1,23 @@
+---
+# Every album picture with a caption, for "A Random Memory" on the home page
+# (assets/js/random-memory.js). The albums are the pages using the memories layout,
+# each with its pictures in _data/memories/<the page's file name>.yml.
+layout: null
+permalink: /memory-pictures.json
+sitemap: false
+---
+[
+{%- for item in site.pages -%}
+{%- if item.layout == "memories" -%}
+{%- assign key = item.name | split: "." | first -%}
+{%- assign album = site.data.memories[key] -%}
+{%- for picture in album.pictures -%}
+{%- if picture.title %}
+{%- assign image = site.img_url | append: "/gallery/" | append: album.picture_path | append: "/" | append: picture.thumbnail %}
+{"album": {{ item.title | jsonify }}, "url": {{ item.url | prepend: site.baseurl | jsonify }}, "image": {{ image | jsonify }}, "title": {{ picture.title | jsonify }}},
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor %}
+null
+]
