@@ -79,3 +79,10 @@ test('links are written so the page will show them', () => {
     .filter(column => (row[column].match(/\]\(/g) || []).length !== (row[column].match(link) || []).length)
     .map(column => `a link in ${column} should start with / or https://`)), []);
 });
+
+/* _data/image-sizes.json is written by scripts/upload_images.py */
+test('recorded picture sizes are a width and a height', () => {
+  const sizes = Object.entries(JSON.parse(read('_data/image-sizes.json')));
+  assert.ok(sizes.length);
+  assert.deepEqual(sizes.filter(([, size]) => !(size.length === 2 && size.every(n => Number.isInteger(n) && n > 0))), []);
+});

@@ -1,4 +1,4 @@
-"""Make WebP copies of the PNG images, then upload the image folder to S3.
+"""Make WebP copies of the PNG images, record picture sizes, then upload the image folder to S3.
 
     python scripts/upload_images.py --dry-run   # say what would happen, change nothing
     python scripts/upload_images.py             # convert, then upload
@@ -10,6 +10,10 @@ Converting: every PNG without a WebP of the same name beside it gets one, and th
 PNG is kept. Both a lossless and a high quality lossy version are tried. Lossless
 is used unless it is much bigger.
 
+Sizes: the width and height of every picture the posts use are written to
+_data/image-sizes.json, so that pages keep room for them while they load. Run this
+again after adding pictures to a post (--no-upload is enough if they are uploaded).
+
 The assets and _data subfolders hold old copies from this repository, so both steps
 leave them out unless --include-old-copies is given.
 
@@ -20,12 +24,20 @@ file with another of exactly the same size, upload it by hand.
 """
 import argparse
 import io
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+from urllib.parse import unquote
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+SIZES = REPOSITORY / "_data" / "image-sizes.json"
+# how posts name a picture: in the text, and the header in their front matter
+PICTURES = [re.compile(r'\{\{\s*site\.img_url\s*\}\}/([^)"\s]+)'), re.compile(r"^header:[ \t]*[\"']?([^\"'\s]+)", re.M)]
 
 FOLDER = Path(r"F:\DA Screenshots\darkages-site-images")
 SITE = "s3://darkages-screenshot-archive/dylanlan-projects/ninja-site"
@@ -101,6 +113,43 @@ def convert_all(pngs, jobs):
         print(f"  could not convert {png}: {error}")
 
 
+def used_pictures(posts):
+    """The picture paths, relative to img_url, that the posts use."""
+    found = set()
+    for post in posts.iterdir():
+        text = post.read_text(encoding="utf-8")
+        for pattern in PICTURES:
+            found.update(pattern.findall(text))
+    return sorted(found)
+
+
+def record_sizes(folder, dry_run):
+    """Writes the [width, height] of each picture the posts use to SIZES."""
+    from PIL import Image
+
+    old = json.loads(SIZES.read_text(encoding="utf-8")) if SIZES.exists() else {}
+    sizes = {}
+    missing = []
+    for name in used_pictures(REPOSITORY / "_posts"):
+        file = folder / unquote(name)
+        if file.is_file():
+            with Image.open(file) as image:
+                sizes[name] = list(image.size)
+        elif name in old:
+            sizes[name] = old[name]
+        else:
+            missing.append(name)
+
+    changed = sum(old.get(name) != size for name, size in sizes.items()) + len(old.keys() - sizes.keys())
+    print(f"Picture sizes: {len(sizes)} recorded, {changed} changed")
+    for name in missing:
+        print(f"  no size for {name}: it is not in {folder}")
+    if changed and not dry_run:
+        # one picture to a line, so that changes are easy to read
+        lines = ",\n".join(f"  {json.dumps(name)}: {json.dumps(size)}" for name, size in sizes.items())
+        SIZES.write_text(f"{{\n{lines}\n}}\n", encoding="utf-8", newline="\n")
+
+
 def sync_commands(folder, skip, dry_run):
     """The `aws s3 sync` commands to run."""
     excluded = JUNK + [f"{s}/*" for s in skip]
@@ -142,12 +191,13 @@ def main():
     pngs = unconverted(args.folder, skip)
     size = sum(p.stat().st_size for p in pngs) / 1e6
     print(f"{len(pngs)} PNGs without a WebP copy ({size:.0f} MB)")
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        sys.exit("Pillow is not installed: pip install pillow")
     if pngs and not args.dry_run:
-        try:
-            import PIL  # noqa: F401
-        except ImportError:
-            sys.exit("Pillow is not installed: pip install pillow")
         convert_all(pngs, args.jobs)
+    record_sizes(args.folder, args.dry_run)
 
     if args.no_upload:
         return

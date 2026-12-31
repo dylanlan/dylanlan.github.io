@@ -50,7 +50,7 @@ bundle install
 
 | Path | Contents |
 |---|---|
-| `scripts/upload_images.py` | Owner's tool: makes WebP copies of images and uploads them to S3. It writes to the live bucket, so test with `--dry-run` or `--no-upload` |
+| `scripts/upload_images.py` | Owner's tool: makes WebP copies of images, records the sizes of post pictures and uploads the images to S3. It writes to the live bucket, so test with `--dry-run` or `--no-upload` |
 | `_posts/` | Blog posts |
 | `pages/` | Standalone pages (guides, records, tools). URLs come from `permalink:`, or `/<file name>/` without one |
 | `categories/` | One page per post category |
@@ -94,6 +94,9 @@ header: thumbnails/example-festival-header.webp
 ```
 
 - `thumbnail` and `header` are paths relative to `img_url` in `_config.yml`.
+- After adding pictures to a post, `python scripts/upload_images.py --no-upload`
+  records their sizes in `_data/image-sizes.json`, so the page doesn't jump as they
+  load. `_includes/size_images.html` adds them; don't edit the file by hand.
 - The URL date comes from `date`, not from the file name.
 - Link to other pages through `_data/urls.yml` where an entry exists.
 - Images are hosted in S3, not in this repository. Don't add images to

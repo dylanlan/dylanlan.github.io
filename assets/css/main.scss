@@ -40,6 +40,16 @@
     height: auto;
 }
 
+// post pictures with their size declared (_includes/size_images.html)
+.main-container img.sized {
+    max-width: 100%;
+    height: auto;
+}
+
+.main-container img.sized.fill {
+    width: 100%;
+}
+
 .main-container iframe {
     max-width: 100%;
 }

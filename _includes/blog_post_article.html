@@ -20,14 +20,17 @@
   </div>
 
   <div class="card-body" itemprop="articleBody">
+    {%- assign header_size = site.data.image-sizes[page.header] %}
     <img
-      class="card-img-top"
+      class="card-img-top{% if header_size %} sized fill{% endif %}"
+      {% if header_size %}width="{{ header_size[0] }}" height="{{ header_size[1] }}"{% endif %}
       src="{{ site.img_url }}/{{ page.header }}"
       alt="{{ page.title }}"
     />
     <br />
     <br />
     {% capture body %}{{ content | replace: '<img src=', '<img loading="lazy" src=' }}{% endcapture %}
+    {% capture body %}{% include size_images.html html=body %}{% endcapture %}
     {% include demote_h1.html html=body %}
     <br />
   </div>

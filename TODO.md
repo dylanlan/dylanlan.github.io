@@ -20,8 +20,6 @@ Site ideas. Posts are in `_posts/`, listed by `_layouts/blog.html`.
 
 UX improvements:
 
-18. Stop posts jumping as pictures load: post pictures don't declare their size.
-    `scripts/upload_images.py` could record sizes in `_data` for the pages to use.
 19. Add alt text: 104 of the 223 `<img>` tags in posts and pages have none, so screen readers and
     search get nothing from them.
 20. Better link previews: use a large card with the header image (`_includes/head.html` uses a small

@@ -1,0 +1,27 @@
+{%- comment -%}
+  Gives the pictures in include.html their width and height from _data/image-sizes.json, so
+  the page keeps room for them while they load. Posts write width="100%" for one that fills
+  the column: the "fill" class does that instead. Pictures with no recorded size, or their own
+  width or style, are left as they are.
+{%- endcomment -%}
+{%- assign parts = include.html | split: '<img ' -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}{{ part }}{%- continue -%}{%- endif -%}
+  {%- assign tag = part | split: '>' | first -%}
+  {%- assign address = part | split: 'src="' -%}
+  {%- assign name = address[1] | split: '"' | first | remove_first: site.img_url | remove_first: '/' -%}
+  {%- assign size = site.data.image-sizes[name] -%}
+  {%- assign result = part -%}
+  {%- if size -%}
+    {%- capture dimensions %}width="{{ size[0] }}" height="{{ size[1] }}"{% endcapture -%}
+    {%- if tag contains 'width="100%"' -%}
+      {%- capture filled %}{{ dimensions }} class="sized fill"{% endcapture -%}
+      {%- assign result = part | replace_first: 'width="100%"', filled -%}
+    {%- else -%}
+      {%- unless tag contains 'width=' or tag contains 'style=' or tag contains 'class=' -%}
+        {%- capture result %}{{ dimensions }} class="sized" {{ part }}{% endcapture -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+  <img {{ result }}
+{%- endfor -%}
