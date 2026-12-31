@@ -31,8 +31,9 @@ html[data-theme="dark"] {
     background: var(--scrollbar-thumb-hover);
 }
 
-// Firefox. Chrome would drop the rules above if it saw this too
-@supports not selector(::-webkit-scrollbar) {
+// Firefox. Chrome would drop the rules above if it saw this too.
+// Written as a string because GitHub Pages' older Sass can't read selector() here.
+@supports not #{"selector(::-webkit-scrollbar)"} {
     html {
         scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
