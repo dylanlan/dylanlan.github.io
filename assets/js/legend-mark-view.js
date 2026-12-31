@@ -36,7 +36,7 @@
       { id: 'acquired', label: 'Acquired', hint: 'Only marks you have', test: s => s === 'acquired' },
       { id: 'available', label: 'Available', hint: 'Only marks you can still get', test: s => s === 'available' },
       { id: 'wishlist', label: 'Wishlist', hint: 'Marks you have starred as ones you\'re aiming for', test: (s, info) => info.wished },
-      { id: 'missable', label: 'Before it\'s too late', hint: 'Marks you can still get, but would lose by mastering, subclassing or advancing', test: (s, info) => info.risks.length > 0 },
+      { id: 'missable', label: 'Before it\'s too late', hint: 'Marks you can still get, but would lose by outleveling, mastering, subclassing or becoming a Medenian', test: (s, info) => info.risks.length > 0 },
       { id: 'unavailable', more: true, label: 'Unavailable', hint: 'Marks ruled out by class, another mark, or no longer offered', test: s => s === 'locked' || s === 'otherClass' || s === 'unobtainable' },
       { id: 'all', more: true, label: 'Everything', hint: 'Every mark you aren\'t ignoring, whatever its status', test: () => true },
       { id: 'ignored', label: 'Ignored', hint: 'Marks you are ignoring, so you can bring them back', test: () => false },

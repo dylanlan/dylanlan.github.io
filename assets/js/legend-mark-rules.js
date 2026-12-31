@@ -228,10 +228,10 @@
     const add = (label, text) => risks.push({ label, text });
     /* attempting is only a step towards the Dedication mark, and goes away once subclassed */
     if (mark.uniqueGroup === SUBCLASS_GROUP && !isDedication(mark)) return risks;
-    if (!isMaster && mark.goneAtMastery) add('Before mastering', 'Level-locked quest: gone once you master');
+    if (!isMaster && mark.goneAtMastery) add('Before outleveling', `Level-locked quest (levels ${mark.levelRange}): gone once you outlevel it`);
     else if (!isMaster && sub && isSubclassMark(mark)) add('Before mastering', 'Masters can\'t subclass');
     /* a Medenian can't get it, and only a master can advance */
-    if (mark.goneAtAdvancing && !player.advanced) add('Before advancing', 'Not available to Medenian classes');
+    if (mark.goneAtAdvancing && !player.advanced) add('Before Medenian', 'Not available to Medenian classes');
     if (!sub || !mark.classExclusive || mark.uniqueGroup === SUBCLASS_GROUP) return risks;
 
     if (mark.pureOnly) {

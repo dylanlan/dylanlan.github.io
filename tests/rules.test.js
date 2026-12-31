@@ -301,10 +301,11 @@ test('Medenian classes cannot get the Goblin War mark', () => {
 
 test('lists what mastering would take away', () => {
   const result = plan({ classOverride: 'Warrior' });
-  assert.deepEqual(riskLabels(result, 'Completed Ciad Quest'), ['Before mastering']);
+  assert.deepEqual(riskLabels(result, 'Completed Ciad Quest'), ['Before outleveling']);
+  assert.match(info(result, 'Completed Ciad Quest').risks[0].text, /levels 1-25/);
   assert.deepEqual(riskLabels(result, 'Warrior Dedication'), ['Before mastering']);
   assert.deepEqual(riskLabels(result, 'Attempting Warrior Dedication'), []);
-  assert.deepEqual(riskLabels(result, 'Great Soldier of the Goblin War'), ['Before advancing']);
+  assert.deepEqual(riskLabels(result, 'Great Soldier of the Goblin War'), ['Before Medenian']);
 });
 
 test('lists what subclassing would take away', () => {

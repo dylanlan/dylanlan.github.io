@@ -316,7 +316,7 @@
       .forEach(m => {
         if (m.category !== lastCategory) { lines.push('', `[${m.category}]`); lastCategory = m.category; }
         const info = infos.get(m.id);
-        const when = state.filters.tab === 'missable' ? ` (${info.risks.map(r => r.label.toLowerCase()).join(', ')})`
+        const when = state.filters.tab === 'missable' ? ` (${info.risks.map(r => r.label.replace('Before', 'before')).join(', ')})`
           : info.phase && info.status === 'available' ? ` (${PHASES[info.phase].toLowerCase()})` : '';
         lines.push(`${info.status === 'acquired' ? '[x]' : '[ ]'} ${m.text}${copies(info) > 1 ? ` x${copies(info)}` : ''}${when}`);
       });
