@@ -109,17 +109,6 @@ plugins:
   # - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-redirect-from
-  - jekyll-admin
-
-# Jekyll Admin Config
-jekyll_admin:
-  # hidden_links:
-  #   - posts
-  #   - pages
-  #   - staticfiles
-  #   - datafiles
-  #   - configuration
-  homepage: "posts"
 
 
 # Exclude from processing.
@@ -141,7 +130,6 @@ exclude:
   - LICENSE
   - clean.ps1
   - start.ps1
-  - admin/
   - build/
   - .sass-cache/
   - .jekyll-cache/

@@ -1,4 +1,4 @@
-New TODO:
+# New TODO:
 
 Legend Mark Checklist ideas. The page is `pages/legend-mark-checklist.md`, with
 `assets/css/legend-mark-checklist-v2.css`, data in `_data/all-mark-data.csv` and,
@@ -34,8 +34,6 @@ Repo organization:
 23. Use one picture viewer: give `assets/js/image-viewer.js` captions and use it on albums, which
     removes lightGallery, jQuery and their CSS overrides.
 24. Drop Nanobar (it only animates a bar after the page has loaded) and Icono (only the menu icon).
-25. Fix the admin editor's upload folder: `admin/config.yml` saves pictures to `assets/img/posts`
-    in the repo, not S3.
 26. Add tests for the image viewer, page navigation, heading anchors and `upload_images.py`.
 27. Remove generic theme files if no contributors are expected: `CONTRIBUTING.md`,
     `CODE_OF_CONDUCT.md` and `.github/workflows/greetings.yml`.
@@ -52,9 +50,8 @@ New features:
 31. Records search and filters, by item or holder (easier after 8).
 32. Fill in What's New (`pages/whats-new.md`, still an empty outline) for returning players.
 
-Suggested first: 23.
 
-Old TODO:
+# Old TODO:
 
 - Low quality memories images
 - Get new Dylanlan pic unstretched
