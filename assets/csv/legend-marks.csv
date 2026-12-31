@@ -1,7 +1,0 @@
----
-# Generated from _data/legend-marks.csv, which is the file to edit
----
-image,text,aisling,deoch
-{%- for mark in site.data.legend-marks %}
-"{{ mark.image | replace: '"', '""' }}","{{ mark.text | replace: '"', '""' }}","{{ mark.aisling | replace: '"', '""' }}","{{ mark.deoch | replace: '"', '""' }}"
-{%- endfor %}

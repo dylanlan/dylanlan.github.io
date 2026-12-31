@@ -67,11 +67,24 @@ Here is a fun collection of most types of legend marks in-game!
     </tr>
   </thead>
   <tbody>
-    {% for mark in site.data.legend-marks %}
+    {%- comment %}
+      The marks in all-mark-data.csv which have a screenshot ("example"), sorted by name, ignoring
+      the "- " of a private mark. Each is put in a string starting with its name, to sort by.
+    {% endcomment %}
+    {%- capture end_of_field %}
+{% endcapture %}
+    {%- capture rows %}{% for mark in site.data.all-mark-data %}{% if mark.example and mark.example != "" %}
+      {%- assign text = mark.text | replace: " <Aisling>'s", '' | replace: ' <Aisling>', '' | replace: ' <Name>', '' | replace: '<Aisling>', '' | replace: '<Name>', '' | replace: '<Skill> ', '' %}
+      {%- assign name = text | replace_first: '- ', '' %}
+      {{- name | downcase }}{{ end_of_field }}{{ name | escape }}{{ end_of_field }}{{ text | escape }}{{ end_of_field }}{{ mark.example }}{{ end_of_field }}{{ mark.aisling | downcase | escape }}~~~
+    {%- endif %}{% endfor %}{% endcapture %}
+    {%- assign sorted_rows = rows | split: '~~~' | sort %}
+    {% for row in sorted_rows %}
+    {%- assign mark = row | split: end_of_field %}
     <tr>
-      <td>{{ mark.aisling }}</td>
-      <td style="display:none;">{{ mark.text | replace_first: '- ', '' }}</td>
-      <td><img class="legend-mark-img" src="{{ site.img_url }}/legend-marks/{{ mark.image }}" alt="{{ mark.text }}" style="height: 40px;" loading="lazy"></td>
+      <td>{{ mark[4] }}</td>
+      <td style="display:none;">{{ mark[1] }}</td>
+      <td><img class="legend-mark-img" src="{{ site.img_url }}/legend-marks/{{ mark[3] }}" alt="{{ mark[2] }}" style="height: 40px;" loading="lazy"></td>
     </tr>
     {% endfor %}
   </tbody>
@@ -104,4 +117,4 @@ Here is a fun collection of most types of legend marks in-game!
   scroller.append(table);
 </script>
 
-<p class="mt-3"><a href="/assets/csv/legend-marks.csv" download>Download raw data (CSV)</a></p>
+<p class="mt-3"><a href="/assets/csv/all-mark-data.csv" download>Download raw data (CSV)</a></p>

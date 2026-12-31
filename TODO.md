@@ -29,9 +29,6 @@ Repo organization:
    about 2,400 lines of repeated HTML. Keep `records-all.md`: another project writes to it when
    analyzing potential new records, and its diff shows what to update on the records page, so that
    output has to stay usable. (It also has 7 image addresses containing `undefined`.)
-9. Retire the Legend Marks page once `all-mark-data.csv` is the only mark file: removes
-   `pages/legend-marks.md`, `_data/legend-marks.csv` and `assets/csv/legend-marks.csv`. Keep old URLs
-   working and update `_data/urls.yml`, the Misc page and the link check.
 11. Check whether anything outside the site uses `assets/txt`, and remove it if not. Keep the sheet
     music in `assets/pdf`: YouTube video descriptions link to it. Don't show it on the site.
 23. Use one picture viewer: give `assets/js/image-viewer.js` captions and use it on albums, which

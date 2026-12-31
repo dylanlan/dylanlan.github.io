@@ -66,6 +66,11 @@ test('level ranges are written so the rules can read them', () => {
   assert.deepEqual(problems(row => Rules.LEVEL_RANGE.test(row.levelRange) ? [] : [`unknown levelRange "${row.levelRange}"`]), []);
 });
 
+test('example screenshots are WebP file names', () => {
+  /* that they are in the bucket is checked by check_links.py */
+  assert.deepEqual(problems(row => /^([^/\\]+\.webp)?$/.test(row.example) ? [] : [`unexpected example "${row.example}"`]), []);
+});
+
 test('the mark the rules name is in the CSV', t => {
   const warn = t.mock.method(console, 'warn', () => {});
   Rules.warnAboutMissingRuleMarks(Rules.indexMarks(rows).marks);

@@ -57,8 +57,8 @@ bundle install
 | `_layouts/`, `_includes/` | Templates. `base.html` is the page shell; `default.html` and `full-width.html` only set its options |
 | `_sass/` | Theme styles. `devlopr.scss` imports the files in `devlopr/`, split by area; their order matters |
 | `zz-search.json`, `assets/js/search.js` | Search bar: the index of page text, and the fuzzy matching |
-| `_data/clergy-2025.json`, `guilds-2025.json`, `legend-marks.csv` | Tables on the temple clergy, guild members and legend marks pages. Edit these; the downloads of the same names in `assets/` are templates generated from them |
-| `_data/all-mark-data.csv` | Data for the legend mark checklist. `assets/csv/all-mark-data.csv`, which the page loads, is a template generated from it |
+| `_data/clergy-2025.json`, `guilds-2025.json` | Tables on the temple clergy and guild members pages. Edit these; the downloads of the same names in `assets/` are templates generated from them |
+| `_data/all-mark-data.csv` | Data for the legend mark checklist and the legend marks page. The page shows each mark with an `example`, a screenshot under `legend-marks/` in S3; `aisling` and `deoch` say whose it is and when. `assets/csv/all-mark-data.csv`, which the page loads, is a template generated from it |
 | `_data/urls.yml` | Named internal links, used as `{{ site.data.urls.<key> }}` |
 | `_data/greetings.yml` | Greetings typed out on the home page, one picked at random |
 | `_data/memories/`, `memories/` | Photo albums ("Memories"). Their images are under `gallery/` in S3 |
